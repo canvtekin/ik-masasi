@@ -1614,6 +1614,7 @@
         <h2 id="m-title">Şirket Kapandı</h2>
         <p id="m-body"></p>
         <div class="delta-list" id="m-deltas"></div>
+        <button class="btn btn-amber hidden" id="btn-rescue-loan" onclick="rescueWithLoan()">🏦 Acil Kredi ile Kurtar (+50K ₺ / -10 Patron)</button>
         <button class="btn btn-green" id="btn-restart-game" onclick="forceResetSave()">Yeni Dönem Başlat 🔁</button>
       </div>
     </div>
@@ -2145,13 +2146,15 @@
       const sp = ISTANBUL.STARTER_PROFILES[safeStarter] || { startRep: 45 };
       const startRep = clamp(sp.startRep + Math.round((bp.rep - 60) * 0.15), 40, 49);
       return {
-        day: 1, officeLv: 1, districtId: safeStarter, movedOnDay: 1,
+        day: 1, officeLv: 1, maxTierUnlocked: 1, districtId: safeStarter, movedOnDay: 1,
         tokens: Math.min(bp.tokens, 6),
         budget: bp.budget, boss: bp.boss, team: bp.team, rep: startRep,
         bossProfile: bp, hrTitle: "İK Uzmanı", promoted: false,
         ap: 2, offer: 'fair', usedClues: {},
         employees: [], hiredTotal: 0, firedTotal: 0, paidTotal: 0, maxBudget: bp.budget,
-        lastNews: `${bp.name} ile ${dist.name}'te zorlu başlangıç! 39 ilçede zirveye çık.`,
+        lastNews: (window.I18N && I18N.getLang() === 'en')
+          ? `${bp.name}: Starting in ${dist.en}! Conquer all 39 Istanbul districts.`
+          : `${bp.name} ile ${dist.name}'te zorlu başlangıç! 39 ilçede zirveye çık.`,
         current: null, conflict: null,
         bossChat: BOSS_MESSAGES[0], bossAnswered: false,
         bossFlags: {}, bossQueue: [], bossSeenIds: [BOSS_MESSAGES[0].id],
@@ -2287,6 +2290,7 @@
         state.districtId = fallback.id;
       }
       state.officeLv = ISTANBUL.getDistrictById(state.districtId).tier;
+      state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, state.officeLv);
       if (!state.movedOnDay) state.movedOnDay = 1;
       if (typeof state.moraleStreak !== 'number') state.moraleStreak = 0;
       if (!Array.isArray(state.profitLog)) state.profitLog = [];
@@ -2943,6 +2947,7 @@
             ctx.strokeRect(spot.x - 24, spot.y - 11, 48, 22);
             if (emp) {
               const n = npcStates[emp.id];
+              if (!n) return;
               ctx.beginPath(); ctx.arc(n.x, n.y, 11, 0, Math.PI * 2);
               ctx.fillStyle = n.mode === 'slack' ? '#ffe4e6' : '#dcfce7';
               ctx.fill();
@@ -3025,8 +3030,10 @@
 
     function addTokensCapped(amount, isPassive = true) {
       if (!amount || amount <= 0) return 0;
-      const nextT = state.officeLv < MAX_TIER ? ISTANBUL.getTierCfg(state.officeLv + 1) : null;
+      const curMax = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      const nextT = curMax < MAX_TIER ? ISTANBUL.getTierCfg(curMax + 1) : null;
       const cap = (isPassive && nextT) ? Math.round(nextT.tokens * 1.5) : 9999;
+      if (state.tokens >= cap) return 0;
       const before = state.tokens;
       state.tokens = Math.min(cap, state.tokens + amount);
       return state.tokens - before;
@@ -3291,7 +3298,13 @@
           if (Number(sEl.value) !== v) sEl.value = v;
           sEl.disabled = cd > 0;
         }
-        if (eEl) eEl.innerHTML = def.desc(v);
+        if (eEl) {
+          let html = def.desc(v);
+          if (state.districtId === 'esenyurt' && def.key === 'pricing' && v > 2) {
+            html += en ? ' <b class="neg">(Esenyurt: capped at Market)</b>' : ' <b class="neg">(Esenyurt: maks. Piyasa)</b>';
+          }
+          eEl.innerHTML = html;
+        }
       });
     }
 
@@ -3327,16 +3340,18 @@
     function evalDistrictMove(targetId) {
       ensureExtras();
       const target = ISTANBUL.getDistrictById(targetId);
-      const curTier = state.officeLv;
+      const curTier = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      const targetCap = ISTANBUL.getTierCfg(target.tier).cap;
       if (target.id === state.districtId) {
         return { mode: 'current', target, canMove: true };
       }
       if (target.tier <= curTier) {
         const nextCost = ISTANBUL.getTierCfg(Math.min(MAX_TIER, curTier + 1)).cost || 90000;
-        const lateralCost = target.tier === curTier ? Math.round(nextCost * 0.25) : 0;
+        const lateralCost = target.tier === state.officeLv ? Math.round(nextCost * 0.25) : 0;
+        const capOk = state.employees.length <= targetCap;
         return {
-          mode: 'lateral', target, cost: lateralCost,
-          canMove: state.budget >= lateralCost
+          mode: 'lateral', target, cost: lateralCost, capOk, targetCap,
+          canMove: state.budget >= lateralCost && capOk
         };
       }
       if (target.tier > curTier + 1) {
@@ -3384,6 +3399,7 @@
         state.budget -= ev.cost;
         state.districtId = ev.target.id;
         state.officeLv = ev.target.tier;
+        state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, ev.target.tier);
         state.movedOnDay = state.day;
         flashStatDeltas({ budget: -ev.cost });
         feedback('sm', 'hire');
@@ -3396,6 +3412,7 @@
         state.budget -= ev.tc.cost;
         state.districtId = ev.target.id;
         state.officeLv = ev.target.tier;
+        state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, ev.target.tier);
         state.movedOnDay = state.day;
         state.moraleStreak = 0;
         // Reduced move bonus so it never cheeses the next rep gate
@@ -3654,9 +3671,7 @@
       renderCalendarEvent();
       renderContractStrip();
       const c = state.current;
-      document.getElementById('news-text').textContent = (I18N.getLang() === 'en' && state.lastNews && state.lastNews.includes("Kadıköy'de başlıyorsun"))
-        ? `${getActiveBoss().name}: Starting in Kadikoy! Unlock all 10 Istanbul districts.`
-        : state.lastNews;
+      document.getElementById('news-text').textContent = state.lastNews;
       document.getElementById('c-avatar').textContent = c.avatar;
       const rBadge = document.getElementById('c-react-badge');
       if (rBadge && !Object.keys(state.usedClues || {}).length) rBadge.className = 'react-badge';
@@ -3883,7 +3898,8 @@
 
     function renderOffice() {
       const off = I18N.trOffice(getOffice());
-      const nextDist = state.officeLv < MAX_TIER ? ISTANBUL.DISTRICTS.find(d => d.tier === state.officeLv + 1) : null;
+      const maxTier = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      const nextDist = maxTier < MAX_TIER ? ISTANBUL.DISTRICTS.find(d => d.tier === maxTier + 1) : null;
       document.getElementById('cap-pill').textContent = I18N.t('capPill', { cur: state.employees.length, cap: off.cap });
       document.getElementById('off-title').textContent = `${off.name} (T${off.tier})`;
       document.getElementById('off-desc').textContent = off.desc;
@@ -3895,7 +3911,7 @@
         const en = I18N.getLang() === 'en';
         upBtn.textContent = ev.canMove
           ? (en ? `🗺️ Pick Tier ${nextDist.tier} District on Map →` : `🗺️ Haritadan T${nextDist.tier} İlçesi Seç & Taşın →`)
-          : (en ? `🔒 Tier ${nextDist.tier} Locked (View 5 Gates on Map)` : `🔒 T${nextDist.tier} Kilitli (Haritada 5 Şartı Gör)`);
+          : (en ? `🔒 Tier ${nextDist.tier} Locked (View Requirements on Map)` : `🔒 T${nextDist.tier} Kilitli (Haritada Şartları Gör)`);
         upBtn.disabled = false;
       }
       document.getElementById('rec-days').textContent = state.day;
@@ -3968,8 +3984,9 @@
         const btn = document.getElementById(`mtab-${i}`);
         if (btn) btn.classList.toggle('active', i === mapTierFilter);
       }
-      const nextTierReady = state.officeLv < MAX_TIER
-        ? evalDistrictMove(ISTANBUL.DISTRICTS.find(d => d.tier === state.officeLv + 1).id).canMove
+      const curMaxTier = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      const nextTierReady = curMaxTier < MAX_TIER
+        ? evalDistrictMove(ISTANBUL.DISTRICTS.find(d => d.tier === curMaxTier + 1).id).canMove
         : false;
 
       const visible = ISTANBUL.DISTRICTS.filter(d =>
@@ -3978,8 +3995,8 @@
       document.getElementById('map-pins').innerHTML = visible.map(d => {
         const isCurrent = d.id === state.districtId;
         const isSelected = d.id === selectedMapDistrictId;
-        const unlocked = d.tier <= state.officeLv;
-        const isNext = d.tier === state.officeLv + 1;
+        const unlocked = d.tier <= curMaxTier;
+        const isNext = d.tier === curMaxTier + 1;
         const cls = `map-dot ${isCurrent ? 'current' : unlocked ? 'unlocked' : (isNext && nextTierReady) ? 'can-unlock' : isNext ? 'next-tier' : ''} ${isSelected ? 'selected' : ''}`;
         const label = (isSelected || isCurrent) ? `<span class="map-dot-tag">${en ? d.en : d.name} · T${d.tier}</span>` : '';
         return `<button class="${cls}" style="left:${d.x}%;top:${d.y}%;" title="${en ? d.en : d.name} (T${d.tier})" onclick="selectMapDistrict('${d.id}')">${label}</button>`;
@@ -4002,11 +4019,14 @@
         actBtn.disabled = false; actBtn.textContent = I18N.t('enterOffice');
       } else if (ev.mode === 'lateral') {
         stEl.textContent = I18N.t('unlockedLabel'); stEl.className = 'tag blue';
-        reqEl.innerHTML = ev.cost > 0
-          ? `<span class="tag ${ev.canMove ? 'good' : 'warn'}">💰 ${fmtMoney(state.budget)}/${fmtMoney(ev.cost)}</span><span class="tag">${en ? 'Same tier switch' : 'Aynı kademe geçişi'}</span>`
-          : `<span class="tag good">${en ? 'Free tier relocation' : 'Ücretsiz kademe dönüşü'}</span>`;
+        const capTag = `<span class="tag ${ev.capOk ? 'good' : 'warn'}">👥 ${state.employees.length}/${ev.targetCap}</span>`;
+        reqEl.innerHTML = (ev.cost > 0
+          ? `<span class="tag ${state.budget >= ev.cost ? 'good' : 'warn'}">💰 ${fmtMoney(state.budget)}/${fmtMoney(ev.cost)}</span>`
+          : `<span class="tag good">${en ? 'Unlocked tier' : 'Açık kademe'}</span>`) + capTag;
         actBtn.disabled = !ev.canMove;
-        actBtn.textContent = ev.cost > 0 ? I18N.t('lateralMove', { cost: fmtMoney(ev.cost) }) : (en ? 'Move Here (Free)' : 'Buraya Taşın (Ücretsiz)');
+        actBtn.textContent = !ev.capOk
+          ? (en ? `Too many staff (max ${ev.targetCap})` : `Ekip sığmıyor (maks. ${ev.targetCap})`)
+          : (ev.cost > 0 ? I18N.t('lateralMove', { cost: fmtMoney(ev.cost) }) : (en ? 'Move Here (Free)' : 'Buraya Taşın (Ücretsiz)'));
       } else if (ev.mode === 'too_far') {
         stEl.textContent = I18N.t('lockedLabel'); stEl.className = 'tag warn';
         const tc = ISTANBUL.getTierCfg(selOff.tier);
@@ -4014,18 +4034,19 @@
         actBtn.disabled = true;
         actBtn.textContent = en ? `Unlock Tier ${ev.needTier} first` : `Önce Kademe ${ev.needTier} açılmalı`;
       } else {
-        // Next Tier: Show ALL 5 HARD GATES + Cash Reserve clearly!
+        // Next Tier: Show ALL Gates + Cash Reserve clearly!
         const tc = ev.tc;
+        const dUnit = en ? 'd' : 'g';
         stEl.textContent = ev.canMove ? (en ? 'Ready!' : 'Hazır!') : I18N.t('lockedLabel');
         stEl.className = `tag ${ev.canMove ? 'good' : 'warn'}`;
         reqEl.innerHTML =
           `<span class="tag ${ev.cashOk ? 'good' : 'warn'}">💰 ${fmtMoney(state.budget)}/${fmtMoney(tc.cost)}</span>` +
           `<span class="tag ${ev.reserveOk ? 'good' : 'warn'}">🏦 ${en ? 'Res' : 'Rez'} ${fmtMoney(ev.reserveAfter)}/${fmtMoney(ev.minReserve)}</span>` +
           `<span class="tag ${ev.tokOk ? 'good' : 'warn'}">🪙 ${state.tokens}/${tc.tokens}</span>` +
-          `<span class="tag ${ev.staffOk ? 'good' : 'warn'}">👥 ${ev.seniorStaff}/${tc.minStaff} (12g+)</span>` +
+          `<span class="tag ${ev.staffOk ? 'good' : 'warn'}">👥 ${ev.seniorStaff}/${tc.minStaff} (12${dUnit}+)</span>` +
           `<span class="tag ${ev.repOk ? 'good' : 'warn'}">⭐ ${state.rep}%/${tc.minRep}%</span>` +
-          `<span class="tag ${ev.moraleOk ? 'good' : 'warn'}">⚡ ${ev.moraleStreak}/5g (${tc.minMorale}%+)</span>` +
-          `<span class="tag ${ev.profitOk ? 'good' : 'warn'}">📈 ${ev.avgProfit >= 0 ? '+' : ''}${fmtMoney(ev.avgProfit)}/+${fmtMoney(tc.minProfit)}/g</span>`;
+          `<span class="tag ${ev.moraleOk ? 'good' : 'warn'}">⚡ ${ev.moraleStreak}/5${dUnit} (${tc.minMorale}%+)</span>` +
+          `<span class="tag ${ev.profitOk ? 'good' : 'warn'}">📈 ${ev.avgProfit >= 0 ? '+' : ''}${fmtMoney(ev.avgProfit)}/+${fmtMoney(tc.minProfit)}/${dUnit}</span>`;
         actBtn.disabled = !ev.canMove;
         const onlyReserveMissing = ev.cashOk && ev.tokOk && ev.staffOk && ev.repOk && ev.moraleOk && ev.profitOk && !ev.reserveOk;
         actBtn.textContent = ev.canMove
@@ -4098,7 +4119,8 @@
       const m = calcDayMetrics();
       const en = I18N.getLang() === 'en';
       const curTierCfg = ISTANBUL.getTierCfg(state.officeLv);
-      const nextTierCfg = state.officeLv < MAX_TIER ? ISTANBUL.getTierCfg(state.officeLv + 1) : null;
+      const curMaxTier = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      const nextTierCfg = curMaxTier < MAX_TIER ? ISTANBUL.getTierCfg(curMaxTier + 1) : null;
       let deltas = { budget: m.netRev, boss: m.bossDelta, team: m.moraleDelta, tokens: 0 };
       let msg = extraNews || (en
         ? `Day ${state.day} net: ${m.netRev >= 0 ? '+' : ''}${fmtMoney(m.netRev)}`
@@ -4153,23 +4175,26 @@
           ? `⛳ Tuncay Bey's golf network sent a VIP deal (+8K ₺).`
           : `⛳ Tuncay Bey'in kulüp çevresinden VIP iş geldi (+8K ₺).`;
       }
-      if (state.day % 30 === 0 && state.employees.length > 0) {
-        // Prorate payday salary by days worked in this 30-day cycle + bonusPol profit share!
-        const pay = state.employees.reduce((s, e) => s + Math.round((e.salary / 30) * Math.min(30, Math.max(1, e.daysWorked || 1))), 0);
-        const tax = Math.round(pay * dc.taxRate);
-        const bonusRate = [0, 0.05, 0.10, 0.15][state.policies.bonusPol || 0] || 0;
-        const profitBonus = (bonusRate > 0 && state.monthProfit > 0) ? Math.round(state.monthProfit * bonusRate) : 0;
-        const totalOut = pay + tax + profitBonus;
-        deltas.budget -= totalOut; state.paidTotal += totalOut;
-        if (profitBonus > 0) deltas.team += 3;
+      if (state.day % 30 === 0) {
+        // Always reset monthly profit accumulator on Day 30 so empty months never carry over!
+        const monthProfSnapshot = state.monthProfit || 0;
         state.monthProfit = 0;
-        const monthTok = addTokensCapped((state.team >= 70 ? 4 : 2) + (bp.id === 'haluk' ? 1 : 0), true);
-        deltas.tokens += monthTok;
-        feedback('lg', 'warn');
-        unlockAchievement('survivor_30');
-        msg = en
-          ? `💸 Payday! -${fmtMoney(pay)} pay, -${fmtMoney(tax)} tax${profitBonus ? `, -${fmtMoney(profitBonus)} bonus` : ''} (+${monthTok}🪙).`
-          : `💸 Maaş günü! -${fmtMoney(pay)} maaş, -${fmtMoney(tax)} vergi${profitBonus ? `, -${fmtMoney(profitBonus)} kâr primi` : ''} (+${monthTok}🪙).`;
+        if (state.employees.length > 0) {
+          const pay = state.employees.reduce((s, e) => s + Math.round((e.salary / 30) * Math.min(30, Math.max(1, e.daysWorked || 1))), 0);
+          const tax = Math.round(pay * dc.taxRate);
+          const bonusRate = [0, 0.05, 0.10, 0.15][state.policies.bonusPol || 0] || 0;
+          const profitBonus = (bonusRate > 0 && monthProfSnapshot > 0) ? Math.round(monthProfSnapshot * bonusRate) : 0;
+          const totalOut = pay + tax + profitBonus;
+          deltas.budget -= totalOut; state.paidTotal += totalOut;
+          if (profitBonus > 0) deltas.team += 3;
+          const monthTok = addTokensCapped((state.team >= 70 ? 4 : 2) + (bp.id === 'haluk' ? 1 : 0), true);
+          deltas.tokens += monthTok;
+          feedback('lg', 'warn');
+          unlockAchievement('survivor_30');
+          msg = en
+            ? `💸 Payday! -${fmtMoney(pay)} pay, -${fmtMoney(tax)} tax${profitBonus ? `, -${fmtMoney(profitBonus)} bonus` : ''} (+${monthTok}🪙).`
+            : `💸 Maaş günü! -${fmtMoney(pay)} maaş, -${fmtMoney(tax)} vergi${profitBonus ? `, -${fmtMoney(profitBonus)} kâr primi` : ''} (+${monthTok}🪙).`;
+        }
       } else if (state.employees.length >= 1 && Math.random() < m.churnRate) {
         const risky = state.employees.find(e => e.stats && e.stats.risk >= 65);
         const starLow = state.policies.salaryPol === 1 ? state.employees.find(e => e.kind === 'star') : null;
@@ -4182,12 +4207,12 @@
             ? `🦈 A rival agency poached your star ${starLow.name}! (-5% Rep)`
             : `🦈 Rakip ajans yıldızın ${starLow.name}'i kaptı! (-5% İtibar)`;
         } else if (risky && Math.random() < 0.5) {
-          const loss = 14000;
+          const loss = Math.max(4000, Math.round((m.grossRev * 1.4) / 1000) * 1000);
           deltas.budget -= loss; deltas.boss -= 5; state.rep = clamp(state.rep - 4);
           feedback('md', 'warn');
           msg = en
-            ? `💥 ${risky.name} upset a key client — contract cancelled! (-14K ₺)`
-            : `💥 ${risky.name} müşteriyi kızdırdı, sözleşme iptal! (-14K ₺)`;
+            ? `💥 ${risky.name} upset a key client — contract cancelled! (-${fmtMoney(loss)})`
+            : `💥 ${risky.name} müşteriyi kızdırdı, sözleşme iptal! (-${fmtMoney(loss)})`;
         } else if (Math.random() < 0.55) {
           const delayLoss = Math.round(m.grossRev * 0.6 * (m.delayMult || 1));
           deltas.budget -= delayLoss;
@@ -4196,12 +4221,12 @@
             ? `⏳ Client delayed payment (-${fmtMoney(delayLoss)} cashflow).`
             : `⏳ Müşteri ödemeyi erteledi (-${fmtMoney(delayLoss)} tahsilat).`;
         } else {
-          const pen = 12000;
+          const pen = Math.max(3500, Math.round((m.grossRev * 1.1) / 1000) * 1000);
           deltas.budget -= pen;
           feedback('sm', 'warn');
           msg = en
-            ? `🧾 Urgent client revision & penalty invoice (-12K ₺).`
-            : `🧾 Acil revize & ceza faturası kesildi (-12K ₺).`;
+            ? `🧾 Urgent client revision & penalty invoice (-${fmtMoney(pen)}).`
+            : `🧾 Acil revize & ceza faturası kesildi (-${fmtMoney(pen)}).`;
         }
       }
 
@@ -4323,7 +4348,7 @@
       state.walkOps = 3;
       state.usedClues = {}; state.offer = 'fair';
       state.lastNews = msg;
-      state.current = generateCandidate(state.officeLv);
+      state.current = generateCandidate(getOffice().tier);
 
       flashStatDeltas(deltas);
       showToast(msg);
@@ -4436,19 +4461,20 @@
         playSfx('click');
         stampCandidate(I18N.t('stampReject'), 'reject', () => {
           const bp = getActiveBoss();
+          const investigated = Object.keys(state.usedClues || {}).some(k => state.usedClues[k]);
           if (c.kind === 'nepotism') {
             state.nepoRejected = (state.nepoRejected || 0) + 1;
             if (state.nepoRejected >= 3) unlockAchievement('anti_nepo');
             if (bp.id === 'selin') {
               state.boss = clamp(state.boss + 4); state.team = clamp(state.team + 5); state.rep = clamp(state.rep + 3);
-              advanceDay(en ? `👠 Selin Kaya applauded rejecting nepotism (+4% Boss, +3% Rep).` : `👠 Selin Kaya torpili reddetmeni takdir etti (+4% Patron, +3% İtibar).`);
+              advanceDay(en ? `👠 Selin Kaya applauded rejecting nepotism (+4% Boss, +3% Rep).` : `👠 Selin Kaya torpili reddetmeni takdir etti (+4% Patron, +3% İtibar).`, !investigated);
             } else {
               const pen = bp.id === 'ertugrul' ? -10 : -6;
               state.boss = clamp(state.boss + adjustBossDelta(pen)); state.team = clamp(state.team + 5);
-              advanceDay(en ? `${c.name} was rejected.` : `${c.name} reddedildi.`);
+              advanceDay(en ? `${c.name} was rejected.` : `${c.name} reddedildi.`, !investigated);
             }
           } else {
-            advanceDay(en ? `Passed on ${c.name}.` : `${c.name} için dönüş yapılmadı.`);
+            advanceDay(en ? `Passed on ${c.name}.` : `${c.name} için dönüş yapılmadı.`, !investigated);
           }
         });
       }
@@ -4530,8 +4556,9 @@
     }
 
     function upgradeOffice() {
-      if (state.officeLv >= MAX_TIER) return;
-      mapTierFilter = state.officeLv + 1;
+      const maxT = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
+      if (maxT >= MAX_TIER) return;
+      mapTierFilter = maxT + 1;
       const firstNext = ISTANBUL.DISTRICTS.find(d => d.tier === mapTierFilter);
       if (firstNext) selectedMapDistrictId = firstNext.id;
       renderMap();
@@ -4721,13 +4748,39 @@
       switchTab('hire'); renderCandidate(); openMap(); save();
     }
 
+    function rescueWithLoan() {
+      if (state.loanUsed || state.boss <= 10 || state.team <= 0) return;
+      state.loanUsed = true;
+      const bHit = adjustBossDelta(-10);
+      state.budget += 50000;
+      state.boss = clamp(state.boss + bHit);
+      if (state.budget > 0 && state.boss > 0 && state.team > 0) {
+        state.ended = false;
+        document.getElementById('overlay').classList.remove('show');
+        flashStatDeltas({ budget: 50000, boss: bHit });
+        feedback('md', 'coin');
+        const en = I18N.getLang() === 'en';
+        showToast(en ? '🏦 Rescued with +50K ₺ Emergency Loan!' : '🏦 +50K ₺ Acil Kredi ile şirketi kurtardın!');
+        updateHUD(); renderBoss(); save();
+      } else {
+        renderGameOverModal();
+      }
+    }
+
     function renderGameOverModal() {
       const bp = getActiveBoss();
+      const en = I18N.getLang() === 'en';
       document.getElementById('m-body').textContent =
         state.budget <= 0 ? I18N.t('goBudget', { d: state.day })
         : state.boss <= 0 ? I18N.t('goBoss', { name: bp.name, d: state.day })
         : I18N.t('goTeam', { d: state.day });
-      document.getElementById('m-deltas').innerHTML = `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span><span class="delta">Lv.${state.officeLv}</span><span class="delta">${I18N.trTitle(state.hrTitle || 'İK Uzmanı')}</span><span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>`;
+      document.getElementById('m-deltas').innerHTML = `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span><span class="delta">T${state.officeLv}</span><span class="delta">${I18N.trTitle(state.hrTitle || 'İK Uzmanı')}</span><span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>`;
+      const rescueBtn = document.getElementById('btn-rescue-loan');
+      if (rescueBtn) {
+        const canRescue = state.budget <= 0 && (state.budget + 50000) > 0 && !state.loanUsed && state.boss > 14 && state.team > 0;
+        rescueBtn.classList.toggle('hidden', !canRescue);
+        rescueBtn.textContent = en ? '🏦 Rescue With Emergency Loan (+50K / -10 Boss)' : '🏦 Acil Kredi ile Kurtar (+50K ₺ / -10 Patron)';
+      }
       document.getElementById('overlay').classList.add('show');
     }
 
