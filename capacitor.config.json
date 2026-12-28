@@ -1,0 +1,16 @@
+{
+  "appId": "com.swoopmedya.ikmasasi",
+  "appName": "HR Desk: Istanbul",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#fffaf2"
+  },
+  "android": {
+    "backgroundColor": "#fffaf2",
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}
