@@ -45,7 +45,7 @@
       polCatFin: 'Finans',
       polCatHR: 'İK',
       mapAll: '39 İlçe',
-      lateralMove: 'Aynı Kademe Taşın ({cost})',
+      lateralMove: 'Buraya Taşın ({cost})',
       reserveFail: 'Kasa rezervi yetersiz',
       unlockTierAction: 'Kademe {t} Aç & Taşın',
       statBudget: '💰 Bütçe',
@@ -246,7 +246,7 @@
       polCatFin: 'Finance',
       polCatHR: 'HR',
       mapAll: 'All 39',
-      lateralMove: 'Move Same Tier ({cost})',
+      lateralMove: 'Move Here ({cost})',
       reserveFail: 'Low cash reserve',
       unlockTierAction: 'Unlock Tier {t} & Move',
       statBudget: '💰 Budget',
@@ -874,8 +874,8 @@
     return s;
   }
 
-  function trRole(role) {
-    return curLang === 'en' ? (ROLE_EN[role] || role) : role;
+  function trRole(role, lang = curLang) {
+    return lang === 'en' ? (ROLE_EN[role] || role) : role;
   }
 
   function trTitle(title) {

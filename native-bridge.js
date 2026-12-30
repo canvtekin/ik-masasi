@@ -23,6 +23,23 @@
     } catch {}
   }
 
+  // Saves live in browser storage, which other pages on the same origin (and the player) can edit.
+  // Every save is parsed here: no string can carry markup, no number can be infinite
+  // (the limit stays above Date.now(), which employee ids are based on).
+  function parseSave(raw) {
+    return JSON.parse(raw, (key, v) => {
+      if (typeof v === 'string') return v.replace(/[<>]/g, '');
+      if (typeof v === 'number') return Math.max(-1e15, Math.min(1e15, v));
+      return v;
+    });
+  }
+
+  function esc(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   function savePref(key, value) {
     try { localStorage.setItem(key, value); } catch {}
     const { Preferences } = getPlugins();
@@ -63,13 +80,19 @@
   }
 
   // Rewarded ad hook: plugs cleanly into AdMob in native build; grants demo consultation on web
-  function showRewardedConsultant(onReward) {
+  // onEnd always runs (rewarded, dismissed or failed) so the caller can release its lock
+  function showRewardedConsultant(onReward, onEnd) {
     const { AdMob } = getPlugins();
     if (AdMob && AdMob.showRewardVideoAd) {
-      AdMob.showRewardVideoAd().then(() => onReward && onReward()).catch(() => {});
+      Promise.resolve()
+        .then(() => AdMob.showRewardVideoAd())
+        .then(() => onReward && onReward())
+        .catch(() => {})
+        .then(() => onEnd && onEnd());
       return;
     }
     if (onReward) onReward();
+    if (onEnd) onEnd();
   }
 
   // Game Center / Play Games hook
@@ -83,6 +106,8 @@
   window.NativeBridge = {
     isNative,
     haptic,
+    parseSave,
+    esc,
     savePref,
     removePref,
     hydrateFromPreferences,

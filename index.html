@@ -118,7 +118,7 @@
     }
     .stat.flash-pos { border-color: #10b981; transform: translateY(-2px); background: #ecfdf5; }
     .stat.flash-neg { border-color: #f43f5e; transform: translateY(1px); background: #fff1f2; }
-    .stat-label { font-size: 9px; color: #64748b; display: block; font-weight: 800; letter-spacing: 0.01em; }
+    .stat-label { font-size: 10px; color: #64748b; display: block; font-weight: 800; letter-spacing: 0.01em; }
     .stat-val { font-size: 13px; font-weight: 900; margin-top: 2px; display: block; letter-spacing: -0.02em; color: #16243d; }
     .stat-val.low { color: #e11d48; }
     .stat-val.ok { color: #059669; }
@@ -157,7 +157,7 @@
     }
     .tab-btn {
       border: 1.5px solid transparent; background: transparent; color: #6b7280;
-      font-size: 9px; font-weight: 800; padding: 6px 2px 5px;
+      font-size: 10px; font-weight: 800; padding: 6px 2px 5px;
       border-radius: 13px;
       cursor: pointer; position: relative;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -165,7 +165,7 @@
       white-space: nowrap;
     }
     .tab-ico { font-size: 16px; line-height: 1.05; display: block; }
-    .tab-lbl { font-size: 8.8px; line-height: 1.05; letter-spacing: 0.01em; }
+    .tab-lbl { font-size: 10px; line-height: 1.05; letter-spacing: 0.01em; }
     .tab-btn:active { transform: scale(0.92); }
     .tab-btn.active {
       color: #0369a1;
@@ -471,10 +471,10 @@
       z-index: 4;
     }
     .pin-name { font-size: 10.5px; font-weight: 900; white-space: nowrap; color: #16243d; }
-    .pin-req { font-size: 9.2px; font-weight: 800; color: #b45309; white-space: nowrap; }
+    .pin-req { font-size: 10px; font-weight: 800; color: #b45309; white-space: nowrap; }
     .pin-req.ok { color: #047857; }
     .map-side-label {
-      position: absolute; font-size: 9.5px; font-weight: 900;
+      position: absolute; font-size: 10px; font-weight: 900;
       letter-spacing: 0.16em; text-transform: uppercase;
       color: rgba(22, 36, 61, 0.45); pointer-events: none;
     }
@@ -598,7 +598,7 @@
       box-shadow: 0 3px 0 #f0e6d6;
       border-radius: 13px; padding: 8px 4px; text-align: center;
     }
-    .forecast-box small { font-size: 9px; color: #64748b; display: block; font-weight: 800; }
+    .forecast-box small { font-size: 10px; color: #64748b; display: block; font-weight: 800; }
     .forecast-box strong { font-size: 12px; font-weight: 900; display: block; margin-top: 2px; }
 
     .overlay {
@@ -758,7 +758,7 @@
       flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
       padding: 10px 12px 14px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
-      align-content: start;
+      grid-auto-rows: max-content; align-content: start;
       scrollbar-width: thin; scrollbar-color: rgba(14,165,233,0.45) transparent;
     }
     .boss-select-grid::-webkit-scrollbar { width: 5px; }
@@ -800,14 +800,14 @@
       border: 1.5px solid #fff;
     }
     .bs-name { font-size: 11.8px; font-weight: 900; color: #16243d; line-height: 1.15; }
-    .bs-role { font-size: 9.2px; font-weight: 700; color: #0284c7; line-height: 1.15; }
+    .bs-role { font-size: 10px; font-weight: 700; color: #0284c7; line-height: 1.15; }
     .bs-bars { display: flex; flex-direction: column; gap: 2.5px; margin-top: 2px; }
-    .bs-bar-row { display: flex; align-items: center; gap: 4px; font-size: 8.5px; font-weight: 800; color: #64748b; }
-    .bs-bar-row span { width: 34px; flex-shrink: 0; }
+    .bs-bar-row { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: #64748b; }
+    .bs-bar-row span { width: 44px; flex-shrink: 0; }
     .bs-bar-track { flex: 1; height: 4px; border-radius: 99px; background: #e9eef5; overflow: hidden; }
     .bs-bar-track i { display: block; height: 100%; border-radius: 99px; }
     .bs-perk {
-      font-size: 9.2px; font-weight: 700; color: #78350f;
+      font-size: 10px; font-weight: 700; color: #78350f;
       background: #fffbeb; border: 1px solid #fde68a;
       border-radius: 8px; padding: 3px 6px; line-height: 1.28;
     }
@@ -822,8 +822,8 @@
     .promo-btn { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; }
     .promo-btn small { font-size: 10px; opacity: 0.9; font-weight: 700; }
     .map-pin { min-width: 72px; padding: 4px 7px; border-radius: 12px; }
-    .pin-name { font-size: 9.4px; }
-    .pin-req { font-size: 8.1px; }
+    .pin-name { font-size: 10px; }
+    .pin-req { font-size: 10px; }
 
     /* Hidden-to-Revealed Candidate Stat Radar (Verim / Uyum / Risk) */
     .radar-grid {
@@ -840,9 +840,9 @@
     .radar-box.revealed-bad { background: #fff1f2; border-color: #fda4af; }
     .radar-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 9.5px; font-weight: 800; color: #475569;
+      font-size: 10px; font-weight: 800; color: #475569;
     }
-    .radar-top strong { font-size: 9.5px; font-weight: 900; color: #94a3b8; }
+    .radar-top strong { font-size: 10px; font-weight: 900; color: #94a3b8; }
     .radar-box.revealed-good .radar-top strong { color: #059669; }
     .radar-box.revealed-mid .radar-top strong { color: #d97706; }
     .radar-box.revealed-bad .radar-top strong { color: #e11d48; }
@@ -903,7 +903,7 @@
     .o3d-tag {
       position: absolute; transform: translate(-50%, -100%);
       display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 9.5px; font-weight: 900; color: #16243d;
+      font-size: 10px; font-weight: 900; color: #16243d;
       text-shadow: 0 1px 0 rgba(255,255,255,0.95), 0 0 6px rgba(255,255,255,0.9);
       white-space: nowrap;
     }
@@ -913,11 +913,11 @@
     }
     .o3d-tag-player {
       background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
-      padding: 1px 7px; border-radius: 999px; font-size: 9px;
+      padding: 1px 7px; border-radius: 999px; font-size: 10px;
       box-shadow: 0 2px 6px rgba(22,36,61,0.16);
     }
     .o3d-pill {
-      padding: 1px 6px; border-radius: 999px; font-size: 8.5px; font-weight: 900; color: #fff;
+      padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 900; color: #fff;
       box-shadow: 0 2px 6px rgba(22,36,61,0.22);
     }
     .o3d-pill.warn { background: #f43f5e; animation: dotPulse 1.1s ease-in-out infinite; }
@@ -967,7 +967,7 @@
     }
     .ach-item.unlocked { background: #ecfdf5; border-color: #6ee7b7; opacity: 1; }
     .ach-item strong { font-size: 11px; color: #16243d; font-weight: 900; }
-    .ach-item small { font-size: 9.5px; color: #64748b; font-weight: 700; line-height: 1.25; }
+    .ach-item small { font-size: 10px; color: #64748b; font-weight: 700; line-height: 1.25; }
     .emp-history {
       font-size: 10px; color: #475569; background: #f8fafc;
       border-radius: 9px; padding: 5px 8px; border: 1px solid #e2e8f0;
@@ -1079,7 +1079,7 @@
     .map-dot-tag {
       position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
       background: #16243d; color: #ffffff;
-      font-size: 9.5px; font-weight: 900; padding: 2px 7px;
+      font-size: 10px; font-weight: 900; padding: 2px 7px;
       border-radius: 999px; white-space: nowrap; pointer-events: none;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.3);
     }
@@ -1098,7 +1098,7 @@
       background: #e0f2fe; border-color: #38bdf8; color: #0369a1;
     }
     .pol-cd-pill {
-      font-size: 9.5px; font-weight: 900; color: #b45309;
+      font-size: 10px; font-weight: 900; color: #b45309;
       background: #fef3c7; border: 1px solid #fcd34d;
       padding: 2px 6px; border-radius: 999px; margin-left: 4px;
     }
@@ -1141,11 +1141,11 @@
     @media (max-width: 520px) {
       .topbar { padding-left: 10px; padding-right: 10px; }
       .logo { font-size: 15.5px; }
-      .office-sub { max-width: 118px; font-size: 9.2px; }
-      .map-btn-top { white-space: nowrap; padding: 4px 7px; font-size: 9.8px; }
-      .day-pill { padding: 4px 7px; font-size: 9.5px; }
+      .office-sub { max-width: 118px; font-size: 10px; }
+      .map-btn-top { white-space: nowrap; padding: 4px 7px; font-size: 10px; }
+      .day-pill { padding: 4px 7px; font-size: 10px; }
       .icon-toggle { padding: 4px 5px; font-size: 11px; min-width: 28px; min-height: 28px; }
-      .lang-toggle-btn { padding: 4px 6px; font-size: 9.5px; }
+      .lang-toggle-btn { padding: 4px 6px; font-size: 10px; }
     }
   </style>
 </head>
@@ -1503,7 +1503,7 @@
           <button class="diff-btn" id="diff-hard" onclick="setDifficulty('hard')">🔴 Acımasız</button>
         </div>
         <div class="bs-summary" id="bs-summary">Bir patron seç ve kariyerine başla.</div>
-        <div id="lbl-boss-packs" style="font-size:9.5px;color:#64748b;text-align:center;font-weight:700;">✨ Fair Model: Ekstra hikâyeli patron paketleri yakında — Token satışı yok!</div>
+        <div id="lbl-boss-packs" style="font-size:10px;color:#64748b;text-align:center;font-weight:700;">✨ Fair Model: Ekstra hikâyeli patron paketleri yakında — Token satışı yok!</div>
         <button class="btn btn-green" id="btn-start-boss" onclick="confirmBossSelection()">Bu Patronla Başla →</button>
       </div>
     </div>
@@ -2041,6 +2041,11 @@
       }
     };
 
+    // Messages kept on screen/in the save hold both languages, so TR/EN toggles translate them too.
+    // Old saves may still contain plain strings; biText passes those through.
+    const bi = (build) => ({ tr: build(false), en: build(true) });
+    const biText = (m) => (m && typeof m === 'object') ? (I18N.getLang() === 'en' ? m.en : m.tr) : (m || '');
+    const esc = window.NativeBridge.esc;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const rand = (min, max) => Math.random() * (max - min) + min;
     const fmtMoney = (n) => {
@@ -2152,9 +2157,9 @@
         bossProfile: bp, hrTitle: "İK Uzmanı", promoted: false,
         ap: 2, offer: 'fair', usedClues: {},
         employees: [], hiredTotal: 0, firedTotal: 0, paidTotal: 0, maxBudget: bp.budget,
-        lastNews: (window.I18N && I18N.getLang() === 'en')
+        lastNews: bi(en => en
           ? `${bp.name}: Starting in ${dist.en}! Conquer all 39 Istanbul districts.`
-          : `${bp.name} ile ${dist.name}'te zorlu başlangıç! 39 ilçede zirveye çık.`,
+          : `${bp.name} ile ${dist.name}'te zorlu başlangıç! 39 ilçede zirveye çık.`),
         current: null, conflict: null,
         bossChat: BOSS_MESSAGES[0], bossAnswered: false,
         bossFlags: {}, bossQueue: [], bossSeenIds: [BOSS_MESSAGES[0].id],
@@ -2428,11 +2433,11 @@
       if (d.tokens) state.tokens += d.tokens;
       state.calendarEvent = null;
       const en = I18N.getLang() === 'en';
-      const msg = en ? `📅 Resolved: ${ev.titleEn}` : `📅 Karar verildi: ${ev.titleTr}`;
+      const msg = bi(en => en ? `📅 Resolved: ${ev.titleEn}` : `📅 Karar verildi: ${ev.titleTr}`);
       state.lastNews = msg;
       flashStatDeltas(d);
       feedback('sm', choice === 'A' ? 'praise' : 'click');
-      showToast(msg);
+      showToast(biText(msg));
       renderCalendarEvent();
       updateHUD();
       checkGameOver();
@@ -2446,7 +2451,9 @@
       if (emp.history.length > 3) emp.history.length = 3;
     }
 
+    let consultantPending = false; // an ad is on screen; blocks double taps until it ends
     function useConsultantBoost() {
+      if (consultantPending) return;
       ensureExtras();
       const en = I18N.getLang() === 'en';
       if (state.consultantUsedDay === state.day) {
@@ -2454,6 +2461,7 @@
         return;
       }
       const grant = () => {
+        if (state.consultantUsedDay === state.day) return;
         state.consultantUsedDay = state.day;
         state.ap += 1;
         feedback('sm', 'coin');
@@ -2461,8 +2469,13 @@
         renderCandidate();
         save();
       };
-      if (window.NativeBridge) window.NativeBridge.showRewardedConsultant(grant);
-      else grant();
+      const btn = document.getElementById('btn-consultant');
+      consultantPending = true;
+      if (btn) btn.disabled = true;
+      window.NativeBridge.showRewardedConsultant(grant, () => {
+        consultantPending = false;
+        if (btn) btn.disabled = false;
+      });
     }
 
     function calcSynergy() {
@@ -2493,7 +2506,7 @@
       if (toxics >= 2) { revMult -= 0.15; fightMod += 18; isBad = true; notes.push(en ? '🔥 Chaos Effect (2+ Toxic/Nepo): -15% Rev, Drama ↑' : '🔥 Kaos Etkisi (2+ Toksik/Torpil): -%15 Gelir, Kavga ↑'); }
 
       if (state && state.neededRole) {
-        const nr = window.I18N ? I18N.trRole(state.neededRole) : state.neededRole;
+        const nr = esc(I18N.trRole(state.neededRole));
         notes.unshift(en
           ? `📌 Urgent Open Role: ${nr} (+12K ₺ · +2🪙 hire bonus)`
           : `📌 Acil Açık Pozisyon: ${nr} (+12K ₺ · +2🪙 işe alım primi)`);
@@ -2506,7 +2519,7 @@
       ensureExtras();
       const ct = state.contract;
       const left = Math.max(0, ct.deadline - state.day);
-      const lbl = window.I18N ? I18N.trPhrase(ct.label) : ct.label;
+      const lbl = esc(I18N.trPhrase(ct.label));
       const prefix = window.I18N ? I18N.t('contractPrefix', { label: lbl, left }) : `📜 <b>Hedef:</b> ${lbl} (${left}g kaldı)`;
       document.getElementById('contract-strip').innerHTML =
         `<span>${prefix}</span><span style="color:#047857;font-weight:900;white-space:nowrap;">+${fmtMoney(ct.rewardCash)} · +${ct.rewardTok}🪙</span>`;
@@ -2770,23 +2783,23 @@
       if (n.mode === 'slack') {
         tag.textContent = I18N.t('walkSlacking');
         tag.className = 'tag warn';
-        box.innerHTML = `<b>${e.avatar} ${e.name}</b> · ${roleTxt}<br>${I18N.t('walkSlackingDesc')}${opsNote}`;
+        box.innerHTML = `<b>${esc(e.avatar)} ${esc(e.name)}</b> · ${esc(roleTxt)}<br>${I18N.t('walkSlackingDesc')}${opsNote}`;
       } else if (n.mode === 'coffee') {
         tag.textContent = I18N.t('walkCoffee');
         tag.className = 'tag blue';
-        box.innerHTML = `<b>${e.avatar} ${e.name}</b> · ${roleTxt}<br>${I18N.t('walkCoffeeDesc', { m: e.mood })}${opsNote}`;
+        box.innerHTML = `<b>${esc(e.avatar)} ${esc(e.name)}</b> · ${esc(roleTxt)}<br>${I18N.t('walkCoffeeDesc', { m: e.mood })}${opsNote}`;
       } else if (n.mode === 'canteen') {
         tag.textContent = I18N.t('walkCanteen');
         tag.className = 'tag blue';
-        box.innerHTML = `<b>${e.avatar} ${e.name}</b> · ${roleTxt}<br>${I18N.t('walkCanteenDesc', { m: e.mood })}${opsNote}`;
+        box.innerHTML = `<b>${esc(e.avatar)} ${esc(e.name)}</b> · ${esc(roleTxt)}<br>${I18N.t('walkCanteenDesc', { m: e.mood })}${opsNote}`;
       } else if (n.mode === 'pod') {
         tag.textContent = I18N.t('walkPod');
         tag.className = 'tag good';
-        box.innerHTML = `<b>${e.avatar} ${e.name}</b> · ${roleTxt}<br>${I18N.t('walkPodDesc', { m: e.mood })}${opsNote}`;
+        box.innerHTML = `<b>${esc(e.avatar)} ${esc(e.name)}</b> · ${esc(roleTxt)}<br>${I18N.t('walkPodDesc', { m: e.mood })}${opsNote}`;
       } else {
         tag.textContent = I18N.t('walkWorking');
         tag.className = 'tag good';
-        box.innerHTML = `<b>${e.avatar} ${e.name}</b> · ${roleTxt}<br>${I18N.t('walkWorkingDesc', { rev: fmtMoney(e.dailyRev), m: e.mood })}${opsNote}`;
+        box.innerHTML = `<b>${esc(e.avatar)} ${esc(e.name)}</b> · ${esc(roleTxt)}<br>${I18N.t('walkWorkingDesc', { rev: fmtMoney(e.dailyRev), m: e.mood })}${opsNote}`;
       }
     }
 
@@ -3310,14 +3323,51 @@
 
     let selectedMapDistrictId = 'esenyurt';
     let mapTierFilter = 0;
+    // Turns a stored save into a usable state, or null if it can't be one.
+    // Wrong types fall back to defaults and numbers are kept inside the ranges the game can produce.
+    function loadSave(raw) {
+      let s;
+      try { s = window.NativeBridge.parseSave(raw); } catch { return null; }
+      const isObj = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
+      if (!isObj(s) || !isObj(s.current)) return null;
+      const num = (o, k, def, min, max) => {
+        o[k] = typeof o[k] === 'number' ? clamp(o[k], min, max) : def;
+      };
+      const person = (p) => {
+        if (!isObj(p) || typeof p.name !== 'string' || typeof p.role !== 'string') return false;
+        num(p, 'salary', 30000, 0, 1e7); num(p, 'dailyRev', 0, 0, 1e6); num(p, 'mood', 60, 0, 100);
+        num(p, 'exp', 1, 0, 60);
+        if (p.daysWorked !== undefined) num(p, 'daysWorked', 0, 0, 1e5);
+        if (isObj(p.stats)) ['perf', 'fit', 'risk'].forEach(k => num(p.stats, k, 50, 0, 100));
+        else delete p.stats;
+        if (!Array.isArray(p.history)) delete p.history;
+        return true;
+      };
+      if (!person(s.current) || !isObj(s.current.clues)) return null;
+      s.employees = (Array.isArray(s.employees) ? s.employees : []).filter(person);
+      s.bossProfile = BOSSES.find(b => b.id === (s.bossProfile || {}).id) || BOSSES[0];
+      num(s, 'day', 1, 1, 1e5); num(s, 'budget', s.bossProfile.budget, -1e9, 1e9);
+      num(s, 'boss', 60, 0, 100); num(s, 'team', 60, 0, 100); num(s, 'rep', 45, 0, 100);
+      num(s, 'tokens', 0, 0, 9999); num(s, 'ap', 2, 0, 9); num(s, 'maxBudget', s.budget, -1e9, 1e9);
+      num(s, 'hiredTotal', 0, 0, 1e6); num(s, 'firedTotal', 0, 0, 1e6); num(s, 'paidTotal', 0, 0, 1e12);
+      if (!isObj(s.usedClues)) s.usedClues = {};
+      if (!isObj(s.bossChat) || !Array.isArray(s.bossChat.replies)) s.bossChat = BOSS_MESSAGES[0];
+      if (s.contract !== undefined && !isObj(s.contract)) delete s.contract;
+      if (!isObj(s.conflict)) s.conflict = null;
+      if (!isObj(s.policies)) s.policies = {};
+      POLICY_DEFS.forEach(d => {
+        const v = s.policies[d.key];
+        s.policies[d.key] = Number.isInteger(v) && v >= d.min && v <= d.max ? v : DEFAULT_POLICIES[d.key];
+      });
+      return s;
+    }
+
     var state = null;
     state = (() => {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.current) return parsed;
-        }
+        const saved = raw ? loadSave(raw) : null;
+        if (saved) return saved;
       } catch {}
       const s = freshState('haluk', 'esenyurt');
       s.current = generateCandidate(1);
@@ -3346,8 +3396,10 @@
         return { mode: 'current', target, canMove: true };
       }
       if (target.tier <= curTier) {
-        const nextCost = ISTANBUL.getTierCfg(Math.min(MAX_TIER, curTier + 1)).cost || 90000;
-        const lateralCost = target.tier === state.officeLv ? Math.round(nextCost * 0.25) : 0;
+        // Moving down is free; same tier or back up costs 25% of the tier above the target,
+        // so stepping down and returning is never cheaper than a direct same-tier move.
+        const nextCost = ISTANBUL.getTierCfg(Math.min(MAX_TIER, target.tier + 1)).cost;
+        const lateralCost = target.tier >= state.officeLv ? Math.round(nextCost * 0.25) : 0;
         const capOk = state.employees.length <= targetCap;
         return {
           mode: 'lateral', target, cost: lateralCost, capOk, targetCap,
@@ -3400,7 +3452,7 @@
         state.districtId = ev.target.id;
         state.officeLv = ev.target.tier;
         state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, ev.target.tier);
-        state.movedOnDay = state.day;
+        if (ev.cost > 0) state.movedOnDay = state.day; // free moves don't renew the empty-desk grace
         flashStatDeltas({ budget: -ev.cost });
         feedback('sm', 'hire');
         const locOff = ISTANBUL.buildOfficeObj(ev.target.id, I18N.getLang());
@@ -3527,7 +3579,7 @@
           <div class="conflict-title" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
             <span>${I18N.t('conflictHeader')}</span>${badge}
           </div>
-          <div class="conflict-desc">${c.text}</div>
+          <div class="conflict-desc">${esc(biText(c.text))}</div>
           <div class="conflict-actions">
             <button class="btn btn-green btn-sm" onclick="resolveConflict('mediate')">${I18N.t('btnMediate')}<br><small style="opacity:0.85;">${medCost}</small></button>
             <button class="btn btn-amber btn-sm" onclick="resolveConflict('warn')">${I18N.t('btnWarnConf')}<br><small style="opacity:0.85;">${I18N.t('btnWarnConfSub')}</small></button>
@@ -3549,45 +3601,45 @@
       if (tier === 'petty') {
         if (choice === 'mediate') {
           d.budget = -4000; d.team = 2; d.boss = -2;
-          msg = en ? '☕ Spent 4K on petty drama — boss chuckled.' : '☕ Saçma mevzu için 4K harcadın, patron güldü.';
+          msg = bi(en => en ? '☕ Spent 4K on petty drama — boss chuckled.' : '☕ Saçma mevzu için 4K harcadın, patron güldü.');
         } else if (choice === 'warn') {
           d.team = -5; d.boss = 2;
           if (a) a.mood = clamp(a.mood - 6);
           if (b) b.mood = clamp(b.mood - 6);
-          msg = en ? '📢 Escalated petty drama — both got tense.' : '📢 Küçük konuyu büyüttün, ikisi de gerildi.';
+          msg = bi(en => en ? '📢 Escalated petty drama — both got tense.' : '📢 Küçük konuyu büyüttün, ikisi de gerildi.');
         } else {
           d.team = 4; d.boss = 3;
-          msg = en ? '🙈 Smartly ignored it! They laughed it off 10 min later (+Team, +Boss).' : '🙈 Akıllıca boşverdin! 10 dk sonra barışıp güldüler (+Takım, +Patron).';
+          msg = bi(en => en ? '🙈 Smartly ignored it! They laughed it off 10 min later (+Team, +Boss).' : '🙈 Akıllıca boşverdin! 10 dk sonra barışıp güldüler (+Takım, +Patron).');
         }
       } else if (tier === 'heavy') {
         if (choice === 'mediate') {
           d.budget = -6000; d.team = 10; d.boss = 4;
           if (a) a.mood = clamp(a.mood + 12);
           if (b) b.mood = clamp(b.mood + 12);
-          msg = en ? '🤝 Defused the major fight with a 6K mediation session (+10% Team)!' : '🤝 Büyük kavgayı 6K seans & kahveyle çözdün (+10% Takım)!';
+          msg = bi(en => en ? '🤝 Defused the major fight with a 6K mediation session (+10% Team)!' : '🤝 Büyük kavgayı 6K seans & kahveyle çözdün (+10% Takım)!');
         } else if (choice === 'warn') {
           d.boss = 7; d.team = -7;
           if (a) { a.mood = clamp(a.mood - 12); a.dailyRev = Math.round(a.dailyRev * 1.04); }
           if (b) { b.mood = clamp(b.mood - 12); b.dailyRev = Math.round(b.dailyRev * 1.04); }
-          msg = en ? '📢 Issued formal write-ups — boss approved, office turned icy.' : '📢 Sert tutanak tuttun; patron beğendi ama ofis buz gibi.';
+          msg = bi(en => en ? '📢 Issued formal write-ups — boss approved, office turned icy.' : '📢 Sert tutanak tuttun; patron beğendi ama ofis buz gibi.');
         } else {
           d.team = -12; d.boss = -7; d.rep = -5;
-          msg = en ? '🙈 Ignored a major fight — office morale tanked! (-12% Team, -7% Boss)' : '🙈 Büyük kavgayı boşverdin, tüm ofis karıştı! (-12% Takım, -7% Patron)';
+          msg = bi(en => en ? '🙈 Ignored a major fight — office morale tanked! (-12% Team, -7% Boss)' : '🙈 Büyük kavgayı boşverdin, tüm ofis karıştı! (-12% Takım, -7% Patron)');
         }
       } else {
         if (choice === 'mediate') {
           d.team = 7; d.budget = -2000;
           if (a) a.mood = clamp(a.mood + 8);
           if (b) b.mood = clamp(b.mood + 8);
-          msg = en ? '🤝 Mediated and reconciled both teammates (+7% Team).' : '🤝 Ara bulup iki tarafı barıştırdın (+7% Takım).';
+          msg = bi(en => en ? '🤝 Mediated and reconciled both teammates (+7% Team).' : '🤝 Ara bulup iki tarafı barıştırdın (+7% Takım).');
         } else if (choice === 'warn') {
           d.boss = 5; d.team = -4;
           if (a) { a.mood = clamp(a.mood - 8); a.dailyRev = Math.round(a.dailyRev * 1.05); }
           if (b) { b.mood = clamp(b.mood - 8); b.dailyRev = Math.round(b.dailyRev * 1.05); }
-          msg = en ? '📢 Warned both formally — tempo picked up.' : '📢 İkisine de resmi uyarı verdin, iş temposu arttı.';
+          msg = bi(en => en ? '📢 Warned both formally — tempo picked up.' : '📢 İkisine de resmi uyarı verdin, iş temposu arttı.');
         } else {
           d.team = -6; d.boss = -4;
-          msg = en ? '🙈 Stayed out of it — tension spread across the floor.' : '🙈 Müdahale etmedin, gerginlik ofise yayıldı.';
+          msg = bi(en => en ? '🙈 Stayed out of it — tension spread across the floor.' : '🙈 Müdahale etmedin, gerginlik ofise yayıldı.');
         }
       }
       if (a && b) {
@@ -3604,7 +3656,7 @@
       flashStatDeltas(d);
       feedback(choice === 'mediate' ? 'sm' : tier === 'petty' && choice === 'ignore' ? 'sm' : 'md',
         (choice === 'mediate' || (tier === 'petty' && choice === 'ignore')) ? 'praise' : 'warn');
-      showToast(msg);
+      showToast(biText(msg));
       renderConflictCard();
       updateHUD();
       checkGameOver();
@@ -3671,7 +3723,7 @@
       renderCalendarEvent();
       renderContractStrip();
       const c = state.current;
-      document.getElementById('news-text').textContent = state.lastNews;
+      document.getElementById('news-text').textContent = biText(state.lastNews);
       document.getElementById('c-avatar').textContent = c.avatar;
       const rBadge = document.getElementById('c-react-badge');
       if (rBadge && !Object.keys(state.usedClues || {}).length) rBadge.className = 'react-badge';
@@ -3684,10 +3736,10 @@
       document.getElementById('c-quote').textContent = `“${I18N.trPhrase(c.quote, bossFirst, activeBp.gender)}”`;
       const isNeeded = state.neededRole && c.role === state.neededRole;
       document.getElementById('c-tags').innerHTML =
-        `<span class="tag blue">${c.city}</span><span class="tag">${I18N.t('expTag', { exp: c.exp })}</span>` +
+        `<span class="tag blue">${esc(c.city)}</span><span class="tag">${I18N.t('expTag', { exp: c.exp })}</span>` +
         (isNeeded
           ? `<span class="tag good">${I18N.t('urgentTag')}</span>`
-          : `<span class="tag">${I18N.t('seekingTag', { role: I18N.trRole(state.neededRole) })}</span>`);
+          : `<span class="tag">${I18N.t('seekingTag', { role: esc(I18N.trRole(state.neededRole)) })}</span>`);
       const lieEl = document.getElementById('lie-banner');
       if (lieEl) {
         lieEl.textContent = I18N.t('lieDetected');
@@ -3752,13 +3804,13 @@
             </div>`
           : '';
         const histHtml = (e.history && e.history.length)
-          ? `<div class="emp-history">${e.history.slice(0, 2).map(h => `<span>📝 ${I18N.getLang() === 'en' ? h.en : h.tr}</span>`).join('')}</div>`
+          ? `<div class="emp-history">${e.history.slice(0, 2).map(h => `<span>📝 ${esc(biText(h))}</span>`).join('')}</div>`
           : '';
         return `<div class="emp-card card-enter">
           <div class="emp-top">
             <div>
-              <div class="emp-name">${e.avatar} ${e.name} ${badge}</div>
-              <div class="emp-sub">${I18N.t('empSub', { role: I18N.trRole(e.role), sal: fmtMoney(e.salary), rev: fmtMoney(e.dailyRev * 30) })}</div>
+              <div class="emp-name">${esc(e.avatar)} ${esc(e.name)} ${badge}</div>
+              <div class="emp-sub">${I18N.t('empSub', { role: esc(I18N.trRole(e.role)), sal: fmtMoney(e.salary), rev: fmtMoney(e.dailyRev * 30) })}</div>
               ${statPills}
             </div>
             <div style="font-size:11px;font-weight:800;color:${moodColor};">${I18N.t('empMorale', { n: e.mood })}</div>
@@ -3799,7 +3851,7 @@
       document.getElementById('boss-msg').textContent = (chat.msg || '').replace(/\{BOSS\}/g, bp.name);
       document.getElementById('boss-replies').innerHTML = chat.replies.map((r, i) => `
         <button class="boss-reply" ${state.bossAnswered ? 'disabled' : ''} onclick="replyBoss(${i})">
-          <span>${r.text.replace(/\{BOSS\}/g, bp.name)}</span><small>${r.sub}</small>
+          <span>${esc(r.text.replace(/\{BOSS\}/g, bp.name))}</span><small>${esc(r.sub)}</small>
         </button>`).join('');
       const loanBtn = document.getElementById('btn-boss-loan');
       if (loanBtn) {
@@ -4122,7 +4174,7 @@
       const curMaxTier = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1);
       const nextTierCfg = curMaxTier < MAX_TIER ? ISTANBUL.getTierCfg(curMaxTier + 1) : null;
       let deltas = { budget: m.netRev, boss: m.bossDelta, team: m.moraleDelta, tokens: 0 };
-      let msg = extraNews || (en
+      let msg = extraNews || bi(en => en
         ? `Day ${state.day} net: ${m.netRev >= 0 ? '+' : ''}${fmtMoney(m.netRev)}`
         : `Gün ${state.day} net: ${m.netRev >= 0 ? '+' : ''}${fmtMoney(m.netRev)}`);
 
@@ -4131,7 +4183,7 @@
       if (state.skipStreak >= 3) {
         const sPen = adjustBossDelta(-2 * (state.skipStreak - 2));
         deltas.boss += sPen;
-        msg = en ? `⚠️ Boss hates stalling (${state.skipStreak} skips · ${sPen}% Boss)!` : `⚠️ Patron oyalanmana kızdı (${state.skipStreak} gün pas · ${sPen}% Patron)!`;
+        msg = bi(en => en ? `⚠️ Boss hates stalling (${state.skipStreak} skips · ${sPen}% Boss)!` : `⚠️ Patron oyalanmana kızdı (${state.skipStreak} gün pas · ${sPen}% Patron)!`);
       }
       const minActiveStaff = Math.max(1, curTierCfg.minStaff || 0);
       if (state.day > 3 && state.employees.length < minActiveStaff) {
@@ -4167,13 +4219,13 @@
       const bp = getActiveBoss();
       if (state.districtId === 'bagcilar' && state.day % 5 === 0) {
         deltas.budget += 5000;
-        if (!extraNews) msg = en ? '🧵 Bagcilar local trade deal closed (+5K ₺).' : '🧵 Bağcılar esnaf işi kapandı (+5K ₺).';
+        if (!extraNews) msg = bi(en => en ? '🧵 Bagcilar local trade deal closed (+5K ₺).' : '🧵 Bağcılar esnaf işi kapandı (+5K ₺).');
       }
       if (bp.id === 'tuncay' && state.day % 4 === 0) {
         deltas.budget += 8000;
-        if (!extraNews) msg = en
+        if (!extraNews) msg = bi(en => en
           ? `⛳ Tuncay Bey's golf network sent a VIP deal (+8K ₺).`
-          : `⛳ Tuncay Bey'in kulüp çevresinden VIP iş geldi (+8K ₺).`;
+          : `⛳ Tuncay Bey'in kulüp çevresinden VIP iş geldi (+8K ₺).`);
       }
       if (state.day % 30 === 0) {
         // Always reset monthly profit accumulator on Day 30 so empty months never carry over!
@@ -4191,9 +4243,9 @@
           deltas.tokens += monthTok;
           feedback('lg', 'warn');
           unlockAchievement('survivor_30');
-          msg = en
+          msg = bi(en => en
             ? `💸 Payday! -${fmtMoney(pay)} pay, -${fmtMoney(tax)} tax${profitBonus ? `, -${fmtMoney(profitBonus)} bonus` : ''} (+${monthTok}🪙).`
-            : `💸 Maaş günü! -${fmtMoney(pay)} maaş, -${fmtMoney(tax)} vergi${profitBonus ? `, -${fmtMoney(profitBonus)} kâr primi` : ''} (+${monthTok}🪙).`;
+            : `💸 Maaş günü! -${fmtMoney(pay)} maaş, -${fmtMoney(tax)} vergi${profitBonus ? `, -${fmtMoney(profitBonus)} kâr primi` : ''} (+${monthTok}🪙).`);
         }
       } else if (state.employees.length >= 1 && Math.random() < m.churnRate) {
         const risky = state.employees.find(e => e.stats && e.stats.risk >= 65);
@@ -4203,30 +4255,30 @@
           pruneNpcStates();
           deltas.team -= 7; state.rep = clamp(state.rep - 5);
           feedback('md', 'alarm');
-          msg = en
+          msg = bi(en => en
             ? `🦈 A rival agency poached your star ${starLow.name}! (-5% Rep)`
-            : `🦈 Rakip ajans yıldızın ${starLow.name}'i kaptı! (-5% İtibar)`;
+            : `🦈 Rakip ajans yıldızın ${starLow.name}'i kaptı! (-5% İtibar)`);
         } else if (risky && Math.random() < 0.5) {
           const loss = Math.max(4000, Math.round((m.grossRev * 1.4) / 1000) * 1000);
           deltas.budget -= loss; deltas.boss -= 5; state.rep = clamp(state.rep - 4);
           feedback('md', 'warn');
-          msg = en
+          msg = bi(en => en
             ? `💥 ${risky.name} upset a key client — contract cancelled! (-${fmtMoney(loss)})`
-            : `💥 ${risky.name} müşteriyi kızdırdı, sözleşme iptal! (-${fmtMoney(loss)})`;
+            : `💥 ${risky.name} müşteriyi kızdırdı, sözleşme iptal! (-${fmtMoney(loss)})`);
         } else if (Math.random() < 0.55) {
           const delayLoss = Math.round(m.grossRev * 0.6 * (m.delayMult || 1));
           deltas.budget -= delayLoss;
           feedback('sm', 'warn');
-          msg = en
+          msg = bi(en => en
             ? `⏳ Client delayed payment (-${fmtMoney(delayLoss)} cashflow).`
-            : `⏳ Müşteri ödemeyi erteledi (-${fmtMoney(delayLoss)} tahsilat).`;
+            : `⏳ Müşteri ödemeyi erteledi (-${fmtMoney(delayLoss)} tahsilat).`);
         } else {
           const pen = Math.max(3500, Math.round((m.grossRev * 1.1) / 1000) * 1000);
           deltas.budget -= pen;
           feedback('sm', 'warn');
-          msg = en
+          msg = bi(en => en
             ? `🧾 Urgent client revision & penalty invoice (-${fmtMoney(pen)}).`
-            : `🧾 Acil revize & ceza faturası kesildi (-${fmtMoney(pen)}).`;
+            : `🧾 Acil revize & ceza faturası kesildi (-${fmtMoney(pen)}).`);
         }
       }
 
@@ -4247,64 +4299,64 @@
         pruneNpcStates();
         deltas.team -= 6;
         feedback('md', 'warn');
-        msg = en ? `🚪 ${quitter.name} quit citing tough conditions!` : `🚪 ${quitter.name} "şartlar ağırlaştı" diyerek istifa etti!`;
+        msg = bi(en => en ? `🚪 ${quitter.name} quit citing tough conditions!` : `🚪 ${quitter.name} "şartlar ağırlaştı" diyerek istifa etti!`);
       } else if (!state.conflict && state.employees.length >= 2 && Math.random() * 100 < m.fightRisk) {
         const a = pick(state.employees);
         let b = pick(state.employees);
         while (b.id === a.id) b = pick(state.employees);
-        const reasons = en ? [
-          { tier: 'petty', text: `${a.name} set the AC to 18°C and ${b.name} put on a hoodie and glared.` },
-          { tier: 'petty', text: `${a.name} used ${b.name}'s almond milk in their coffee, sparking kitchen drama.` },
-          { tier: 'petty', text: `${b.name} microwaved tuna pasta and ${a.name} fled to the balcony.` },
-          { tier: 'petty', text: `${a.name} hijacked the office Spotify queue with slow ballads.` },
-          { tier: 'petty', text: `${a.name} used ${b.name}'s favorite mug; they have been staring silently for 20 min.` },
-          { tier: 'petty', text: `${a.name} replied with just "👌" on Slack and ${b.name} took offense.` },
-          { tier: 'medium', text: `${a.name} and ${b.name} argued in a meeting over whose pitch was stronger.` },
-          { tier: 'medium', text: `${a.name} snapped at ${b.name} for missing a client handoff.` },
-          { tier: 'medium', text: `${a.name} and ${b.name} quoted conflicting prices to the same client.` },
-          { tier: 'medium', text: `${a.name} CC'd ${b.name}'s manager on a critique email and froze the room.` },
-          { tier: 'heavy', text: `${a.name} and ${b.name} yelled at each other right after a client call!` },
-          { tier: 'heavy', text: `${a.name} accidentally posted a screenshot of ${b.name}'s DM in the main chat!` },
-          { tier: 'heavy', text: `${a.name} heard salary rumors and threw a folder onto ${b.name}'s desk!` },
-          { tier: 'heavy', text: `${a.name} and ${b.name} had a loud showdown in open office — work stopped!` }
-        ] : [
-          { tier: 'petty', text: `${a.name} klimayı 18° yaptı, ${b.name} hırkasını giyip surat astı.` },
-          { tier: 'petty', text: `${a.name}, ${b.name}'in badem sütünü kahvesine döktü diye ofiste dram çıktı.` },
-          { tier: 'petty', text: `${b.name} mikrodalgada ton balıklı makarna ısıttı, ${a.name} balkona kaçtı.` },
-          { tier: 'petty', text: `${a.name} ortak Spotify sırasını bozup slow açtı, ${b.name} kulaklığını fırlattı.` },
-          { tier: 'petty', text: `${a.name}, ${b.name}'in en sevdiği kupayı kullandı; 20 dk bakışıyorlar.` },
-          { tier: 'petty', text: `${a.name} Slack mesajına sadece "👌" attı diye ${b.name} alınmış.` },
-          { tier: 'petty', text: `${a.name}'in sandalyesi gıcırdıyor, ${b.name} "odaklanamıyorum" diye söyleniyor.` },
-          { tier: 'medium', text: `${a.name} ile ${b.name} toplantıda "kimin fikri daha iyi" diye tartıştı.` },
-          { tier: 'medium', text: `${a.name}, ${b.name}'in teslimatı geciktirmesine sert çıktı.` },
-          { tier: 'medium', text: `${a.name} ile ${b.name} aynı müşteriye farklı fiyat verince gerildi.` },
-          { tier: 'medium', text: `${a.name} mailde ${b.name}'in üstünü CC'ye ekleyince ortalık buz kesti.` },
-          { tier: 'medium', text: `${b.name} brief'teki notu okumadan sunum yaptı, ${a.name} toplantıda düzeltti.` },
-          { tier: 'heavy', text: `${a.name} ile ${b.name} müşteri toplantısından sonra birbirine ses yükseltti!` },
-          { tier: 'heavy', text: `${a.name}, ${b.name}'in WhatsApp ekran görüntüsünü yanlış gruba attı!` },
-          { tier: 'heavy', text: `${a.name} zam dedikodusunu duyunca ${b.name}'in masasına dosya fırlattı!` },
-          { tier: 'heavy', text: `${a.name} ve ${b.name} açık ofiste herkesin önünde ağır tartıştı, iş durdu!` }
+        const reasons = [
+          { tier: 'petty', tr: `${a.name} klimayı 18° yaptı, ${b.name} hırkasını giyip surat astı.`,
+            en: `${a.name} set the AC to 18°C and ${b.name} put on a hoodie and glared.` },
+          { tier: 'petty', tr: `${a.name}, ${b.name}'in badem sütünü kahvesine döktü diye ofiste dram çıktı.`,
+            en: `${a.name} used ${b.name}'s almond milk in their coffee, sparking kitchen drama.` },
+          { tier: 'petty', tr: `${b.name} mikrodalgada ton balıklı makarna ısıttı, ${a.name} balkona kaçtı.`,
+            en: `${b.name} microwaved tuna pasta and ${a.name} fled to the balcony.` },
+          { tier: 'petty', tr: `${a.name} ortak Spotify sırasını bozup slow açtı, ${b.name} kulaklığını fırlattı.`,
+            en: `${a.name} hijacked the office Spotify queue with slow ballads.` },
+          { tier: 'petty', tr: `${a.name}, ${b.name}'in en sevdiği kupayı kullandı; 20 dk bakışıyorlar.`,
+            en: `${a.name} used ${b.name}'s favorite mug; they have been staring silently for 20 min.` },
+          { tier: 'petty', tr: `${a.name} Slack mesajına sadece "👌" attı diye ${b.name} alınmış.`,
+            en: `${a.name} replied with just "👌" on Slack and ${b.name} took offense.` },
+          { tier: 'petty', tr: `${a.name}'in sandalyesi gıcırdıyor, ${b.name} "odaklanamıyorum" diye söyleniyor.`,
+            en: `${a.name}'s chair keeps squeaking and ${b.name} mutters "I can't focus".` },
+          { tier: 'medium', tr: `${a.name} ile ${b.name} toplantıda "kimin fikri daha iyi" diye tartıştı.`,
+            en: `${a.name} and ${b.name} argued in a meeting over whose pitch was stronger.` },
+          { tier: 'medium', tr: `${a.name}, ${b.name}'in teslimatı geciktirmesine sert çıktı.`,
+            en: `${a.name} snapped at ${b.name} for missing a client handoff.` },
+          { tier: 'medium', tr: `${a.name} ile ${b.name} aynı müşteriye farklı fiyat verince gerildi.`,
+            en: `${a.name} and ${b.name} quoted conflicting prices to the same client.` },
+          { tier: 'medium', tr: `${a.name} mailde ${b.name}'in üstünü CC'ye ekleyince ortalık buz kesti.`,
+            en: `${a.name} CC'd ${b.name}'s manager on a critique email and froze the room.` },
+          { tier: 'medium', tr: `${b.name} brief'teki notu okumadan sunum yaptı, ${a.name} toplantıda düzeltti.`,
+            en: `${b.name} presented without reading the brief notes and ${a.name} corrected them mid-meeting.` },
+          { tier: 'heavy', tr: `${a.name} ile ${b.name} müşteri toplantısından sonra birbirine ses yükseltti!`,
+            en: `${a.name} and ${b.name} yelled at each other right after a client call!` },
+          { tier: 'heavy', tr: `${a.name}, ${b.name}'in WhatsApp ekran görüntüsünü yanlış gruba attı!`,
+            en: `${a.name} accidentally posted a screenshot of ${b.name}'s DM in the main chat!` },
+          { tier: 'heavy', tr: `${a.name} zam dedikodusunu duyunca ${b.name}'in masasına dosya fırlattı!`,
+            en: `${a.name} heard salary rumors and threw a folder onto ${b.name}'s desk!` },
+          { tier: 'heavy', tr: `${a.name} ve ${b.name} açık ofiste herkesin önünde ağır tartıştı, iş durdu!`,
+            en: `${a.name} and ${b.name} had a loud showdown in open office — work stopped!` }
         ];
         const picked = pick(reasons);
-        state.conflict = { aId: a.id, bId: b.id, tier: picked.tier, text: picked.text };
+        state.conflict = { aId: a.id, bId: b.id, tier: picked.tier, text: { tr: picked.tr, en: picked.en } };
         feedback('md', picked.tier === 'petty' ? 'warn' : 'alarm');
-        msg = picked.tier === 'heavy'
+        msg = bi(en => picked.tier === 'heavy'
           ? (en ? '🔥 MAJOR OFFICE FIGHT! Step in now!' : '🔥 OFİSTE BÜYÜK KAVGA! Hemen müdahale et!')
           : picked.tier === 'petty'
             ? (en ? '😅 Petty office drama just broke out.' : '😅 Ofiste ufak bir saçma gerilim çıktı.')
-            : (en ? '🚨 Office tension! Intervene above.' : '🚨 Ofiste tartışma çıktı! Yukarıdan müdahale edebilirsin.');
+            : (en ? '🚨 Office tension! Intervene above.' : '🚨 Ofiste tartışma çıktı! Yukarıdan müdahale edebilirsin.'));
       } else if (state.employees.length >= 1 && Math.random() < 0.3) {
         const e = pick(state.employees);
-        const solos = en ? [
-          { t: `🔥 ${e.name} closed a client pitch solo (+10K ₺).`, d: { budget: 10000, boss: 4 } },
-          { t: `🎂 ${e.name} brought cake for the office — morale boosted!`, d: { team: 6, budget: -2000 } },
-          { t: `🏠 ${e.name} worked from home today; output dipped slightly.`, d: { budget: -3000 } },
-          { t: `📞 A rival agency tried to poach ${e.name}, but they stayed loyal.`, d: { rep: 4 } }
-        ] : [
-          { t: `🔥 ${e.name} müşteri sunumunu tek başına kapattı (+10K ₺).`, d: { budget: 10000, boss: 4 } },
-          { t: `🎂 ${e.name} ofise pasta getirdi, ekip keyiflendi.`, d: { team: 6, budget: -2000 } },
-          { t: `🏠 ${e.name} bugün evden çalışmak istedi, iş yavaşladı.`, d: { budget: -3000 } },
-          { t: `📞 Rakip şirket ${e.name}'i aramış, ama bizde kalmayı seçti.`, d: { rep: 4 } }
+        const solos = [
+          { t: { tr: `🔥 ${e.name} müşteri sunumunu tek başına kapattı (+10K ₺).`,
+              en: `🔥 ${e.name} closed a client pitch solo (+10K ₺).` }, d: { budget: 10000, boss: 4 } },
+          { t: { tr: `🎂 ${e.name} ofise pasta getirdi, ekip keyiflendi.`,
+              en: `🎂 ${e.name} brought cake for the office — morale boosted!` }, d: { team: 6, budget: -2000 } },
+          { t: { tr: `🏠 ${e.name} bugün evden çalışmak istedi, iş yavaşladı.`,
+              en: `🏠 ${e.name} worked from home today; output dipped slightly.` }, d: { budget: -3000 } },
+          { t: { tr: `📞 Rakip şirket ${e.name}'i aramış, ama bizde kalmayı seçti.`,
+              en: `📞 A rival agency tried to poach ${e.name}, but they stayed loyal.` }, d: { rep: 4 } }
         ];
         const ev = pick(solos);
         if (ev.d.budget > 0) addEmpHistory(e, `Gün ${state.day}: Müşteri sunumunu kapattı`, `Day ${state.day}: Closed client pitch solo`);
@@ -4351,7 +4403,7 @@
       state.current = generateCandidate(getOffice().tier);
 
       flashStatDeltas(deltas);
-      showToast(msg);
+      showToast(biText(msg));
       checkContract();
       updateHUD();
       checkGameOver();
@@ -4386,10 +4438,9 @@
       if (isDeciding) return;
       playSfx('click');
       stampCandidate(I18N.t('stampSkip'), 'skip', () => {
-        const en = I18N.getLang() === 'en';
-        advanceDay(state.employees.length > 0
+        advanceDay(bi(en => state.employees.length > 0
           ? (en ? 'No hire today — team wrapped up the day.' : 'Alım yapılmadı, ekip günü tamamladı.')
-          : (en ? `Day ${state.day} passed quietly.` : `Gün ${state.day} sakin geçti.`), true);
+          : (en ? `Day ${state.day} passed quietly.` : `Gün ${state.day} sakin geçti.`)), true);
       });
     }
 
@@ -4412,7 +4463,7 @@
           feedback('sm', 'warn');
           stampCandidate(I18N.t('stampDeclined'), 'reject', () => {
             state.rep = clamp(state.rep - (c.kind === 'star' ? 5 : 3));
-            advanceDay(en ? `${c.name} declined your lowball (85%) offer.` : `${c.name} düşük (%85) teklifi geri çevirdi.`);
+            advanceDay(bi(en => en ? `${c.name} declined your lowball (85%) offer.` : `${c.name} düşük (%85) teklifi geri çevirdi.`));
           });
           return;
         }
@@ -4430,15 +4481,15 @@
 
           let bossImp = c.bossImpact;
           let repImp = c.repImpact;
-          let extraMsg = en ? `${c.name} joined the team.` : `${c.name} ekibe katıldı.`;
+          let extraMsg = bi(en => en ? `${c.name} joined the team.` : `${c.name} ekibe katıldı.`);
 
           if (c.kind === 'nepotism') {
             if (bp.id === 'selin') {
               bossImp = -12; repImp -= 8;
-              extraMsg = en ? `👠 Selin Kaya is furious about nepotism! (-12% Boss, -8% Rep)` : `👠 Selin Kaya torpilli alıma çok kızdı! (-12% Patron, -8% İtibar)`;
+              extraMsg = bi(en => en ? `👠 Selin Kaya is furious about nepotism! (-12% Boss, -8% Rep)` : `👠 Selin Kaya torpilli alıma çok kızdı! (-12% Patron, -8% İtibar)`);
             } else if (bp.id === 'ertugrul') {
               bossImp += 6; state.budget += 5000;
-              extraMsg = en ? `🧿 Ertuğrul Amca is thrilled (+6% Boss, +5K ₺ family bonus).` : `🧿 Ertuğrul Amca bayram etti (+6% Patron, +5K ₺ aile desteği).`;
+              extraMsg = bi(en => en ? `🧿 Ertuğrul Amca is thrilled (+6% Boss, +5K ₺ family bonus).` : `🧿 Ertuğrul Amca bayram etti (+6% Patron, +5K ₺ aile desteği).`);
             }
           }
 
@@ -4446,9 +4497,9 @@
             state.budget += 12000;
             state.tokens += 2;
             bossImp += 4;
-            extraMsg = en
-              ? `🎯 Urgent role filled (${I18N.trRole(c.role)})! +12K ₺ · +2🪙`
-              : `🎯 Acil pozisyon (${c.role}) doldu! +12K ₺ · +2🪙`;
+            extraMsg = bi(en => en
+              ? `🎯 Urgent role filled (${I18N.trRole(c.role, 'en')})! +12K ₺ · +2🪙`
+              : `🎯 Acil pozisyon (${c.role}) doldu! +12K ₺ · +2🪙`);
             state.neededRole = pickNeededRole(state.employees);
           }
 
@@ -4467,14 +4518,14 @@
             if (state.nepoRejected >= 3) unlockAchievement('anti_nepo');
             if (bp.id === 'selin') {
               state.boss = clamp(state.boss + 4); state.team = clamp(state.team + 5); state.rep = clamp(state.rep + 3);
-              advanceDay(en ? `👠 Selin Kaya applauded rejecting nepotism (+4% Boss, +3% Rep).` : `👠 Selin Kaya torpili reddetmeni takdir etti (+4% Patron, +3% İtibar).`, !investigated);
+              advanceDay(bi(en => en ? `👠 Selin Kaya applauded rejecting nepotism (+4% Boss, +3% Rep).` : `👠 Selin Kaya torpili reddetmeni takdir etti (+4% Patron, +3% İtibar).`), !investigated);
             } else {
               const pen = bp.id === 'ertugrul' ? -10 : -6;
               state.boss = clamp(state.boss + adjustBossDelta(pen)); state.team = clamp(state.team + 5);
-              advanceDay(en ? `${c.name} was rejected.` : `${c.name} reddedildi.`, !investigated);
+              advanceDay(bi(en => en ? `${c.name} was rejected.` : `${c.name} reddedildi.`), !investigated);
             }
           } else {
-            advanceDay(en ? `Passed on ${c.name}.` : `${c.name} için dönüş yapılmadı.`, !investigated);
+            advanceDay(bi(en => en ? `Passed on ${c.name}.` : `${c.name} için dönüş yapılmadı.`), !investigated);
           }
         });
       }
@@ -4620,7 +4671,7 @@
       document.getElementById('career-ending-desc').textContent = `${bp.avatar} ${bp.name} · ${en ? ending.en : ending.tr}`;
       document.getElementById('career-stats').innerHTML =
         `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span>` +
-        `<span class="delta">${I18N.trTitle(state.hrTitle)}</span>` +
+        `<span class="delta">${esc(I18N.trTitle(state.hrTitle))}</span>` +
         `<span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>` +
         `<span class="delta">🕵️ ${state.liesCaught || 0}</span>`;
       document.getElementById('career-overlay').classList.add('show');
@@ -4774,7 +4825,7 @@
         state.budget <= 0 ? I18N.t('goBudget', { d: state.day })
         : state.boss <= 0 ? I18N.t('goBoss', { name: bp.name, d: state.day })
         : I18N.t('goTeam', { d: state.day });
-      document.getElementById('m-deltas').innerHTML = `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span><span class="delta">T${state.officeLv}</span><span class="delta">${I18N.trTitle(state.hrTitle || 'İK Uzmanı')}</span><span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>`;
+      document.getElementById('m-deltas').innerHTML = `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span><span class="delta">T${state.officeLv}</span><span class="delta">${esc(I18N.trTitle(state.hrTitle || 'İK Uzmanı'))}</span><span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>`;
       const rescueBtn = document.getElementById('btn-rescue-loan');
       if (rescueBtn) {
         const canRescue = state.budget <= 0 && (state.budget + 50000) > 0 && !state.loanUsed && state.boss > 14 && state.team > 0;
@@ -5015,14 +5066,12 @@
         window.NativeBridge.hydrateFromPreferences('ik_masasi_daily_v1')
       ]).then(([restoredSave]) => {
         if (restoredSave) {
-          try {
-            const parsed = JSON.parse(restoredSave);
-            if (parsed && parsed.current) {
-              state = parsed;
-              renderCandidate();
-              renderSplashScreen();
-            }
-          } catch {}
+          const saved = loadSave(restoredSave);
+          if (saved) {
+            state = saved;
+            renderCandidate();
+            renderSplashScreen();
+          }
         }
       });
     }

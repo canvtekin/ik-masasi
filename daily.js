@@ -41,7 +41,14 @@
   function loadDailyHistory() {
     try {
       const raw = localStorage.getItem(DAILY_KEY);
-      if (raw) return JSON.parse(raw);
+      const h = raw ? window.NativeBridge.parseSave(raw) : null;
+      if (h && typeof h === 'object' && !Array.isArray(h)) {
+        if (!h.results || typeof h.results !== 'object') h.results = {};
+        const ok = (r) => r && typeof r === 'object' && Array.isArray(r.grid) && typeof r.score === 'number';
+        Object.keys(h.results).forEach(k => { if (!ok(h.results[k])) delete h.results[k]; });
+        if (!ok(h.inProgress)) h.inProgress = null;
+        return h;
+      }
     } catch {}
     return { lastDate: '', streak: 0, results: {}, inProgress: null };
   }
@@ -243,8 +250,8 @@
       const shareTxt = getShareText();
       const rows = (session.notes || []).map(n =>
         `<div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:5px 8px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
-          <span>${n.icon} <b>${n.name}</b></span>
-          <span style="color:#475569;">${en ? n.en : n.tr}</span>
+          <span>${n.icon} <b>${window.NativeBridge.esc(n.name)}</b></span>
+          <span style="color:#475569;">${window.NativeBridge.esc(en ? n.en : n.tr)}</span>
         </div>`
       ).join('');
       body.innerHTML = `
