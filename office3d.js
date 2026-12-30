@@ -41,6 +41,7 @@
   let camMode = 'iso'; // 'iso' | 'follow'
   let camCurrentPos = null;
   let camCurrentLook = null;
+  let isoZoom = 0; // 0 = needs measuring
 
   // Pooled DOM overlay nodes (no innerHTML thrashing per frame!)
   let playerTagEl = null;
@@ -660,6 +661,20 @@
     });
   }
 
+  // Smallest pull-back that keeps every desk (and whoever sits there) inside a portrait canvas
+  function fitIsoZoom(aspect) {
+    const cam = new THREE.PerspectiveCamera(camera.fov, aspect, 0.1, 80);
+    const p = new THREE.Vector3();
+    for (let k = 1; k < 1.8; k += 0.03) {
+      cam.position.set(0, 0.2 + 12 * k, 0.2 + 12.8 * k);
+      cam.lookAt(0, 0.2, 0.2);
+      cam.updateMatrixWorld();
+      const fits = deskWorldSpots.every(d => [-0.9, 0.9].every(dx => Math.abs(p.set(d.x + dx, 0.6, d.z + 0.6).project(cam).x) < 0.96));
+      if (fits) return k;
+    }
+    return 1.8;
+  }
+
   function render3D(ctx) {
     const { canvas, overlay, state, off, playerPos, npcStates, selectedNpcIdx, floatFx, dt, now, walkTick, trauma } = ctx;
     if (!initThree(canvas)) return false;
@@ -673,6 +688,7 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       lastCssW = w; lastCssH = h; lastDpr = dpr;
+      isoZoom = 0;
     }
 
     const upg = state.upgrades || {};
@@ -682,6 +698,7 @@
       buildUpgrades(upg);
       lastBuiltCap = off.cap;
       lastUpgKey = upgKey;
+      isoZoom = 0;
     }
     if (lastBuiltLv !== (state.officeLv || 1)) {
       lastBuiltLv = state.officeLv || 1;
@@ -774,7 +791,8 @@
       _camTargetPos.set(playerMesh.position.x * 0.65, 6.8, playerMesh.position.z + 6.4);
       _camTargetLook.set(playerMesh.position.x, 0.5, playerMesh.position.z - 0.3);
     } else {
-      _camTargetPos.set(0, 12.2, 13.0);
+      if (!isoZoom) isoZoom = fitIsoZoom(w / h);
+      _camTargetPos.set(0, 0.2 + 12 * isoZoom, 0.2 + 12.8 * isoZoom);
       _camTargetLook.set(0, 0.2, 0.2);
     }
 

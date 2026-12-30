@@ -93,8 +93,7 @@
         exp: 1 + Math.floor(rng() * 8),
         salary: sal,
         kind: k,
-        summary: pickR(prof.summaries),
-        quote: pickR(prof.quotes),
+        ...window.candidateIntro(prof, rng(), rng()),
         clues: pickedClues,
         revealed: {}
       });

@@ -323,6 +323,7 @@
     .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 #be123c; }
     .btn-sm { padding: 7px 8px; font-size: 11px; border-radius: 11px; }
 
+    .clues:empty { display: none; }
     .clues { display: flex; flex-direction: column; gap: 6px; }
     .clue-item {
       font-size: 11.5px; padding: 8px 11px; border-radius: 12px; font-weight: 700;
@@ -624,6 +625,31 @@
     .modal-emoji { font-size: 44px; }
     .modal h2 { font-size: 22px; font-weight: 900; color: #16243d; }
     .modal p { font-size: 13px; color: #475569; line-height: 1.5; font-weight: 600; }
+    .tour { position: absolute; inset: 0; z-index: 60; }
+    .tour-ring {
+      position: absolute; border-radius: 18px; border: 3px solid #fbbf24;
+      box-shadow: 0 0 0 2000px rgba(22, 36, 61, 0.62); transition: all 0.22s ease;
+    }
+    .tour-card {
+      position: absolute; left: 16px; right: 16px; background: #ffffff; border-radius: 20px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
+      box-shadow: 0 16px 40px rgba(22, 36, 61, 0.35);
+    }
+    .tour-card small { font-size: 10px; font-weight: 900; color: #0284c7; }
+    .tour-card b { font-size: 16px; font-weight: 900; color: #16243d; }
+    .tour-card p { font-size: 13px; line-height: 1.45; color: #475569; font-weight: 600; }
+    .tour-btns { display: flex; gap: 8px; margin-top: 6px; }
+    .tour-btns .btn { flex: 1; }
+    .tour-skip { background: #f1f5f9; color: #475569; }
+    .loss-box {
+      background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 16px;
+      padding: 11px 13px; text-align: left; font-size: 12px; color: #475569; font-weight: 700;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .loss-box b { color: #9f1239; font-weight: 900; }
+    .loss-box div { display: flex; justify-content: space-between; gap: 10px; }
+    .loss-box strong { color: #e11d48; white-space: nowrap; }
+    .loss-box em { font-style: normal; color: #166534; line-height: 1.4; margin-top: 2px; }
     .delta-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
     .delta {
       font-size: 12px; font-weight: 800; padding: 5px 11px;
@@ -1218,6 +1244,7 @@
           <div id="c-summary" style="font-weight:700;"></div>
           <div class="cv-quote" id="c-quote"></div>
         </div>
+        <div class="clues" id="clues-log"></div>
         <div class="tags" id="c-tags"></div>
         <div class="swipe-hint" id="lbl-swipe-hint">← Reddet için sola · İşe al için sağa kaydır →</div>
       </div>
@@ -1230,7 +1257,6 @@
         <button class="btn btn-amber" onclick="investigate('social')" id="btn-social">🔍 LinkedIn / X İncele</button>
       </div>
       <button class="btn btn-purple btn-sm hidden" id="btn-consultant" onclick="useConsultantBoost()">🎁 Danışman Ara (+1 Hak · Ücretsiz)</button>
-      <div class="clues" id="clues-log"></div>
 
       <div class="sec-title" style="margin-top:2px;"><span id="lbl-sec-offer">Maaş Teklifi</span><span id="offer-label">Piyasa</span></div>
       <div class="offer-row">
@@ -1616,11 +1642,25 @@
     </div>
 
     <!-- End Overlay -->
+    <div class="tour hidden" id="tour" role="dialog" aria-modal="true">
+      <div class="tour-ring" id="tour-ring"></div>
+      <div class="tour-card" id="tour-card">
+        <small id="tour-step"></small>
+        <b id="tour-title"></b>
+        <p id="tour-text"></p>
+        <div class="tour-btns">
+          <button class="btn btn-sm tour-skip" id="tour-skip" onclick="endTour()"></button>
+          <button class="btn btn-green btn-sm" id="tour-next" onclick="nextTour()"></button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay" id="overlay">
       <div class="modal">
         <div class="modal-emoji">📉</div>
         <h2 id="m-title">Şirket Kapandı</h2>
         <p id="m-body"></p>
+        <div class="loss-box hidden" id="m-why"></div>
         <div class="delta-list" id="m-deltas"></div>
         <button class="btn btn-amber hidden" id="btn-rescue-loan" onclick="rescueWithLoan()">🏦 Acil Kredi ile Kurtar (+50K ₺ / -10 Patron)</button>
         <button class="btn btn-green" id="btn-restart-game" onclick="forceResetSave()">Yeni Dönem Başlat 🔁</button>
@@ -1672,13 +1712,17 @@
           "Net CV · 3 canlı ciro projesi",
           "Sade profil · 7 yönetici referansı",
           "Tutarlı rakamlar · Çalışan portföy",
-          "3 yılda terfi · Sıfır abartı"
+          "3 yılda terfi · Sıfır abartı",
+          "Referans listesi hazır · Rakamlar açık",
+          "Az iş değiştirmiş · Hep büyüterek çıkmış"
         ],
         quotes: [
           "Süslü cümle sevmem, tabloya bakalım.",
           "Beklentiyi yazın, işi zamanında kapatırım.",
           "Egoyla değil, sonuçla konuşurum.",
-          "Sürecinizi önceden not ettim bile."
+          "Sürecinizi önceden not ettim bile.",
+          "Geçen yılki hatamı da anlatayım mı?",
+          "Hedefi söyleyin, ölçmeyi ben kurarım."
         ],
         clues: {
           q1: [
@@ -1711,13 +1755,17 @@
           "İstikrarlı geçmiş · Sürpriz yok",
           "2.5 yıl tek firma · Düzenli",
           "Sade CV · Öğrenmeye açık",
-          "Standart ama güven veren profil"
+          "Standart ama güven veren profil",
+          "4 yıl aynı masa · Sıfır devamsızlık",
+          "Mütevazı CV · Eksiksiz evrak"
         ],
         quotes: [
           "Mesaimde işimi temiz yaparım.",
           "Sistemi gösterin, gerisini hallederim.",
           "Büyük vaat vermem, iş bırakmam.",
-          "Düzenli maaş, huzurlu ofis yeter."
+          "Düzenli maaş, huzurlu ofis yeter.",
+          "Servis var mı, ona göre plan yapayım.",
+          "Abartmayayım, işimi bilirim."
         ],
         clues: {
           q1: [
@@ -1750,13 +1798,17 @@
           "18 ayda 4 şirket · Bol unvan",
           "14 sertifika · 6 aydan uzun iş yok",
           "AI kokan CV · Sıfır somut rakam",
-          "Harika tasarım, içi biraz boş"
+          "Harika tasarım, içi biraz boş",
+          "Her işte 'kurucu ekip' · Hep ayrılmış",
+          "LinkedIn'de 'lider', CV'de stajyer"
         ],
         quotes: [
           "Vizyon koyarım, detay ekibin işi.",
           "10.30'dan önce toplantı koymayın.",
           "Eski yerler hızıma yetişemedi.",
-          "6 ay kalıp kendi ajansımı kurarım."
+          "6 ay kalıp kendi ajansımı kurarım.",
+          "Benimle çalışmak bir ayrıcalık diyorlar.",
+          "Eski ekibim bana yetişemedi, üzücü."
         ],
         clues: {
           q1: [
@@ -1789,13 +1841,17 @@
           "Yarım sayfa CV · Padel & Miami",
           "Başvuru patron WhatsApp'ından geldi",
           "3 ay deneyim · Müdür beklentisi",
-          "Referans: 'Aile dostumuz'"
+          "Referans: 'Aile dostumuz'",
+          "CV yok · 'Babam anlatmıştır size'",
+          "Hobiler 2 sayfa · İş geçmişi 2 satır"
         ],
         quotes: [
           "Haluk Amca ile dün konuştuk bile.",
           "Mülakat formalite diye biliyorum?",
           "Sabah erken mesaj atılmasa süper.",
-          "Cam kenarı masa + otopark isterim."
+          "Cam kenarı masa + otopark isterim.",
+          "Unvanım kartvizitte nasıl yazacak?",
+          "Bayramda patronla aynı masadaydık."
         ],
         clues: {
           q1: [
@@ -1828,13 +1884,17 @@
           "Satış rekortmeni · 2 disiplin notu",
           "Ya şirketi sırtlar ya olay çıkarır",
           "Yüksek özgüven · 'Sonuç yoksa yarısı'",
-          "1 büyük başarı, 1 büyük patlama"
+          "1 büyük başarı, 1 büyük patlama",
+          "3 ayda rekor · 4. ayda istifa",
+          "Müşteri bayılmış · Ekip bayılmamış"
         ],
         quotes: [
           "Hedefi yazın, kural dayatmayın.",
           "Yavaş biriyle aynı masada tartışırım.",
           "15 günde görürsünüz, yoksa giderim.",
-          "Büyümek için benim gibi biri lazım."
+          "Büyümek için benim gibi biri lazım.",
+          "Bana alan açın, gerisini izleyin.",
+          "Kural güzel de satış daha güzel."
         ],
         clues: {
           q1: [
@@ -1862,6 +1922,50 @@
         perfRange: [1.12, 1.58], moraleImpact: -5, bossImpact: 8, repImpact: -3
       }
     ];
+
+    // Lines anyone might say. Without them each quote would give the profile away once memorised.
+    const COMMON_SUMMARIES = [
+      "Tek sayfa CV · Fotoğraf vesikalık",
+      "3 iş yeri · Tarihler tutuyor",
+      "Excel 'ileri seviye' · Herkes gibi",
+      "İngilizce 'orta-iyi' · Deneyip göreceğiz",
+      "Kariyer molası var · Sebebi yazmıyor",
+      "CV düzgün · Ön yazı kopyala yapıştır",
+      "İki referans · Biri telefonu açmıyor",
+      "Hobi: kamp, kahve, kişisel gelişim",
+      "Takım çalışmasına yatkın · Klasik cümle",
+      "Son işi 1 yıl · Öncesi düzenli"
+    ];
+    const COMMON_QUOTES = [
+      "En zayıf yönüm? Fazla mükemmeliyetçiyim.",
+      "Trafik vardı, kusura bakmayın.",
+      "Beş yıl sonra kendimi burada görüyorum.",
+      "Uzaktan çalışma günü var mı acaba?",
+      "Maaş konusunu sona bırakalım isterseniz.",
+      "Şirketinizi uzun zamandır takip ediyorum.",
+      "Çayınız güzelmiş, bu iyiye işaret.",
+      "Baskı altında çalışabilirim, İstanbul'dayım.",
+      "Hemen başlayabilirim, ihbar sürem yok.",
+      "Eski iş yerimden ayrılmam karşılıklıydı.",
+      "Ekip nasıl, öğle yemeğine birlikte mi çıkılıyor?",
+      "Sorunuz var mı deyince hep takılıyorum."
+    ];
+
+    // Picks a CV summary + quote from two 0..1 rolls (the daily deck passes seeded rolls).
+    // About half of the candidates show one line typical of their profile, the rest stay neutral,
+    // and some toxic/nepotism candidates polish themselves with a good candidate's lines.
+    function candidateIntro(prof, r1, r2) {
+      const at = (arr, r) => arr[Math.floor(((r * 97) % 1) * arr.length)];
+      let src = prof;
+      const bluff = (prof.kind === 'toxic' || prof.kind === 'nepotism') && r1 >= 0.75;
+      if (bluff) src = PROFILES[r2 < 0.5 ? 0 : 1];
+      const tellSummary = bluff || r1 < 0.25;
+      const tellQuote = bluff || (r1 >= 0.25 && r1 < 0.5);
+      return {
+        summary: at(tellSummary ? src.summaries : COMMON_SUMMARIES, r1),
+        quote: at(tellQuote ? src.quotes : COMMON_QUOTES, r2)
+      };
+    }
 
     const BOSS_MESSAGES = [
       {
@@ -2054,6 +2158,16 @@
     const bi = (build) => ({ tr: build(false), en: build(true) });
     const biText = (m) => (m && typeof m === 'object') ? (I18N.getLang() === 'en' ? m.en : m.tr) : (m || '');
     const esc = window.NativeBridge.esc;
+    // Turkish case suffix with vowel harmony: trEk('Kaya', 'i') -> Kaya'yı, trEk('Öztürk', 'in') -> Öztürk'ün
+    // hal: 'i' (accusative), 'in' (genitive), 'de' (locative)
+    function trEk(name, hal) {
+      const low = String(name).toLocaleLowerCase('tr');
+      const v = (low.match(/[aeıioöuü]/g) || ['e']).pop();
+      const endsVowel = /[aeıioöuü]$/.test(low);
+      if (hal === 'de') return `${name}'${/[fstkçşhp]$/.test(low) ? 't' : 'd'}${'aıou'.includes(v) ? 'a' : 'e'}`;
+      const h = 'aı'.includes(v) ? 'ı' : 'ei'.includes(v) ? 'i' : 'ou'.includes(v) ? 'u' : 'ü';
+      return hal === 'in' ? `${name}'${endsVowel ? 'n' : ''}${h}n` : `${name}'${endsVowel ? 'y' : ''}${h}`;
+    }
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const rand = (min, max) => Math.random() * (max - min) + min;
     const fmtMoney = (n) => {
@@ -2130,13 +2244,15 @@
         pickedClues[k] = Array.isArray(src) ? pick(src) : src;
       });
 
+      const intro = candidateIntro(prof, Math.random(), Math.random());
+
       return {
         id: Date.now() + Math.random(),
         name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
         avatar: r.avatar, role: r.role, city: pick(CITIES),
         exp: Math.floor(rand(1, 9)), salary, dailyRev,
-        kind: prof.kind, summary: pick(prof.summaries),
-        quote: pick(prof.quotes).replace(/Haluk Amca/g, `${bossName} ${bossKin}`).replace(/Haluk/g, bossName),
+        kind: prof.kind, summary: intro.summary,
+        quote: intro.quote.replace(/Haluk Amca/g, `${bossName} ${bossKin}`).replace(/Haluk/g, bossName),
         clues: pickedClues, moraleImpact: prof.moraleImpact,
         bossImpact: prof.bossImpact, repImpact: prof.repImpact,
         stats, lieCaught: false, history: [],
@@ -2167,14 +2283,14 @@
         employees: [], hiredTotal: 0, firedTotal: 0, paidTotal: 0, maxBudget: bp.budget,
         lastNews: bi(en => en
           ? `${bp.name}: Starting in ${dist.en}! Conquer all 39 Istanbul districts.`
-          : `${bp.name} ile ${dist.name}'te zorlu başlangıç! 39 ilçede zirveye çık.`),
+          : `${bp.name} ile ${trEk(dist.name, 'de')} zorlu başlangıç! 39 ilçede zirveye çık.`),
         current: null, conflict: null,
         bossChat: BOSS_MESSAGES[0], bossAnswered: false,
         bossFlags: {}, bossQueue: [], bossSeenIds: [BOSS_MESSAGES[0].id],
         bossQuickUsedDay: 0, walkOps: 3, neededRole: pickNeededRole([]),
         consultantUsedDay: 0, liesCaught: 0, nepoRejected: 0,
         moraleStreak: 0, profitLog: [], monthProfit: 0, skipStreak: 0,
-        loanUsed: false, policyChangedDay: {},
+        loanUsed: false, policyChangedDay: {}, lossLog: [],
         calendarEvent: null, achievements: {}, ended: false,
         policies: { ...DEFAULT_POLICIES }
       };
@@ -2318,8 +2434,45 @@
       if (typeof state.walkOps !== 'number') state.walkOps = 3;
       if (!state.neededRole) state.neededRole = pickNeededRole(state.employees);
       if (!state.achievements) state.achievements = {};
+      if (!Array.isArray(state.lossLog)) state.lossLog = [];
       if (typeof state.liesCaught !== 'number') state.liesCaught = 0;
       if (typeof state.nepoRejected !== 'number') state.nepoRejected = 0;
+    }
+
+    // Reasons shown on the game over screen: [TR, EN, TR tip, EN tip]
+    const LOSS_CAUSES = {
+      skip: ['Üst üste gün geçmek', 'Skipping days in a row', 'Boş masa varken en az bir soru sor; hiç bakmadan reddetmek de pas sayılır.', 'While desks are empty, ask at least one question; rejecting blindly counts as a skip.'],
+      nepo: ['Torpilli adayı reddetmek', 'Rejecting nepotism', 'Torpil baskısı yüksek patronda arayı Patron sekmesinden yumuşat.', 'With a nepotism-heavy boss, make it up to them in the Boss tab.'],
+      reply: ['Patronla görüşmelerin', 'Your talks with the boss', 'Patron düşükken "+Patron" yazan cevabı seç.', 'When the boss is low, pick the answer marked "+Boss".'],
+      daily: ['Günlük gidişat ve ayarlar', 'Daily trend and policies', 'Ayar sekmesindeki canlı tahmin yarını gösterir; eksiyse ayar değiştir.', 'The live forecast in the Policy tab shows tomorrow; adjust if it is negative.'],
+      staff: ['Eksik kadro', 'Too few employees', 'Masaları boş bırakma; patron küçük ekipten hoşlanmaz.', 'Fill the desks; the boss dislikes a tiny team.'],
+      payday: ['Maaş günü ve vergi', 'Payday and tax', 'Ekip sekmesindeki aylık maaş yükünü maaş gününe kadar kenarda tut.', 'Keep the monthly payroll shown in the Team tab aside until payday.'],
+      event: ['Beklenmedik olaylar', 'Unexpected events', 'Riski 65 üstü çalışanlar müşteri kaybettirir; onları uzun tutma.', 'Employees with risk above 65 lose clients; do not keep them long.'],
+      toxic: ['Toksik ve torpilli çalışanlar', 'Toxic and nepotism hires', 'Her biri takım moralini her gün düşürür.', 'Each one drains team morale every day.'],
+      conflict: ['Ofis kavgaları', 'Office fights', 'Büyük kavgalarda ara bul; boş vermek pahalıya patlar.', 'Mediate the major fights; ignoring them is costly.'],
+      hire: ['Yanlış işe alımlar', 'Bad hires', 'İşe almadan önce iki farklı soru sor.', 'Ask two different questions before hiring.'],
+      fire: ['İşten çıkarmalar', 'Firing people', 'Tazminat pahalı; mülakatta elemek daha ucuz.', 'Severance is expensive; screening at the interview is cheaper.'],
+      choice: ['Etkinlik ve kariyer kararların', 'Event and career choices', 'Seçeneklerin altında etkisi yazar; düşük göstergeni koru.', 'Each option lists its effect; protect whichever stat is low.'],
+      spend: ['Taşınma, yükseltme ve araştırma', 'Moving, upgrades and checks', 'Harcamadan önce maaş gününü hesaba kat.', 'Plan for payday before you spend.']
+    };
+    const LOSS_STATS = ['budget', 'boss', 'team'];
+
+    function recordLoss(stat, amount, cause) {
+      const a = Math.round(amount);
+      if (!(a < 0)) return;
+      if (!Array.isArray(state.lossLog)) state.lossLog = [];
+      state.lossLog.push({ d: state.day, s: stat, a, c: cause });
+      state.lossLog = state.lossLog.filter(l => l.d > state.day - 10).slice(-120);
+    }
+    // const done = watchLoss('fire'); ...change the stats...; done();
+    function watchLoss(cause) {
+      const before = LOSS_STATS.map(k => state[k]);
+      return () => LOSS_STATS.forEach((k, i) => recordLoss(k, state[k] - before[i], cause));
+    }
+    function topLosses(stat) {
+      const sum = {};
+      (state.lossLog || []).forEach(l => { if (l.s === stat && LOSS_CAUSES[l.c]) sum[l.c] = (sum[l.c] || 0) + l.a; });
+      return Object.entries(sum).sort((a, b) => a[1] - b[1]).slice(0, 3);
     }
 
     const ACHIEVEMENTS = [
@@ -2434,10 +2587,12 @@
       if (!ev) return;
       const d = choice === 'A' ? ev.applyA() : ev.applyB();
       if (d.boss) d.boss = adjustBossDelta(d.boss);
+      const noted = watchLoss('choice');
       state.budget += d.budget || 0;
       state.team = clamp(state.team + (d.team || 0));
       state.boss = clamp(state.boss + (d.boss || 0));
       state.rep = clamp(state.rep + (d.rep || 0));
+      noted();
       if (d.tokens) state.tokens += d.tokens;
       state.calendarEvent = null;
       const en = I18N.getLang() === 'en';
@@ -2577,7 +2732,7 @@
       const en = I18N.getLang() === 'en';
       if (state.officeLv < u.minLv) { showToast(en ? `Unlock Lv.${u.minLv} office first.` : `Önce Lv.${u.minLv} ofisini açmalısın.`); return; }
       if (state.budget < u.cost || state.tokens < u.tokens) { showToast(en ? 'Not enough budget or tokens!' : 'Yetersiz bütçe veya token!'); return; }
-      state.budget -= u.cost;
+      state.budget -= u.cost; recordLoss('budget', -u.cost, 'spend');
       state.tokens -= u.tokens;
       state.upgrades[id] = true;
       flashStatDeltas({ budget: -u.cost, tokens: -u.tokens });
@@ -3362,6 +3517,8 @@
       if (!isObj(s.bossChat) || !Array.isArray(s.bossChat.replies)) s.bossChat = BOSS_MESSAGES[0];
       if (s.contract !== undefined && !isObj(s.contract)) delete s.contract;
       if (!isObj(s.conflict)) s.conflict = null;
+      s.lossLog = (Array.isArray(s.lossLog) ? s.lossLog : [])
+        .filter(l => isObj(l) && LOSS_STATS.includes(l.s) && LOSS_CAUSES[l.c] && typeof l.a === 'number' && typeof l.d === 'number').slice(-120);
       if (!isObj(s.policies)) s.policies = {};
       POLICY_DEFS.forEach(d => {
         const v = s.policies[d.key];
@@ -3456,7 +3613,7 @@
       const en = I18N.getLang() === 'en';
       if (!ev.canMove || ev.mode === 'current') return false;
       if (ev.mode === 'lateral') {
-        state.budget -= ev.cost;
+        state.budget -= ev.cost; recordLoss('budget', -ev.cost, 'spend');
         state.districtId = ev.target.id;
         state.officeLv = ev.target.tier;
         state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, ev.target.tier);
@@ -3469,7 +3626,7 @@
       }
       if (ev.mode === 'next_tier') {
         state.tokens -= ev.tc.tokens;
-        state.budget -= ev.tc.cost;
+        state.budget -= ev.tc.cost; recordLoss('budget', -ev.tc.cost, 'spend');
         state.districtId = ev.target.id;
         state.officeLv = ev.target.tier;
         state.maxTierUnlocked = Math.max(state.maxTierUnlocked || 1, ev.target.tier);
@@ -3536,6 +3693,7 @@
     }
 
     function updateHUD() {
+      renderSkipHint();
       const off = I18N.trOffice(getOffice());
       const month = Math.floor((state.day - 1) / 30) + 1;
       const daysToPay = 30 - ((state.day - 1) % 30);
@@ -3655,10 +3813,12 @@
         addEmpHistory(b, `Gün ${state.day}: ${a.name.split(' ')[0]} ile gerginlik`, `Day ${state.day}: Conflict with ${a.name.split(' ')[0]}`);
       }
       if (d.boss) d.boss = adjustBossDelta(d.boss);
+      const noted = watchLoss('conflict');
       state.team = clamp(state.team + d.team);
       state.boss = clamp(state.boss + d.boss);
       state.rep = clamp(state.rep + (d.rep || 0));
       state.budget += d.budget;
+      noted();
       state.conflict = null;
       state.lastNews = msg;
       flashStatDeltas(d);
@@ -3744,7 +3904,6 @@
       document.getElementById('c-quote').textContent = `“${I18N.trPhrase(c.quote, bossFirst, activeBp.gender)}”`;
       const isNeeded = state.neededRole && c.role === state.neededRole;
       document.getElementById('c-tags').innerHTML =
-        `<span class="tag blue">${esc(c.city)}</span><span class="tag">${I18N.t('expTag', { exp: c.exp })}</span>` +
         (isNeeded
           ? `<span class="tag good">${I18N.t('urgentTag')}</span>`
           : `<span class="tag">${I18N.t('seekingTag', { role: esc(I18N.trRole(state.neededRole)) })}</span>`);
@@ -3762,6 +3921,7 @@
       const candCard = document.getElementById('cand-card');
       if (candCard && window._lastCandId !== c.id) {
         window._lastCandId = c.id;
+        document.getElementById('view-hire').scrollTop = 0;
         candCard.classList.remove('card-enter');
         void candCard.offsetWidth;
         candCard.classList.add('card-enter');
@@ -3878,10 +4038,12 @@
       const r = state.bossChat.replies[idx];
       let d = { ...r.d };
       if (d.boss) d.boss = adjustBossDelta(d.boss);
+      const noted = watchLoss('reply');
       state.budget += d.budget || 0;
       state.boss = clamp(state.boss + (d.boss || 0));
       state.team = clamp(state.team + (d.team || 0));
       state.rep = clamp(state.rep + (d.rep || 0));
+      noted();
       if (r.tok) { state.tokens += r.tok; d.tokens = r.tok; }
       if (r.setFlag && BOSS_FOLLOWUPS[r.setFlag] && !state.bossFlags[r.setFlag]) {
         state.bossFlags[r.setFlag] = true;
@@ -3906,6 +4068,7 @@
     function bossQuickAction(type) {
       const bp = getActiveBoss();
       const en = I18N.getLang() === 'en';
+      const noted = watchLoss('reply');
       if (type === 'loan') {
         if (state.loanUsed) {
           showToast(en ? 'Emergency loan can only be used once per career.' : 'Acil kredi kariyerde yalnızca 1 kez kullanılabilir.');
@@ -3915,6 +4078,7 @@
         const bHit = adjustBossDelta(-10);
         state.budget += 50000;
         state.boss = clamp(state.boss + bHit);
+        noted();
         flashStatDeltas({ budget: 50000, boss: bHit });
         feedback('md', 'coin');
         showToast(en ? `🏦 ${bp.name} wired +50K ₺ emergency loan (${bHit}% Boss).` : `🏦 ${bp.name} +50K ₺ acil kredi açtı (${bHit}% Patron).`);
@@ -3953,6 +4117,7 @@
         feedback('sm', 'praise');
         showToast(en ? '🍕 Team lunch ordered — everyone is thrilled!' : '🍕 Ofise yemek söylendi, ekip çok mutlu!');
       }
+      noted();
       updateHUD(); checkGameOver(); save();
     }
 
@@ -4122,11 +4287,57 @@
       }
     }
 
+    // First-career tour: five short stops, shown once
+    const TOUR_KEY = 'ik_masasi_tour_v1';
+    const TOUR_STOPS = ['#cand-card', '#view-hire .actions-2', '#decision-bar', '.stats', '#btn-map-top'];
+    let tourAt = -1;
+    function startTour() {
+      if (state.day !== 1 || localStorage.getItem(TOUR_KEY)) return;
+      switchTab('hire');
+      tourAt = -1;
+      document.getElementById('tour').classList.remove('hidden');
+      nextTour();
+    }
+    function nextTour() {
+      tourAt += 1;
+      if (tourAt >= TOUR_STOPS.length) { endTour(); return; }
+      const app = document.querySelector('.app').getBoundingClientRect();
+      const view = document.getElementById('view-hire');
+      const el = document.querySelector(TOUR_STOPS[tourAt]);
+      view.scrollTop = 0;
+      if (view.contains(el)) {
+        const over = el.getBoundingClientRect().bottom + 12 - view.getBoundingClientRect().bottom;
+        if (over > 0) view.scrollTop = over;
+      }
+      const r = el.getBoundingClientRect();
+      const ring = document.getElementById('tour-ring'), card = document.getElementById('tour-card');
+      const top = (view.contains(el) ? Math.max(r.top, view.getBoundingClientRect().top + 5) : r.top) - app.top, bottom = r.bottom - app.top;
+      Object.assign(ring.style, { left: `${r.left - app.left - 5}px`, top: `${top - 5}px`, width: `${r.width + 10}px`, height: `${bottom - top + 10}px` });
+      const n = tourAt + 1, lastStop = n === TOUR_STOPS.length;
+      document.getElementById('tour-step').textContent = `${n}/${TOUR_STOPS.length}`;
+      document.getElementById('tour-title').textContent = I18N.t(`tour${n}Title`);
+      document.getElementById('tour-text').textContent = I18N.t(`tour${n}Text`);
+      document.getElementById('tour-next').textContent = I18N.t(lastStop ? 'tourDone' : 'tourNext');
+      const skip = document.getElementById('tour-skip');
+      skip.textContent = I18N.t('tourSkip');
+      skip.classList.toggle('hidden', lastStop);
+      // Card goes to whichever side of the highlighted area has more room
+      const below = app.height - bottom > top;
+      card.style.top = below ? `${Math.min(bottom + 16, app.height - card.offsetHeight - 12)}px` : `${Math.max(12, top - card.offsetHeight - 16)}px`;
+    }
+    function endTour() {
+      window.NativeBridge.savePref(TOUR_KEY, '1');
+      tourAt = -1;
+      document.getElementById('tour').classList.add('hidden');
+      document.getElementById('view-hire').scrollTop = 0;
+    }
+
     function handleMapAction() {
       const ev = evalDistrictMove(selectedMapDistrictId);
       if (ev.mode === 'current') {
         document.getElementById('map-overlay').classList.add('hidden');
         renderCandidate();
+        startTour();
         return;
       }
       if (ev.canMove && executeDistrictMove(selectedMapDistrictId)) {
@@ -4144,7 +4355,7 @@
           showToast(en ? 'Not enough budget (3K ₺ needed).' : 'Yetersiz bütçe (3K ₺ gerekli).');
           return;
         }
-        state.budget -= 3000; flashStatDeltas({ budget: -3000 });
+        state.budget -= 3000; recordLoss('budget', -3000, 'spend'); flashStatDeltas({ budget: -3000 });
       }
       state.usedClues[key] = true; state.ap -= 1;
       const c = state.current;
@@ -4162,14 +4373,26 @@
           state.liesCaught = (state.liesCaught || 0) + 1;
           flashStatDeltas({ tokens: 1 });
           feedback('md', 'alarm');
-          showToast(I18N.t('lieDetected'));
           if (state.liesCaught >= 3) unlockAchievement('lie_hunter');
         }
       }
 
       playSfx(clue && clue.type === 'warn' ? 'warn' : clue && clue.type === 'info' ? 'click' : 'praise');
       save(); renderCandidate();
+      showInterviewTools();
       if (clue) flashCandidateReaction(clue.type);
+    }
+
+    // After a question: scroll just enough to see the answers together with the remaining buttons
+    function showInterviewTools() {
+      const view = document.getElementById('view-hire');
+      const cons = document.getElementById('btn-consultant');
+      const last = cons.classList.contains('hidden') ? document.getElementById('btn-social') : cons;
+      const v = view.getBoundingClientRect();
+      // On very short screens the answers win over the buttons
+      const room = document.getElementById('clues-log').getBoundingClientRect().top - v.top - 8;
+      const hidden = Math.min(last.getBoundingClientRect().bottom + 10 - v.bottom, room);
+      if (hidden > 0) view.scrollBy({ top: hidden, behavior: state.reduceMotion ? 'auto' : 'smooth' });
     }
 
     function setOffer(mode) {
@@ -4194,15 +4417,18 @@
         : `Gün ${state.day} net: ${m.netRev >= 0 ? '+' : ''}${fmtMoney(m.netRev)}`);
 
       // Anti-skip-spam & understaffed penalties
-      state.skipStreak = isSkip ? (state.skipStreak || 0) + 1 : 0;
+      // With every desk taken there is nobody to hire, so passing the day isn't stalling
+      state.skipStreak = isSkip && !isOfficeFull() ? (state.skipStreak || 0) + 1 : 0;
+      let skipPen = 0, staffPen = 0, toxicPen = 0, payOut = 0;
       if (state.skipStreak >= 3) {
         const sPen = adjustBossDelta(-2 * (state.skipStreak - 2));
-        deltas.boss += sPen;
+        deltas.boss += sPen; skipPen = sPen;
         msg = bi(en => en ? `⚠️ Boss hates stalling (${state.skipStreak} skips · ${sPen}% Boss)!` : `⚠️ Patron oyalanmana kızdı (${state.skipStreak} gün pas · ${sPen}% Patron)!`);
       }
       const minActiveStaff = Math.max(1, curTierCfg.minStaff || 0);
       if (state.day > 3 && state.employees.length < minActiveStaff) {
-        deltas.boss += adjustBossDelta(-1);
+        staffPen = adjustBossDelta(-1);
+        deltas.boss += staffPen;
         state.rep = clamp(state.rep - 1);
       }
 
@@ -4211,7 +4437,7 @@
         e.daysWorked += 1;
         if (e.daysWorked >= 2) e.revealed = true;
         if (e.kind === 'star' && state.day % 2 === 0) rawTok += 1;
-        if (e.kind === 'toxic' || e.kind === 'nepotism') deltas.team -= 2;
+        if (e.kind === 'toxic' || e.kind === 'nepotism') { deltas.team -= 2; toxicPen -= 2; }
         e.mood = clamp(e.mood + Math.round(m.moraleDelta / 2));
       });
       const gainedTok = addTokensCapped(Math.min(3, rawTok), true);
@@ -4252,7 +4478,7 @@
           const bonusRate = [0, 0.05, 0.10, 0.15][state.policies.bonusPol || 0] || 0;
           const profitBonus = (bonusRate > 0 && monthProfSnapshot > 0) ? Math.round(monthProfSnapshot * bonusRate) : 0;
           const totalOut = pay + tax + profitBonus;
-          deltas.budget -= totalOut; state.paidTotal += totalOut;
+          deltas.budget -= totalOut; state.paidTotal += totalOut; payOut = -totalOut;
           if (profitBonus > 0) deltas.team += 3;
           const monthTok = addTokensCapped((state.team >= 70 ? 4 : 2) + (bp.id === 'haluk' ? 1 : 0), true);
           deltas.tokens += monthTok;
@@ -4272,7 +4498,7 @@
           feedback('md', 'alarm');
           msg = bi(en => en
             ? `🦈 A rival agency poached your star ${starLow.name}! (-5% Rep)`
-            : `🦈 Rakip ajans yıldızın ${starLow.name}'i kaptı! (-5% İtibar)`);
+            : `🦈 Rakip ajans yıldızın ${trEk(starLow.name, 'i')} kaptı! (-5% İtibar)`);
         } else if (risky && Math.random() < 0.5) {
           const loss = Math.max(4000, Math.round((m.grossRev * 1.4) / 1000) * 1000);
           deltas.budget -= loss; deltas.boss -= 5; state.rep = clamp(state.rep - 4);
@@ -4322,33 +4548,33 @@
         const reasons = [
           { tier: 'petty', tr: `${a.name} klimayı 18° yaptı, ${b.name} hırkasını giyip surat astı.`,
             en: `${a.name} set the AC to 18°C and ${b.name} put on a hoodie and glared.` },
-          { tier: 'petty', tr: `${a.name}, ${b.name}'in badem sütünü kahvesine döktü diye ofiste dram çıktı.`,
+          { tier: 'petty', tr: `${a.name}, ${trEk(b.name, 'in')} badem sütünü kahvesine döktü diye ofiste dram çıktı.`,
             en: `${a.name} used ${b.name}'s almond milk in their coffee, sparking kitchen drama.` },
           { tier: 'petty', tr: `${b.name} mikrodalgada ton balıklı makarna ısıttı, ${a.name} balkona kaçtı.`,
             en: `${b.name} microwaved tuna pasta and ${a.name} fled to the balcony.` },
           { tier: 'petty', tr: `${a.name} ortak Spotify sırasını bozup slow açtı, ${b.name} kulaklığını fırlattı.`,
             en: `${a.name} hijacked the office Spotify queue with slow ballads.` },
-          { tier: 'petty', tr: `${a.name}, ${b.name}'in en sevdiği kupayı kullandı; 20 dk bakışıyorlar.`,
+          { tier: 'petty', tr: `${a.name}, ${trEk(b.name, 'in')} en sevdiği kupayı kullandı; 20 dk bakışıyorlar.`,
             en: `${a.name} used ${b.name}'s favorite mug; they have been staring silently for 20 min.` },
           { tier: 'petty', tr: `${a.name} Slack mesajına sadece "👌" attı diye ${b.name} alınmış.`,
             en: `${a.name} replied with just "👌" on Slack and ${b.name} took offense.` },
-          { tier: 'petty', tr: `${a.name}'in sandalyesi gıcırdıyor, ${b.name} "odaklanamıyorum" diye söyleniyor.`,
+          { tier: 'petty', tr: `${trEk(a.name, 'in')} sandalyesi gıcırdıyor, ${b.name} "odaklanamıyorum" diye söyleniyor.`,
             en: `${a.name}'s chair keeps squeaking and ${b.name} mutters "I can't focus".` },
           { tier: 'medium', tr: `${a.name} ile ${b.name} toplantıda "kimin fikri daha iyi" diye tartıştı.`,
             en: `${a.name} and ${b.name} argued in a meeting over whose pitch was stronger.` },
-          { tier: 'medium', tr: `${a.name}, ${b.name}'in teslimatı geciktirmesine sert çıktı.`,
+          { tier: 'medium', tr: `${a.name}, ${trEk(b.name, 'in')} teslimatı geciktirmesine sert çıktı.`,
             en: `${a.name} snapped at ${b.name} for missing a client handoff.` },
           { tier: 'medium', tr: `${a.name} ile ${b.name} aynı müşteriye farklı fiyat verince gerildi.`,
             en: `${a.name} and ${b.name} quoted conflicting prices to the same client.` },
-          { tier: 'medium', tr: `${a.name} mailde ${b.name}'in üstünü CC'ye ekleyince ortalık buz kesti.`,
+          { tier: 'medium', tr: `${a.name} mailde ${trEk(b.name, 'in')} üstünü CC'ye ekleyince ortalık buz kesti.`,
             en: `${a.name} CC'd ${b.name}'s manager on a critique email and froze the room.` },
           { tier: 'medium', tr: `${b.name} brief'teki notu okumadan sunum yaptı, ${a.name} toplantıda düzeltti.`,
             en: `${b.name} presented without reading the brief notes and ${a.name} corrected them mid-meeting.` },
           { tier: 'heavy', tr: `${a.name} ile ${b.name} müşteri toplantısından sonra birbirine ses yükseltti!`,
             en: `${a.name} and ${b.name} yelled at each other right after a client call!` },
-          { tier: 'heavy', tr: `${a.name}, ${b.name}'in WhatsApp ekran görüntüsünü yanlış gruba attı!`,
+          { tier: 'heavy', tr: `${a.name}, ${trEk(b.name, 'in')} WhatsApp ekran görüntüsünü yanlış gruba attı!`,
             en: `${a.name} accidentally posted a screenshot of ${b.name}'s DM in the main chat!` },
-          { tier: 'heavy', tr: `${a.name} zam dedikodusunu duyunca ${b.name}'in masasına dosya fırlattı!`,
+          { tier: 'heavy', tr: `${a.name} zam dedikodusunu duyunca ${trEk(b.name, 'in')} masasına dosya fırlattı!`,
             en: `${a.name} heard salary rumors and threw a folder onto ${b.name}'s desk!` },
           { tier: 'heavy', tr: `${a.name} ve ${b.name} açık ofiste herkesin önünde ağır tartıştı, iş durdu!`,
             en: `${a.name} and ${b.name} had a loud showdown in open office — work stopped!` }
@@ -4370,7 +4596,7 @@
               en: `🎂 ${e.name} brought cake for the office — morale boosted!` }, d: { team: 6, budget: -2000 } },
           { t: { tr: `🏠 ${e.name} bugün evden çalışmak istedi, iş yavaşladı.`,
               en: `🏠 ${e.name} worked from home today; output dipped slightly.` }, d: { budget: -3000 } },
-          { t: { tr: `📞 Rakip şirket ${e.name}'i aramış, ama bizde kalmayı seçti.`,
+          { t: { tr: `📞 Rakip şirket ${trEk(e.name, 'i')} aramış, ama bizde kalmayı seçti.`,
               en: `📞 A rival agency tried to poach ${e.name}, but they stayed loyal.` }, d: { rep: 4 } }
         ];
         const ev = pick(solos);
@@ -4398,6 +4624,16 @@
         state.bossAnswered = false;
       }
 
+      const known = {
+        budget: { daily: m.netRev, payday: payOut },
+        boss: { daily: m.bossDelta, skip: skipPen, staff: staffPen },
+        team: { daily: m.moraleDelta, toxic: toxicPen }
+      };
+      LOSS_STATS.forEach(k => {
+        let rest = deltas[k] || 0;
+        Object.entries(known[k]).forEach(([cause, a]) => { recordLoss(k, a, cause); rest -= a; });
+        recordLoss(k, rest, 'event');
+      });
       state.budget += deltas.budget;
       state.boss = clamp(state.boss + deltas.boss);
       state.team = clamp(state.team + deltas.team);
@@ -4449,6 +4685,14 @@
       }
     }
 
+    function isOfficeFull() { return state.employees.length >= getOffice().cap; }
+
+    // Tells the player beforehand whether passing the day will annoy the boss
+    function renderSkipHint() {
+      const el = document.getElementById('lbl-btn-skip-sub');
+      if (el) el.textContent = I18N.t(isOfficeFull() ? 'btnSkipSubFull' : (state.skipStreak || 0) >= 2 ? 'btnSkipSubWarn' : 'btnSkipSub');
+    }
+
     function skipDay() {
       if (isDeciding) return;
       playSfx('click');
@@ -4487,6 +4731,7 @@
         stampCandidate(I18N.t('stampHire'), 'hire', () => {
           ensureExtras();
           const bp = getActiveBoss();
+          const noted = watchLoss('hire');
           c.salary = finalSal;
           if (state.offer === 'high') c.mood = clamp(c.mood + 15);
           if (state.offer === 'low') { c.mood = clamp(c.mood - 18); state.team = clamp(state.team - 2); }
@@ -4521,6 +4766,7 @@
           state.boss = clamp(state.boss + adjustBossDelta(bossImp));
           state.team = clamp(state.team + c.moraleImpact);
           state.rep = clamp(state.rep + repImp);
+          noted();
           advanceDay(extraMsg);
         });
       } else {
@@ -4536,7 +4782,9 @@
               advanceDay(bi(en => en ? `👠 Selin Kaya applauded rejecting nepotism (+4% Boss, +3% Rep).` : `👠 Selin Kaya torpili reddetmeni takdir etti (+4% Patron, +3% İtibar).`), !investigated);
             } else {
               const pen = bp.id === 'ertugrul' ? -10 : -6;
-              state.boss = clamp(state.boss + adjustBossDelta(pen)); state.team = clamp(state.team + 5);
+              const nepoPen = adjustBossDelta(pen);
+              state.boss = clamp(state.boss + nepoPen); recordLoss('boss', nepoPen, 'nepo');
+              state.team = clamp(state.team + 5);
               advanceDay(bi(en => en ? `${c.name} was rejected.` : `${c.name} reddedildi.`), !investigated);
             }
           } else {
@@ -4583,7 +4831,8 @@
         feedback('sm', 'warn');
       } else if (type === 'fire') {
         // Close Day-29 payroll exploit + honor severancePol (20% / 35% / 60%)!
-        const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
+const noted = watchLoss('fire');
+                const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
         const sevRate = [0.20, 0.35, 0.60][sevIdx];
         const fireMor = [-8, -5, -1][sevIdx];
         const fireRep = [-3, -1, 1][sevIdx];
@@ -4594,6 +4843,7 @@
         state.budget -= totalExit; state.firedTotal += 1;
         state.team = clamp(state.team + (e.kind === 'toxic' ? 8 : fireMor));
         state.rep = clamp(state.rep + (e.kind === 'toxic' ? 0 : fireRep));
+        noted();
         state.employees.splice(index, 1);
         pruneNpcStates();
         feedback('md', 'warn');
@@ -4644,6 +4894,7 @@
       lastEndingChoice = choice;
       const en = I18N.getLang() === 'en';
       document.getElementById('promo-overlay').classList.remove('show');
+      const noted = watchLoss('choice');
       if (choice === 'accept') {
         state.hrTitle = "İK Direktörü";
         state.budget += 180000; state.tokens += 20;
@@ -4667,6 +4918,7 @@
         spawnConfetti(32); feedback('md', 'praise');
         showToast(en ? '❤️ The team carries you on their shoulders! Legendary HR Leader.' : '❤️ Ekip seni omuzlarda taşıyor! Efsane İK Lideri oldun.');
       }
+      noted();
       unlockAchievement('levent_peak');
       updateHUD(); renderBoss(); renderOffice(); save();
       openCareerReport(choice);
@@ -4841,6 +5093,16 @@
         : state.boss <= 0 ? I18N.t('goBoss', { name: bp.name, d: state.day })
         : I18N.t('goTeam', { d: state.day });
       document.getElementById('m-deltas').innerHTML = `<span class="delta">${I18N.t('dayUnit', { d: state.day })}</span><span class="delta">T${state.officeLv}</span><span class="delta">${esc(I18N.trTitle(state.hrTitle || 'İK Uzmanı'))}</span><span class="delta">${I18N.t('recMaxBadge', { m: fmtMoney(state.maxBudget) })}</span>`;
+      const failStat = state.budget <= 0 ? 'budget' : state.boss <= 0 ? 'boss' : 'team';
+      const losses = topLosses(failStat);
+      const why = document.getElementById('m-why');
+      why.classList.toggle('hidden', !losses.length);
+      if (losses.length) {
+        const fmtLoss = (a) => failStat === 'budget' ? fmtMoney(a) : `${a}%`;
+        why.innerHTML = `<b>${I18N.t('goWhy')}</b>` +
+          losses.map(([c, a]) => `<div><span>${LOSS_CAUSES[c][en ? 1 : 0]}</span><strong>${fmtLoss(a)}</strong></div>`).join('') +
+          `<em>💡 ${LOSS_CAUSES[losses[0][0]][en ? 3 : 2]}</em>`;
+      }
       const rescueBtn = document.getElementById('btn-rescue-loan');
       if (rescueBtn) {
         const canRescue = state.budget <= 0 && (state.budget + 50000) > 0 && !state.loanUsed && state.boss > 14 && state.team > 0;
@@ -4958,6 +5220,7 @@
     window.ROLES = ROLES;
     window.CITIES = CITIES;
     window.PROFILES = PROFILES;
+    window.candidateIntro = candidateIntro;
     window.playSfx = playSfx;
     window.showToast = showToast;
     window.spawnConfetti = spawnConfetti;
@@ -4966,6 +5229,7 @@
     // Android Hardware Back Button via Capacitor App plugin
     if (window.NativeBridge) {
       window.NativeBridge.bindAndroidBack(() => {
+        if (tourAt >= 0) { endTour(); return true; }
         const daily = document.getElementById('daily-overlay');
         if (daily && daily.classList.contains('show')) { DailyChallenge.close(); return true; }
         const career = document.getElementById('career-overlay');
@@ -5078,7 +5342,8 @@
     if (window.NativeBridge && window.NativeBridge.isNative()) {
       Promise.all([
         window.NativeBridge.hydrateFromPreferences(SAVE_KEY),
-        window.NativeBridge.hydrateFromPreferences('ik_masasi_daily_v1')
+        window.NativeBridge.hydrateFromPreferences('ik_masasi_daily_v1'),
+        window.NativeBridge.hydrateFromPreferences(TOUR_KEY)
       ]).then(([restoredSave]) => {
         if (restoredSave) {
           const saved = loadSave(restoredSave);
