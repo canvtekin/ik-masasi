@@ -77,8 +77,14 @@
     }
     .brand-row {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 10px;
+      gap: 8px; margin-bottom: 4px;
     }
+    /* Second header line, so the day/token pills never compete with the buttons for width */
+    .brand-row.sub { margin-bottom: 10px; }
+    .brand-row .office-sub { flex: 1; min-width: 0; max-width: none; margin-top: 0; }
+    .head-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .map-header .brand-row.sub { margin-bottom: 0; }
+    .brand-row .logo { white-space: nowrap; }
     .logo {
       font-weight: 900; font-size: 18px; letter-spacing: -0.03em; color: #16243d;
       display: flex; align-items: center; gap: 5px;
@@ -432,7 +438,6 @@
       padding: 16px 16px 12px;
       background: #ffffff;
       border-bottom: 1.5px solid #e0f2fe;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       box-shadow: 0 4px 16px rgba(14, 165, 233, 0.12);
     }
     .token-pill {
@@ -1141,7 +1146,6 @@
     @media (max-width: 520px) {
       .topbar { padding-left: 10px; padding-right: 10px; }
       .logo { font-size: 15.5px; }
-      .office-sub { max-width: 118px; font-size: 10px; }
       .map-btn-top { white-space: nowrap; padding: 4px 7px; font-size: 10px; }
       .day-pill { padding: 4px 7px; font-size: 10px; }
       .icon-toggle { padding: 4px 5px; font-size: 11px; min-width: 28px; min-height: 28px; }
@@ -1154,17 +1158,17 @@
     <!-- Top HUD -->
     <div class="topbar">
       <div class="brand-row">
-        <div>
-          <div class="logo" id="brand-main">İK <span>Masası</span></div>
-          <span class="office-sub" id="office-name">Kadıköy Apartman Ofisi · Lv.1</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:4px;">
+        <div class="logo" id="brand-main">İK <span>Masası</span></div>
+        <div class="head-actions">
           <button class="lang-toggle-btn" title="TR / EN" onclick="toggleLang()">EN</button>
           <button class="icon-toggle" id="btn-sfx" title="Ses Aç/Kapat" onclick="toggleMute()">🔊</button>
           <button class="icon-toggle" id="btn-motion" title="Sarsıntı Aç/Kapat" onclick="toggleMotion()">📳</button>
           <button class="map-btn-top" id="btn-map-top" onclick="openMap()">🗺️ Harita</button>
-          <div class="day-pill" id="day-pill">Ay 1 · Maaşa 30g</div>
         </div>
+      </div>
+      <div class="brand-row sub">
+        <span class="office-sub" id="office-name">Kadıköy Apartman Ofisi · Lv.1</span>
+        <div class="day-pill" id="day-pill">Ay 1 · Maaşa 30g</div>
       </div>
       <div class="stats">
         <div class="stat"><span class="stat-label" id="lbl-stat-budget">💰 Bütçe</span><span class="stat-val" id="st-budget">140K ₺</span></div>
@@ -1359,15 +1363,19 @@
     <!-- Istanbul Map Start Screen (10 Districts) -->
     <div class="map-overlay" id="map-overlay">
       <div class="map-header">
-        <div>
+        <div class="brand-row">
           <div class="logo" id="brand-map">İK <span>Masası</span> · İstanbul</div>
-          <span class="office-sub" id="map-sub">Ofis aç, token topla, şehri yönet</span>
+          <div class="head-actions">
+            <button class="lang-toggle-btn" title="TR / EN" onclick="toggleLang()">EN</button>
+            <div class="token-pill">🪙 <span id="map-tokens">5</span></div>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:4px;">
-          <button class="lang-toggle-btn" title="TR / EN" onclick="toggleLang()">EN</button>
-          <button class="map-btn-top" id="btn-map-daily" onclick="DailyChallenge.open()">📅 Günlük</button>
-          <button class="map-btn-top" id="btn-map-boss" onclick="openBossSelect()" title="Patron Seç / Yeni Dönem">👔 Patron</button>
-          <div class="token-pill">🪙 <span id="map-tokens">5</span></div>
+        <div class="brand-row sub">
+          <span class="office-sub" id="map-sub">Ofis aç, token topla, şehri yönet</span>
+          <div class="head-actions">
+            <button class="map-btn-top" id="btn-map-daily" onclick="DailyChallenge.open()">📅 Günlük</button>
+            <button class="map-btn-top" id="btn-map-boss" onclick="openBossSelect()" title="Patron Seç / Yeni Dönem">👔 Patron</button>
+          </div>
         </div>
       </div>
 
@@ -4002,8 +4010,8 @@
     function openMap() {
       ensureExtras();
       selectedMapDistrictId = state.districtId;
-      renderMap();
       document.getElementById('map-overlay').classList.remove('hidden');
+      renderMap(); // after showing: name tags are measured on screen
     }
     function selectMapDistrict(id) {
       selectedMapDistrictId = id;
@@ -4053,6 +4061,13 @@
         const label = (isSelected || isCurrent) ? `<span class="map-dot-tag">${en ? d.en : d.name} · T${d.tier}</span>` : '';
         return `<button class="${cls}" style="left:${d.x}%;top:${d.y}%;" title="${en ? d.en : d.name} (T${d.tier})" onclick="selectMapDistrict('${d.id}')">${label}</button>`;
       }).join('');
+      // Dots near the edge: slide their name tag back inside the map
+      const stage = document.querySelector('.map-stage').getBoundingClientRect();
+      document.querySelectorAll('.map-dot-tag').forEach(tag => {
+        const r = tag.getBoundingClientRect();
+        const off = Math.max(0, stage.left + 6 - r.left) - Math.max(0, r.right - stage.right + 6);
+        if (off && r.width) tag.style.marginLeft = `${off * tag.offsetWidth / r.width}px`;
+      });
 
       const selOff = ISTANBUL.buildOfficeObj(selectedMapDistrictId, lang);
       const ev = evalDistrictMove(selectedMapDistrictId);
@@ -4612,8 +4627,8 @@
       mapTierFilter = maxT + 1;
       const firstNext = ISTANBUL.DISTRICTS.find(d => d.tier === mapTierFilter);
       if (firstNext) selectedMapDistrictId = firstNext.id;
-      renderMap();
       document.getElementById('map-overlay').classList.remove('hidden');
+      renderMap(); // after showing: name tags are measured on screen
     }
 
     function openPromotionDilemma() {
