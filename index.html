@@ -410,6 +410,8 @@
       transition: width 0.35s ease;
     }
     .emp-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .fc-why { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 6px; text-align: center; }
+    .emp-actions.two { grid-template-columns: 1fr 1fr; }
 
     .decision-bar {
       padding: 10px 12px 15px; border-top: 1.5px solid #efe4d2;
@@ -1302,7 +1304,7 @@
       </div>
     </div>
 
-    <!-- TAB 4: FM-STYLE POLICIES & PARAMETERS (12 Parameters) -->
+    <!-- TAB 4: FM-STYLE POLICIES & PARAMETERS (14 Parameters) -->
     <div class="screen hidden" id="view-policy">
       <div class="sec-title"><span id="lbl-sec-forecast">Canlı Tahmin (Bir Sonraki Gün)</span><span id="pol-revcap-pill" class="tag"></span></div>
       <div class="forecast-grid">
@@ -1311,9 +1313,10 @@
         <div class="forecast-box"><small id="lbl-fc-fight">Kavga %</small><strong id="fc-fight">0%</strong></div>
         <div class="forecast-box"><small id="lbl-fc-quit">İstifa %</small><strong id="fc-quit">0%</strong></div>
       </div>
+      <div class="fc-why hidden" id="fc-why"></div>
 
       <div class="pol-cat-bar" id="policy-cat-bar">
-        <button class="pol-cat-btn active" id="pcat-all" onclick="setPolicyCat('all')">Tümü (12)</button>
+        <button class="pol-cat-btn active" id="pcat-all" onclick="setPolicyCat('all')">Tümü (14)</button>
         <button class="pol-cat-btn" id="pcat-team" onclick="setPolicyCat('team')">Ekip</button>
         <button class="pol-cat-btn" id="pcat-fin" onclick="setPolicyCat('fin')">Finans</button>
         <button class="pol-cat-btn" id="pcat-hr" onclick="setPolicyCat('hr')">İK</button>
@@ -2235,7 +2238,7 @@
       };
       // REALISTIC MONTHLY RATIO: low-Verim hires LOSE money vs monthly salary, stars earn real profit!
       const monthlyRatio = 0.45 + (stats.perf / 100) * 1.15;
-      const monthlyRev = salary * monthlyRatio;
+      const monthlyRev = (salary / distSalMult) * monthlyRatio; // cheaper district pay must not cut output
       const dailyRev = Math.round(monthlyRev / 30 / 100) * 100;
 
       const pickedClues = {};
@@ -2256,7 +2259,8 @@
         clues: pickedClues, moraleImpact: prof.moraleImpact,
         bossImpact: prof.bossImpact, repImpact: prof.repImpact,
         stats, lieCaught: false, history: [],
-        mood: Math.floor(rand(62, 86)), revealed: false, daysWorked: 0
+        mood: Math.floor(rand(62, 86)), revealed: false, daysWorked: 0,
+        burn: 0, leaveDays: 0, lvl: 0
       };
     }
 
@@ -2265,7 +2269,8 @@
     const DEFAULT_POLICIES = {
       tempo: 2, remote: 2, perks: 2, dressCode: 2,
       salaryPol: 2, bonusPol: 0, pricing: 2, marketing: 1,
-      training: 1, screening: 2, micromanage: 2, severancePol: 2
+      training: 1, screening: 2, micromanage: 2, severancePol: 2,
+      leave: 1, promo: 1
     };
 
     function freshState(bossId = "haluk", starterId = "esenyurt") {
@@ -2385,6 +2390,21 @@
         desc: (v) => v === 1 ? '<b class="pos">Kıdem %20</b> · <b class="neg">Kovunca Moral -8, İtibar -3</b>'
           : v === 2 ? 'Standart %35 kıdem · Kovunca Moral -5'
           : '<b class="pos">Kovunca Moral -1, İtibar +1, İstifa -4%</b> · <b class="neg">Kıdem %60</b>'
+      },
+      {
+        key: 'leave', cat: 'team', name: '🏖️ İzin Politikası', min: 0, max: 3,
+        labels: { 0: 'İzin yok', 1: 'Yasal', 2: 'Cömert', 3: 'Sınırsız' },
+        desc: (v) => v === 0 ? '<b class="pos">Gelir +3%</b> · <b class="neg">Tükenme +2/gün, izne gönderemezsin</b>'
+          : v === 1 ? 'Yasal izin · Tükenmeye etkisi yok'
+          : v === 2 ? '<b class="pos">Tükenme -1/gün</b> · <b class="neg">Gelir -4%</b>'
+          : '<b class="pos">Tükenme -3/gün</b> · <b class="neg">Gelir -10%, Patron -1</b>'
+      },
+      {
+        key: 'promo', cat: 'hr', name: '🏅 Terfi Sistemi', min: 1, max: 3,
+        labels: { 1: 'Kıdem', 2: 'Performans', 3: 'Patronun Adamı' },
+        desc: (v) => v === 1 ? 'Sıra en eski çalışanda · <b class="pos">İstifa -3%</b>'
+          : v === 2 ? 'Sıra en verimli çalışanda · <b class="pos">Gelir +3%</b> · <b class="neg">Kavga +5%</b>'
+          : 'Sıra patronun gözdesinde · <b class="pos">Patron +1/gün, terfide +4</b> · <b class="neg">Moral -2%, terfide Takım -4</b>'
       }
     ];
 
@@ -2449,6 +2469,8 @@
       payday: ['Maaş günü ve vergi', 'Payday and tax', 'Ekip sekmesindeki aylık maaş yükünü maaş gününe kadar kenarda tut.', 'Keep the monthly payroll shown in the Team tab aside until payday.'],
       event: ['Beklenmedik olaylar', 'Unexpected events', 'Riski 65 üstü çalışanlar müşteri kaybettirir; onları uzun tutma.', 'Employees with risk above 65 lose clients; do not keep them long.'],
       toxic: ['Toksik ve torpilli çalışanlar', 'Toxic and nepotism hires', 'Her biri takım moralini her gün düşürür.', 'Each one drains team morale every day.'],
+      strain: ['Tükenmişlik ve bekleyen terfiler', 'Burnout and overdue promotions', 'Ekip sekmesinden yorulanı izne gönder, sırası geleni terfi ettir.', 'In the Team tab, send tired people on leave and promote whoever is next.'],
+      promo: ['Haksız bulunan terfiler', 'Promotions seen as unfair', 'Terfi sırası kimdeyse onu seç ya da terfi sistemini değiştir.', 'Promote whoever is next in line, or change the promotion system.'],
       conflict: ['Ofis kavgaları', 'Office fights', 'Büyük kavgalarda ara bul; boş vermek pahalıya patlar.', 'Mediate the major fights; ignoring them is costly.'],
       hire: ['Yanlış işe alımlar', 'Bad hires', 'İşe almadan önce iki farklı soru sor.', 'Ask two different questions before hiring.'],
       fire: ['İşten çıkarmalar', 'Firing people', 'Tazminat pahalı; mülakatta elemek daha ucuz.', 'Severance is expensive; screening at the interview is cheaper.'],
@@ -2909,7 +2931,7 @@
 
     function pickNpcMode(emp, upg) {
       const toxicBias = (emp.kind === 'toxic' || emp.kind === 'nepotism') ? 32 : 0;
-      const lowMoodBias = emp.mood < 45 ? 24 : 0;
+      const lowMoodBias = (emp.mood < 45 ? 24 : 0) + ((emp.burn || 0) >= 60 ? 16 : 0);
       const scores = {
         work: 48 + (emp.kind === 'star' ? 24 : 0) + (emp.mood >= 70 ? 12 : 0) - toxicBias * 0.5,
         slack: 10 + toxicBias + lowMoodBias + Math.random() * 26,
@@ -3089,6 +3111,10 @@
           n.mode = pickNpcMode(emp, upg);
           n.timer = 3.2 + Math.random() * 4.4;
         }
+        if (onLeave(emp)) {
+          n.mode = 'leave';
+          if (selectedNpcIdx === i) { selectedNpcIdx = null; updateInspectorUI(); }
+        } else if (n.mode === 'leave') n.mode = 'work';
         if (n.mode === 'slack') slackCount++;
         const targets = { coffee: [38, 86], canteen: [200, 86], pod: [344, 174] };
         const [tx, ty] = targets[n.mode] || [spot.x, spot.y + (spot.compact ? 15 : 20)];
@@ -3123,7 +3149,7 @@
             ctx.strokeRect(spot.x - 24, spot.y - 11, 48, 22);
             if (emp) {
               const n = npcStates[emp.id];
-              if (!n) return;
+              if (!n || n.mode === 'leave') return;
               ctx.beginPath(); ctx.arc(n.x, n.y, 11, 0, Math.PI * 2);
               ctx.fillStyle = n.mode === 'slack' ? '#ffe4e6' : '#dcfce7';
               ctx.fill();
@@ -3165,7 +3191,7 @@
         let hit = null;
         state.employees.forEach((e, i) => {
           const n = npcStates[e.id];
-          if (n && Math.hypot(x - n.x, y - n.y) < 28) hit = i;
+          if (n && n.mode !== 'leave' && Math.hypot(x - n.x, y - n.y) < 28) hit = i;
         });
         selectedNpcIdx = hit;
         updateInspectorUI();
@@ -3194,6 +3220,33 @@
       if (!state.policies) state.policies = { ...DEFAULT_POLICIES };
       ensureExtras();
     }
+
+    // ---- Burnout, leave and promotions ----
+    const LEAVE_DAYS = 3, LEAVE_COOLDOWN = 10, PROMO_MIN_DAYS = 12, PROMO_GAP = 20, PROMO_PATIENCE = 8, MAX_LEVEL = 2;
+    const onLeave = (e) => (e.leaveDays || 0) > 0;
+    const burnMult = (e) => (e.burn || 0) >= 75 ? 0.70 : (e.burn || 0) >= 50 ? 0.88 : 1;
+    const empOutput = (e) => onLeave(e) ? 0 : e.dailyRev * burnMult(e);
+
+    function dailyBurn(e) {
+      const p = state.policies;
+      return ([0, -2, 2, 5, 8][p.tempo] || 0) + ([2, 0, -1, -3][p.leave] || 0) + (p.remote >= 3 ? -1 : 0) +
+        (p.micromanage === 3 ? 1 : 0) + (p.perks === 3 ? -1 : p.perks === 1 ? 1 : 0) + (promoWait(e) > PROMO_PATIENCE ? 1 : 0);
+    }
+    const promoLeft = (e) => ((e.lvl || 0) > 0 ? (e.promoAt || 0) + PROMO_GAP : PROMO_MIN_DAYS) - (e.daysWorked || 0);
+    // Days since this person became ready for a promotion; -1 = not ready
+    const promoWait = (e) => (e.lvl || 0) >= MAX_LEVEL || promoLeft(e) > 0 ? -1 : -promoLeft(e);
+    // Whose turn it is under the current promotion system
+    function nextInLine() {
+      const stat = (e, k) => (e.stats && e.stats[k]) || 0;
+      const score = {
+        1: e => (e.daysWorked || 0),
+        2: e => stat(e, 'perf'),
+        3: e => (e.kind === 'nepotism' ? 1000 : 0) + stat(e, 'risk')
+      }[state.policies.promo] || (e => e.daysWorked || 0);
+      return state.employees.filter(e => promoWait(e) >= 0).sort((a, b) => score(b) - score(a))[0] || null;
+    }
+    const promoCost = () => 2 + 2 * (state.officeLv || 1);
+    const leaveWait = (e) => e.lastLeaveDay ? Math.max(0, LEAVE_COOLDOWN - (state.day - e.lastLeaveDay)) : 0;
 
     function getDiffCfg() {
       const d = (typeof state !== 'undefined' && state && state.difficulty) ? state.difficulty : 'normal';
@@ -3241,6 +3294,7 @@
         ([0, -0.12, 0, 0.12, 0.25][p.tempo] || 0) +
         (p.remote === 0 ? 0.06 : p.remote === 5 ? -0.12 : 0) +
         ([0, -0.05, 0, 0.06][p.micromanage] || 0) +
+        ([0.03, 0, -0.04, -0.10][p.leave] || 0) + (p.promo === 2 ? 0.03 : 0) +
         pricingRev,
         -0.30, 0.35
       );
@@ -3259,7 +3313,7 @@
       const distBaseRev = did === 'sultangazi' ? Math.round(off.baseRev * 0.85) : off.baseRev;
       const empDailyRevSum = emps.reduce((s, e) => {
         const salesBoost = (did === 'bagcilar' && e.role && e.role.includes('Satış')) ? 1.15 : 1.0;
-        return s + Math.round(e.dailyRev * salesBoost);
+        return s + Math.round(empOutput(e) * salesBoost);
       }, 0);
       const uncappedGross = Math.round((distBaseRev + empDailyRevSum) * revMult * dc.rev);
       const grossRev = (off.revCap > 0) ? Math.min(uncappedGross, off.revCap) : uncappedGross;
@@ -3300,16 +3354,25 @@
       const rawPolMorale =
         combinedStress +
         (p.remote === 0 ? -4 : p.remote >= 5 ? 4 : p.remote >= 3 ? 2 : 0) +
-        ([0, -3, 1, 4][p.perks] || 0) + dressMor + ([0, 1, 2, 3][p.bonusPol] || 0);
+        ([0, -3, 1, 4][p.perks] || 0) + dressMor + ([0, 1, 2, 3][p.bonusPol] || 0) + (p.promo === 3 ? -2 : 0);
       const polMorale = clamp(rawPolMorale, -10, 6);
 
-      const moraleDelta = polMorale + fitMorale +
+      // Strain: tired people and overdue promotions pull the whole team down
+      const avgBurn = staff ? emps.reduce((s, e) => s + (e.burn || 0), 0) / staff : 0;
+      const waiting = emps.filter(e => promoWait(e) > PROMO_PATIENCE).length;
+      const burnMor = avgBurn >= 75 ? -7 : avgBurn >= 60 ? -5 : avgBurn >= 45 ? -3 : avgBurn >= 30 ? -2 : 0;
+      const waitMor = -Math.min(2, waiting);
+      const strain = burnMor + waitMor;
+      // A happy team gets used to it: very high morale settles instead of sticking at 100
+      const settle = state.team >= 95 ? -4 : state.team >= 88 ? -2 : state.team >= 80 ? -1 : 0;
+
+      const moraleDelta = polMorale + fitMorale + strain + settle +
         (bid === 'defne' ? 2 : 0) +
         (upg.espresso ? 1 : 0) + (upg.chairs ? 1 : 0) + (upg.ps5 ? 2 : 0) + (upg.canteen ? 2 : 0) + (upg.terrace ? 2 : 0);
 
       // 4. Fight Risk & Quit Risk (Salary + Bonus quit reduction capped at -15)
       const fightRisk = clamp(
-        14 + dc.riskAdd + (p.tempo - 2) * 12 + (p.micromanage === 3 ? 8 : 0) +
+        14 + dc.riskAdd + (p.tempo - 2) * 12 + (p.micromanage === 3 ? 8 : 0) + (p.promo === 2 ? 5 : 0) +
         (state.team < 50 ? 18 : 0) + riskFightMod + syn.fightMod -
         (bid === 'defne' ? 10 : 0) - (upg.ps5 ? 12 : 0) - (upg.pod ? 8 : 0),
         4, 88
@@ -3320,7 +3383,7 @@
       const sevQuit = p.severancePol === 3 ? -4 : 0;
       const distQuit = did === 'esenyurt' ? 6 : did === 'sultangazi' ? -5 : 0;
       const quitRisk = clamp(
-        salBonusQuit + sevQuit + distQuit + dc.riskAdd +
+        salBonusQuit + sevQuit + distQuit + dc.riskAdd + (p.promo === 1 ? -3 : 0) + (avgBurn >= 75 ? 10 : avgBurn >= 60 ? 4 : 0) +
         (p.tempo === 4 ? 18 : p.tempo === 3 ? 7 : 0) + riskQuitMod +
         (state.team < 40 ? 22 : 0) - (upg.canteen ? 8 : 0),
         0, 78
@@ -3330,7 +3393,7 @@
       const polBoss = clamp(
         (p.tempo === 4 ? 2 : 0) +
         (p.remote === 0 ? 2 : p.remote >= 5 ? -3 : p.remote >= 3 ? -1 : 0) +
-        ([0, -1, 0, 2][p.micromanage] || 0),
+        ([0, -1, 0, 2][p.micromanage] || 0) + (p.leave === 3 ? -1 : 0) + (p.promo === 3 ? 1 : 0),
         -4, 3
       );
       const rawBossDelta = polBoss +
@@ -3356,7 +3419,7 @@
       const churnRate = clamp(dc.churn + ([0, -0.05, 0, 0.06, 0.14][effPricing] || 0), 0.04, 0.45);
       const delayMult = did === 'bagcilar' ? 1.3 : 1.0;
 
-      return { grossRev, revCapped, dailyCost, netRev, realDailyProfit, moraleDelta, fightRisk, quitRisk, bossDelta, repDelta, extraTokens, churnRate, delayMult };
+      return { grossRev, revCapped, dailyCost, netRev, realDailyProfit, moraleDelta, strain, burnMor, waitMor, settle, avgBurn, fightRisk, quitRisk, bossDelta, repDelta, extraTokens, churnRate, delayMult };
     }
 
     let activePolicyCat = 'all';
@@ -3426,6 +3489,15 @@
       const morEl = document.getElementById('fc-morale');
       morEl.textContent = `${m.moraleDelta >= 0 ? '+' : ''}${m.moraleDelta}%`;
       morEl.style.color = m.moraleDelta >= 0 ? 'var(--green)' : 'var(--red)';
+
+      const why = [
+        m.burnMor ? I18N.t('fcBurn', { n: m.burnMor }) : '',
+        m.waitMor ? I18N.t('fcWait', { n: m.waitMor }) : '',
+        m.settle ? I18N.t('fcSettle', { n: m.settle }) : ''
+      ].filter(Boolean);
+      const whyEl = document.getElementById('fc-why');
+      whyEl.textContent = why.length ? `${I18N.t('fcWhy')} ${why.join(' · ')}` : '';
+      whyEl.classList.toggle('hidden', !why.length);
 
       const fEl = document.getElementById('fc-fight');
       fEl.textContent = `%${m.fightRisk}`;
@@ -3504,6 +3576,10 @@
         if (isObj(p.stats)) ['perf', 'fit', 'risk'].forEach(k => num(p.stats, k, 50, 0, 100));
         else delete p.stats;
         if (!Array.isArray(p.history)) delete p.history;
+        num(p, 'burn', 0, 0, 100); num(p, 'leaveDays', 0, 0, LEAVE_DAYS); num(p, 'lvl', 0, 0, MAX_LEVEL);
+        p.lvl = Math.round(p.lvl); p.leaveDays = Math.round(p.leaveDays);
+        if (p.promoAt !== undefined) num(p, 'promoAt', 0, 0, 1e5);
+        if (p.lastLeaveDay !== undefined) num(p, 'lastLeaveDay', 0, 0, 1e5);
         return true;
       };
       if (!person(s.current) || !isObj(s.current.clues)) return null;
@@ -3721,7 +3797,7 @@
         }
       });
 
-      document.getElementById('dot-team').classList.toggle('hidden', !state.conflict);
+      document.getElementById('dot-team').classList.toggle('hidden', !(state.conflict || state.employees.some(e => !onLeave(e) && ((e.burn || 0) >= 60 || promoWait(e) > PROMO_PATIENCE))));
       document.getElementById('dot-boss').classList.toggle('hidden', state.bossAnswered);
       updatePrefButtons();
     }
@@ -3955,6 +4031,7 @@
         list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">${I18N.t('noTeamYet')}</div>`;
         return;
       }
+      const nextUp = nextInLine(), pCost = promoCost();
       list.innerHTML = state.employees.map((e, i) => {
         const badge = e.revealed
           ? (e.kind === 'star' ? `<span class="tag good">${I18N.t('badgeStar')}</span>`
@@ -3971,20 +4048,32 @@
               <span class="tag ${e.stats.risk >= 60 ? 'warn' : e.stats.risk <= 30 ? 'good' : ''}">🚨 ${e.stats.risk}</span>
             </div>`
           : '';
+        const burn = Math.round(e.burn || 0), wait = promoWait(e), isNext = nextUp === e;
+        const condPills = `<div class="tags" style="margin-top:3px;">` +
+          `<span class="tag ${burn >= 60 ? 'warn' : burn < 30 ? 'good' : ''}">😮‍💨 ${I18N.t('empBurn', { n: burn })}</span>` +
+          (onLeave(e) ? `<span class="tag blue">🏖️ ${I18N.t('empOnLeave', { d: e.leaveDays })}</span>` : '') +
+          (isNext ? `<span class="tag ${wait > PROMO_PATIENCE ? 'warn' : 'good'}">🏅 ${I18N.t('empNext')}</span>`
+            : wait > PROMO_PATIENCE ? `<span class="tag warn">⏳ ${I18N.t('empWaiting')}</span>` : '') + `</div>`;
+        const lvlTag = e.lvl ? `<span class="tag blue">${I18N.t(`lvl${e.lvl}`)}</span>` : '';
         const histHtml = (e.history && e.history.length)
           ? `<div class="emp-history">${e.history.slice(0, 2).map(h => `<span>📝 ${esc(biText(h))}</span>`).join('')}</div>`
           : '';
         return `<div class="emp-card card-enter">
           <div class="emp-top">
             <div>
-              <div class="emp-name">${esc(e.avatar)} ${esc(e.name)} ${badge}</div>
-              <div class="emp-sub">${I18N.t('empSub', { role: esc(I18N.trRole(e.role)), sal: fmtMoney(e.salary), rev: fmtMoney(e.dailyRev * 30) })}</div>
+              <div class="emp-name">${esc(e.avatar)} ${esc(e.name)} ${badge} ${lvlTag}</div>
+              <div class="emp-sub">${I18N.t('empSub', { role: esc(I18N.trRole(e.role)), sal: fmtMoney(e.salary), rev: fmtMoney(empOutput(e) * 30) })}</div>
               ${statPills}
+              ${condPills}
             </div>
             <div style="font-size:11px;font-weight:800;color:${moodColor};">${I18N.t('empMorale', { n: e.mood })}</div>
           </div>
           <div class="emp-mood-bar"><i style="width:${clamp(e.mood, 0, 100)}%;background:${moodColor};"></i></div>
           ${histHtml}
+          <div class="emp-actions two">
+            <button class="btn btn-blue btn-sm" ${wait < 0 ? 'disabled' : ''} onclick="empAction(${i}, 'promote')">${(e.lvl || 0) >= MAX_LEVEL ? I18N.t('empTop') : wait < 0 ? I18N.t('empPromoteIn', { d: promoLeft(e) }) : I18N.t('empPromote', { c: pCost })}</button>
+            <button class="btn btn-purple btn-sm" ${onLeave(e) || leaveWait(e) > 0 ? 'disabled' : ''} onclick="empAction(${i}, 'leave')">${!onLeave(e) && leaveWait(e) > 0 ? I18N.t('empLeaveIn', { d: leaveWait(e) }) : I18N.t('empLeave', { d: LEAVE_DAYS })}</button>
+          </div>
           <div class="emp-actions">
             <button class="btn btn-green btn-sm" onclick="empAction(${i}, 'raise')">${I18N.t('empRaise')}</button>
             <button class="btn btn-amber btn-sm" onclick="empAction(${i}, 'warn')">${I18N.t('empWarn')}</button>
@@ -4432,9 +4521,19 @@
         state.rep = clamp(state.rep - 1);
       }
 
+      const tired = [];
       let rawTok = m.extraTokens;
       state.employees.forEach(e => {
         e.daysWorked += 1;
+        const burnBefore = e.burn || 0;
+        if (onLeave(e)) {
+          e.leaveDays -= 1;
+          e.burn = clamp(burnBefore - 15);
+        } else {
+          e.burn = clamp(burnBefore + dailyBurn(e));
+          if (burnBefore < 60 && e.burn >= 60) tired.push(e);
+        }
+        if (promoWait(e) > PROMO_PATIENCE) e.mood = clamp(e.mood - 2);
         if (e.daysWorked >= 2) e.revealed = true;
         if (e.kind === 'star' && state.day % 2 === 0) rawTok += 1;
         if (e.kind === 'toxic' || e.kind === 'nepotism') { deltas.team -= 2; toxicPen -= 2; }
@@ -4507,14 +4606,14 @@
             ? `💥 ${risky.name} upset a key client — contract cancelled! (-${fmtMoney(loss)})`
             : `💥 ${risky.name} müşteriyi kızdırdı, sözleşme iptal! (-${fmtMoney(loss)})`);
         } else if (Math.random() < 0.55) {
-          const delayLoss = Math.round(m.grossRev * 0.6 * (m.delayMult || 1));
+          const delayLoss = Math.round(m.grossRev * 0.4 * (m.delayMult || 1));
           deltas.budget -= delayLoss;
           feedback('sm', 'warn');
           msg = bi(en => en
             ? `⏳ Client delayed payment (-${fmtMoney(delayLoss)} cashflow).`
             : `⏳ Müşteri ödemeyi erteledi (-${fmtMoney(delayLoss)} tahsilat).`);
         } else {
-          const pen = Math.max(3500, Math.round((m.grossRev * 1.1) / 1000) * 1000);
+          const pen = Math.max(2500, Math.round((m.grossRev * 0.7) / 1000) * 1000);
           deltas.budget -= pen;
           feedback('sm', 'warn');
           msg = bi(en => en
@@ -4541,10 +4640,11 @@
         deltas.team -= 6;
         feedback('md', 'warn');
         msg = bi(en => en ? `🚪 ${quitter.name} quit citing tough conditions!` : `🚪 ${quitter.name} "şartlar ağırlaştı" diyerek istifa etti!`);
-      } else if (!state.conflict && state.employees.length >= 2 && Math.random() * 100 < m.fightRisk) {
-        const a = pick(state.employees);
-        let b = pick(state.employees);
-        while (b.id === a.id) b = pick(state.employees);
+      } else if (!state.conflict && state.employees.filter(e => !onLeave(e)).length >= 2 && Math.random() * 100 < m.fightRisk) {
+        const here = state.employees.filter(e => !onLeave(e));
+        const a = pick(here);
+        let b = pick(here);
+        while (b.id === a.id) b = pick(here);
         const reasons = [
           { tier: 'petty', tr: `${a.name} klimayı 18° yaptı, ${b.name} hırkasını giyip surat astı.`,
             en: `${a.name} set the AC to 18°C and ${b.name} put on a hoodie and glared.` },
@@ -4587,8 +4687,8 @@
           : picked.tier === 'petty'
             ? (en ? '😅 Petty office drama just broke out.' : '😅 Ofiste ufak bir saçma gerilim çıktı.')
             : (en ? '🚨 Office tension! Intervene above.' : '🚨 Ofiste tartışma çıktı! Yukarıdan müdahale edebilirsin.'));
-      } else if (state.employees.length >= 1 && Math.random() < 0.3) {
-        const e = pick(state.employees);
+      } else if (state.employees.some(x => !onLeave(x)) && Math.random() < 0.3) {
+        const e = pick(state.employees.filter(x => !onLeave(x)));
         const solos = [
           { t: { tr: `🔥 ${e.name} müşteri sunumunu tek başına kapattı (+10K ₺).`,
               en: `🔥 ${e.name} closed a client pitch solo (+10K ₺).` }, d: { budget: 10000, boss: 4 } },
@@ -4627,7 +4727,7 @@
       const known = {
         budget: { daily: m.netRev, payday: payOut },
         boss: { daily: m.bossDelta, skip: skipPen, staff: staffPen },
-        team: { daily: m.moraleDelta, toxic: toxicPen }
+        team: { daily: m.moraleDelta - m.strain, strain: m.strain, toxic: toxicPen }
       };
       LOSS_STATS.forEach(k => {
         let rest = deltas[k] || 0;
@@ -4655,6 +4755,12 @@
 
       flashStatDeltas(deltas);
       showToast(biText(msg));
+      if (tired.length) {
+        const n = tired[0].name, more = tired.length - 1;
+        showToast(biText(bi(en => en
+          ? `😮‍💨 ${n}${more ? ` and ${more} more` : ''} close to burnout. Send them on leave from the Team tab.`
+          : `😮‍💨 ${n}${more ? ` ve ${more} kişi daha` : ''} tükenmek üzere. Ekip sekmesinden izne gönder.`)));
+      }
       checkContract();
       updateHUD();
       checkGameOver();
@@ -4794,9 +4900,56 @@
       }
     }
 
+    function sendOnLeave(e, en) {
+      const wait = leaveWait(e);
+      const no = (tr, eng) => { playSfx('warn'); showToast(en ? eng : tr); return false; };
+      if (onLeave(e)) return no(`${e.name} zaten izinde.`, `${e.name} is already on leave.`);
+      if (state.policies.leave === 0) return no('İzin politikan kapalı. Ayar sekmesinden aç.', 'Leave is switched off. Turn it on in the Policy tab.');
+      if (wait > 0) return no(`${e.name} izinden yeni döndü (${wait}g bekle).`, `${e.name} just came back (wait ${wait}d).`);
+      e.leaveDays = LEAVE_DAYS; e.lastLeaveDay = state.day;
+      e.mood = clamp(e.mood + 10);
+      addEmpHistory(e, `Gün ${state.day}: İzne çıktı`, `Day ${state.day}: Went on leave`);
+      feedback('sm', 'praise');
+      showToast(en ? `🏖️ ${e.name} is off for ${LEAVE_DAYS} days.` : `🏖️ ${e.name} ${LEAVE_DAYS} gün izinde.`);
+      return true;
+    }
+
+    function promoteEmployee(e, en) {
+      const cost = promoCost();
+      const no = (tr, eng) => { playSfx('warn'); showToast(en ? eng : tr); return false; };
+      if ((e.lvl || 0) >= MAX_LEVEL) return no(`${e.name} zaten en üst seviyede.`, `${e.name} is already at the top level.`);
+      if (promoWait(e) < 0) {
+        const left = promoLeft(e);
+        return no(`${e.name} terfi için ${left} gün daha çalışmalı.`, `${e.name} needs ${left} more days before a promotion.`);
+      }
+      if (state.tokens < cost) return no(`Terfi için ${cost}🪙 gerekiyor.`, `A promotion takes ${cost}🪙.`);
+      const fair = nextInLine() === e;
+      const favour = state.policies.promo === 3 && fair;
+      const noted = watchLoss('promo');
+      state.tokens -= cost;
+      e.lvl = (e.lvl || 0) + 1; e.promoAt = e.daysWorked || 0;
+      e.salary = Math.round((e.salary * 1.12) / 1000) * 1000;
+      e.dailyRev = Math.round(e.dailyRev * 1.25);
+      e.mood = clamp(e.mood + 20); e.burn = clamp((e.burn || 0) - 15);
+      const d = { tokens: -cost, team: favour ? -4 : fair ? 4 : -6, boss: favour ? adjustBossDelta(4) : 0 };
+      state.team = clamp(state.team + d.team); state.boss = clamp(state.boss + d.boss);
+      if (!fair) state.employees.forEach(x => { if (x !== e) x.mood = clamp(x.mood - 5); });
+      noted();
+      addEmpHistory(e, `Gün ${state.day}: Terfi aldı`, `Day ${state.day}: Got promoted`);
+      flashStatDeltas(d); spawnConfetti(14);
+      feedback('sm', fair ? 'praise' : 'warn');
+      const t = I18N.t(`lvl${e.lvl}`);
+      showToast(fair
+        ? (en ? `🏅 ${e.name} is now ${t}.` : `🏅 ${e.name} artık ${t}.`)
+        : (en ? `🏅 ${e.name} is now ${t}, but it wasn't their turn. The team is grumbling.` : `🏅 ${e.name} artık ${t} ama sıra onda değildi, ekip söyleniyor.`));
+      return true;
+    }
+
     function empAction(index, type) {
       const e = state.employees[index]; if (!e) return;
       const en = I18N.getLang() === 'en';
+      if (type === 'leave' && !sendOnLeave(e, en)) return;
+      if (type === 'promote' && !promoteEmployee(e, en)) return;
       if (type === 'raise') {
         if (e.lastRaiseDay && (state.day - e.lastRaiseDay) < 5) {
           const waitDays = 5 - (state.day - e.lastRaiseDay);
@@ -4831,8 +4984,8 @@
         feedback('sm', 'warn');
       } else if (type === 'fire') {
         // Close Day-29 payroll exploit + honor severancePol (20% / 35% / 60%)!
-const noted = watchLoss('fire');
-                const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
+        const noted = watchLoss('fire');
+        const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
         const sevRate = [0.20, 0.35, 0.60][sevIdx];
         const fireMor = [-8, -5, -1][sevIdx];
         const fireRep = [-3, -1, 1][sevIdx];

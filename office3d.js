@@ -607,7 +607,7 @@
         overlay.appendChild(el);
         empTagPool.set(id, el);
       }
-      if (!mesh || !n) { el.style.display = 'none'; return; }
+      if (!mesh || !n || n.mode === 'leave') { el.style.display = 'none'; return; }
       const head = projectToOverlay(mesh.position.x, 1.78, mesh.position.z, w, h);
       if (!head.visible) { el.style.display = 'none'; return; }
 
@@ -752,6 +752,7 @@
 
       const mesh = empMeshes.get(String(emp.id));
       if (!mesh) return;
+      mesh.visible = n.mode !== 'leave'; // empty desk while on leave
       const ew = toWorld(n.x, n.y);
       const edx = ew.x - mesh.position.x;
       const edz = ew.z - mesh.position.z;
@@ -822,7 +823,7 @@
     raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
 
     const hitMeshes = [];
-    empMeshes.forEach(m => { if (m.userData && m.userData.hit) hitMeshes.push(m.userData.hit); });
+    empMeshes.forEach(m => { if (m.visible && m.userData && m.userData.hit) hitMeshes.push(m.userData.hit); });
     const empHits = raycaster.intersectObjects(hitMeshes, false);
     if (empHits.length > 0) {
       const grp = empHits[0].object.parent;
