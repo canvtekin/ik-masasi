@@ -2451,12 +2451,16 @@
       });
 
       disguiseClues(prof, pickedClues);
+
+      // No two people with the same first name in one office
+      const taken = (typeof state !== 'undefined' && state && state.employees ? [...state.employees, ...(state.bench || [])] : []).map(e => e.name.split(' ')[0]);
+      const freeNames = FIRST_NAMES.filter(n => !taken.includes(n));
       const intro = candidateIntro(prof, Math.random(), Math.random());
 
       return {
         noise: { q1: rand(-1, 1), q2: rand(-1, 1), ref: rand(-1, 1), social: rand(-1, 1) },
         id: Date.now() + Math.random(),
-        name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
+        name: `${pick(freeNames.length ? freeNames : FIRST_NAMES)} ${pick(LAST_NAMES)}`,
         avatar: r.avatar, role: r.role, city: pick(CITIES),
         exp: Math.floor(rand(1, 9)), salary, dailyRev,
         kind: prof.kind, summary: intro.summary,
@@ -3131,6 +3135,9 @@
     let walkTick = 0;
 
     function pruneNpcStates() {
+      // An argument ends when either side is gone
+      const cf = state.conflict;
+      if (cf && ![cf.aId, cf.bId].every(id => state.employees.some(e => e.id === id))) state.conflict = null;
       const aliveIds = new Set(state.employees.map(e => String(e.id)));
       let removed = false;
       Object.keys(npcStates).forEach(id => {
@@ -3530,7 +3537,7 @@
         const salesBoost = (did === 'bagcilar' && e.role && e.role.includes('Satış')) ? 1.15 : 1.0;
         return s + Math.round(empOutput(e) * salesBoost);
       }, 0);
-      const uncappedGross = Math.round((distBaseRev + empDailyRevSum) * revMult * dc.rev);
+      const uncappedGross = Math.round((distBaseRev + empDailyRevSum) * revMult * dc.rev * (ISTANBUL.getTierCfg(tier).revBoost || 1));
       const grossRev = (off.revCap > 0) ? Math.min(uncappedGross, off.revCap) : uncappedGross;
       const revCapped = (off.revCap > 0 && uncappedGross > off.revCap);
 
@@ -3885,7 +3892,7 @@
       }, 0);
       const monthlyPayroll = getPayroll();
       const newTierHalfRent = Math.round(tc.baseRev * 0.75 * 15);
-      const minReserve = Math.round(monthlyPayroll * 0.35) + newTierHalfRent;
+      const minReserve = Math.round(monthlyPayroll * 0.15) + newTierHalfRent;
       const cashOk = state.budget >= tc.cost;
       const reserveAfter = state.budget - tc.cost - accruedUnpaidPay;
       const reserveOk = reserveAfter >= minReserve;
@@ -3954,19 +3961,21 @@
     let toastShowing = false;
     function showNextToast() {
       const el = document.getElementById('toast');
+      // Fast play: news from earlier days is stale, achievements are always shown
+      while (toastQueue.length && state && toastQueue[0].day < state.day - 1 && !toastQueue[0].text.startsWith('🏅')) toastQueue.shift();
       if (!toastQueue.length) {
         toastShowing = false;
         el.classList.remove('show');
         return;
       }
       toastShowing = true;
-      el.textContent = toastQueue.shift();
+      el.textContent = toastQueue.shift().text;
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('show');
         toastTimer = setTimeout(showNextToast, 180);
-      }, toastQueue.length ? 1900 : 2700);
+      }, toastQueue.length ? 1400 : 2700);
     }
     function dismissToast() {
       clearTimeout(toastTimer);
@@ -3975,8 +3984,9 @@
     }
     function showToast(text) {
       if (!text) return;
-      if (toastQueue.length < 4 && toastQueue[toastQueue.length - 1] !== text) {
-        toastQueue.push(text);
+      const last = toastQueue[toastQueue.length - 1];
+      if (toastQueue.length < 4 && (!last || last.text !== text)) {
+        toastQueue.push({ text, day: state ? state.day : 0 });
       }
       if (!toastShowing) showNextToast();
     }

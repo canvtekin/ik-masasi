@@ -4,8 +4,8 @@
 
   const TIERS = {
     1: { tier: 1, cap: 4,  baseRev: 900,  revCap: 12500, cost: 0,       tokens: 0,  minStaff: 0,  minRep: 0,  minMorale: 0,  minProfit: 0,    labelTr: 'T1 · Başlangıç', labelEn: 'T1 · Starter' },
-    2: { tier: 2, cap: 6,  baseRev: 1600, revCap: 22000, cost: 90000,   tokens: 10, minStaff: 3,  minRep: 52, minMorale: 55, minProfit: 600,  labelTr: 'T2 · Çevre',     labelEn: 'T2 · Outer Belt' },
-    3: { tier: 3, cap: 9,  baseRev: 2400, revCap: 38000, cost: 180000,  tokens: 20, minStaff: 5,  minRep: 58, minMorale: 60, minProfit: 1500, labelTr: 'T3 · Gelişen',   labelEn: 'T3 · Growing' },
+    2: { tier: 2, cap: 6,  baseRev: 1600, revCap: 22000, revBoost: 1.12, cost: 90000,   tokens: 10, minStaff: 3,  minRep: 52, minMorale: 55, minProfit: 600,  labelTr: 'T2 · Çevre',     labelEn: 'T2 · Outer Belt' },
+    3: { tier: 3, cap: 9,  baseRev: 2400, revCap: 38000, cost: 120000,  tokens: 20, minStaff: 5,  minRep: 58, minMorale: 60, minProfit: 1500, labelTr: 'T3 · Gelişen',   labelEn: 'T3 · Growing' },
     4: { tier: 4, cap: 12, baseRev: 3500, revCap: 62000, cost: 340000,  tokens: 35, minStaff: 7,  minRep: 64, minMorale: 62, minProfit: 2800, labelTr: 'T4 · Güçlü',     labelEn: 'T4 · Established' },
     5: { tier: 5, cap: 16, baseRev: 4900, revCap: 98000, cost: 600000,  tokens: 55, minStaff: 10, minRep: 70, minMorale: 65, minProfit: 4500, labelTr: 'T5 · Prestij',   labelEn: 'T5 · Prestige' },
     6: { tier: 6, cap: 22, baseRev: 6800, revCap: 0,     cost: 1050000, tokens: 85, minStaff: 13, minRep: 77, minMorale: 68, minProfit: 7000, labelTr: 'T6 · Zirve',     labelEn: 'T6 · Summit' }
