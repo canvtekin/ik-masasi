@@ -26,27 +26,8 @@
   <!-- Centered Safe-Zone Emblem (fits inside 1200x1200 center for all iPhone/Android crops) -->
   <g transform="translate(1366, 1250)">
     <g transform="translate(-260, -260) scale(0.508)" filter="url(#sh)">
-      <g clip-path="url(#iconClip)">
-        <rect width="1024" height="1024" fill="#0ea5e9" />
-        <path d="M0,745 Q256,718 512,745 T1024,745 L1024,1024 L0,1024 Z" fill="#0369a1" opacity="0.4" />
-      </g>
+      <image href="icon.png" width="1024" height="1024" clip-path="url(#iconClip)" />
       <rect width="1024" height="1024" rx="228" fill="none" stroke="#ffffff" stroke-width="24" />
-      <rect x="172" y="168" width="680" height="688" rx="140" fill="#ffffff" />
-      <path d="M172,268 C172,213 217,168 272,168 L752,168 C807,168 852,213 852,268 L852,286 L172,286 Z" fill="url(#accent)" />
-      <g transform="translate(512, 515)">
-        <path d="M-195,180 C-195,70 -115,24 0,24 C115,24 195,70 195,180 Z" fill="#16243d" />
-        <polygon points="-58,28 58,28 0,152" fill="#ffffff" />
-        <polygon points="-22,36 22,36 32,148 0,180 -32,148" fill="url(#accent)" />
-        <circle cx="0" cy="-98" r="102" fill="#f7cfa8" stroke="#ffffff" stroke-width="10" />
-        <path d="M-98,-112 C-94,-186 -46,-212 8,-212 C62,-212 100,-176 98,-112 C66,-138 -56,-142 -98,-112 Z" fill="#16243d" />
-        <circle cx="-36" cy="-92" r="12" fill="#16243d" />
-        <circle cx="36" cy="-92" r="12" fill="#16243d" />
-        <path d="M-26,-52 Q0,-30 26,-52" fill="none" stroke="#16243d" stroke-width="10" stroke-linecap="round" />
-      </g>
-      <g transform="translate(744, 738) rotate(-10)">
-        <circle cx="0" cy="0" r="126" fill="#10b981" stroke="#ffffff" stroke-width="16" />
-        <path d="M-52,4 L-14,42 L58,-36" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
-      </g>
     </g>
 
     <text x="0" y="380" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="112" font-weight="900" letter-spacing="-3" fill="#16243d">

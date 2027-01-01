@@ -11,7 +11,7 @@ for (const file of ['index.html', 'i18n.js', 'districts.js', 'office3d.js', 'nat
   const src = path.join(root, file);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, file));
 }
-for (const asset of ['icon.svg', 'icon.png']) {
+for (const asset of ['icon.png']) {
   const src = path.join(root, 'assets', asset);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, 'assets', asset));
 }

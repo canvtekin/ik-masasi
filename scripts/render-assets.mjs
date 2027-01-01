@@ -8,8 +8,8 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9245;
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ik-assets-'));
 
+// assets/icon.png is the finished 3D mascot render; the splash images embed it
 const jobs = [
-  { svg: 'assets/icon.svg', png: 'assets/icon.png', size: 1024 },
   { svg: 'assets/splash.svg', png: 'assets/splash.png', size: 2732 },
   { svg: 'assets/splash-dark.svg', png: 'assets/splash-dark.png', size: 2732 }
 ];
