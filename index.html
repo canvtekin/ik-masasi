@@ -450,6 +450,27 @@
     }
     .ask-row i { font-style: normal; font-size: 16px; line-height: 1; }
     .ask-row .btn.asked { opacity: 0.6; }
+    .ask-row em { font-style: normal; font-size: 11px; margin-left: 3px; padding: 1px 4px; border-radius: 99px; background: rgba(255,255,255,0.85); }
+    .tab-btn.locked { opacity: 0.55; }
+    .tab-btn.fresh::after {
+      content: ''; position: absolute; top: 3px; right: 7px; width: 9px; height: 9px;
+      border-radius: 99px; background: #10b981; border: 2px solid #fff4e0;
+    }
+    .tier-strip {
+      width: 100%; min-height: 44px; text-align: left; cursor: pointer; font: inherit;
+      background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 7px 12px;
+      font-size: 13px; font-weight: 700; color: #1e3a5f; display: flex; flex-direction: column; gap: 5px; justify-content: center;
+    }
+    .tier-strip .bar { height: 5px; border-radius: 99px; background: #dbeafe; overflow: hidden; }
+    .tier-strip .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+    .bench { background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 14px; padding: 9px 11px; display: flex; flex-direction: column; gap: 7px; }
+    .pick-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+    .pick-row > div { min-width: 0; font-size: 13px; line-height: 1.35; color: #475569; font-weight: 600; }
+    .pick-row b { color: #16243d; font-size: 14px; }
+    .pick-row .btn { flex-shrink: 0; min-width: 84px; min-height: 44px; }
+    #swap-list { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; }
+    #swap-list .pick-row { border: 1.5px solid #ebe0cf; border-radius: 14px; padding: 9px 10px; }
+    .bs-tip { display: inline-block; font-size: 11px; font-weight: 800; color: #065f46; background: #d1fae5; border-radius: 99px; padding: 1px 7px; margin-top: 2px; }
 
     .decision-bar {
       padding: 4px 12px 15px;
@@ -913,7 +934,7 @@
 
     /* Hidden-to-Revealed Candidate Stat Radar (Verim / Uyum / Risk) */
     .radar-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
     }
     .radar-box {
       background: #f8fafc; border: 1.5px solid #e2e8f0;
@@ -929,6 +950,10 @@
       font-size: 12px; font-weight: 800; color: #475569;
     }
     .radar-top strong { font-size: 12px; font-weight: 900; color: #94a3b8; }
+    .radar-top { gap: 3px; }
+    .radar-top span, .radar-top strong { white-space: nowrap; letter-spacing: -0.02em; }
+    .radar-top span { overflow: hidden; }
+    .radar-top strong { flex-shrink: 0; }
     .radar-box.revealed-good .radar-top strong { color: #059669; }
     .radar-box.revealed-mid .radar-top strong { color: #d97706; }
     .radar-box.revealed-bad .radar-top strong { color: #e11d48; }
@@ -1242,6 +1267,9 @@
         padding-bottom: max(14px, env(safe-area-inset-bottom));
       }
     }
+    @media (max-width: 420px) { #cand-card .radar-box { padding-left: 5px; padding-right: 5px; } #cand-card .radar-top { font-size: 11.5px; letter-spacing: -0.03em; } #cand-card .radar-top strong { font-size: 11.5px; letter-spacing: -0.04em; } }
+    /* Narrow phones: once a range is known, only the label's icon stays next to it */
+    @media (max-width: 372px) { #cand-card [class*='revealed-'] .radar-top span { width: 16px; letter-spacing: 0.3em; } }
     @media (max-width: 350px) {
       #cand-card .radar-box { padding: 4px 5px; }
       .radar-top { font-size: 11px; letter-spacing: -0.03em; white-space: nowrap; }
@@ -1249,7 +1277,7 @@
     @media (max-width: 350px) { .map-tier-btn { padding: 4px 6px; min-width: 36px; } }
     /* Most phones: the candidate comes first, goal and news move below the card */
     @media (max-height: 900px) {
-      #contract-strip, .news-bar { order: 2; }
+      #contract-strip, .news-bar, #tier-strip { order: 2; }
       #cand-card ~ * { order: 1; }
     }
     /* Small phones: a tighter candidate card that fits above the questions */
@@ -1329,9 +1357,9 @@
     <div class="tabs">
       <button class="tab-btn active" id="tab-hire" onclick="switchTab('hire')"><span class="tab-ico">🧑‍💼</span><span class="tab-lbl" id="lbl-tab-hire">Mülakat</span></button>
       <button class="tab-btn" id="tab-team" onclick="switchTab('team')"><span class="tab-ico">👥</span><span class="tab-lbl"><span id="lbl-tab-team-word">Ekip</span> <span id="team-count">0</span></span><span class="tab-dot hidden" id="dot-team"></span></button>
+      <button class="tab-btn" id="tab-boss" onclick="switchTab('boss')"><span class="tab-ico">👔</span><span class="tab-lbl" id="lbl-tab-boss">Patron</span><span class="tab-dot hidden" id="dot-boss"></span></button>
       <button class="tab-btn" id="tab-walk" onclick="switchTab('walk')"><span class="tab-ico">🚶</span><span class="tab-lbl" id="lbl-tab-walk">3D Ofis</span></button>
       <button class="tab-btn" id="tab-policy" onclick="switchTab('policy')"><span class="tab-ico">🎛️</span><span class="tab-lbl" id="lbl-tab-policy">Ayar</span></button>
-      <button class="tab-btn" id="tab-boss" onclick="switchTab('boss')"><span class="tab-ico">👔</span><span class="tab-lbl" id="lbl-tab-boss">Patron</span><span class="tab-dot hidden" id="dot-boss"></span></button>
       <button class="tab-btn" id="tab-office" onclick="switchTab('office')"><span class="tab-ico">🏢</span><span class="tab-lbl" id="lbl-tab-office">Ofis</span></button>
     </div>
 
@@ -1340,6 +1368,7 @@
       <div id="hire-conflict-slot"></div>
       <div id="calendar-slot"></div>
       <div class="contract-strip" id="contract-strip"></div>
+      <button class="tier-strip hidden" id="tier-strip" onclick="openNextTier()"></button>
       <div class="news-bar"><span>📢</span><span id="news-text">Ekip kur, patronu idare et, İstanbul'daki 10 ofisi aç!</span></div>
 
       <div class="card" id="cand-card">
@@ -1376,6 +1405,7 @@
         <button class="offer-btn active" id="off-fair" onclick="setOffer('fair')">🤝 %100</button>
         <button class="offer-btn" id="off-high" onclick="setOffer('high')">🔥 %115</button>
       </div>
+      <div class="bench hidden" id="bench-slot"></div>
     </div>
 
     <!-- TAB 2: TEAM -->
@@ -1423,8 +1453,8 @@
       <div class="fc-why hidden" id="fc-why"></div>
 
       <div class="pol-cat-bar" id="policy-cat-bar">
-        <button class="pol-cat-btn active" id="pcat-all" onclick="setPolicyCat('all')">Tümü (14)</button>
-        <button class="pol-cat-btn" id="pcat-team" onclick="setPolicyCat('team')">Ekip</button>
+        <button class="pol-cat-btn" id="pcat-all" onclick="setPolicyCat('all')">Tümü (14)</button>
+        <button class="pol-cat-btn active" id="pcat-team" onclick="setPolicyCat('team')">Ekip</button>
         <button class="pol-cat-btn" id="pcat-fin" onclick="setPolicyCat('fin')">Finans</button>
         <button class="pol-cat-btn" id="pcat-hr" onclick="setPolicyCat('hr')">İK</button>
       </div>
@@ -1502,7 +1532,7 @@
     <!-- Bottom Decision Bar -->
     <div class="decision-bar" id="decision-bar">
       <button class="btn btn-red" onclick="decide('reject')"><span id="lbl-btn-reject">❌ Reddet</span><br><small id="lbl-btn-reject-sub" style="font-weight:500;opacity:0.85;">Adayı geç</small></button>
-      <button class="btn btn-amber" onclick="skipDay()"><span id="lbl-btn-skip">⏭️ Gün Geç</span><br><small id="lbl-btn-skip-sub" style="font-weight:500;opacity:0.85;">Alım yok</small></button>
+      <button class="btn btn-amber" id="btn-skip" onclick="middleAction()"><span id="lbl-btn-skip">⏭️ Gün Geç</span><br><small id="lbl-btn-skip-sub" style="font-weight:500;opacity:0.85;">Alım yok</small></button>
       <button class="btn btn-green" onclick="decide('hire')"><span id="lbl-btn-hire">✅ İşe Al</span><br><small style="font-weight:600;opacity:0.85;" id="hire-cost"></small></button>
     </div>
 
@@ -1679,6 +1709,15 @@
     </div>
 
     <!-- Promotion Dilemma Modal (Lv.10 Levent Kulesi) -->
+    <div class="overlay" id="swap-overlay">
+      <div class="modal">
+        <h2 id="swap-title"></h2>
+        <p id="swap-sub"></p>
+        <div id="swap-list"></div>
+        <button class="btn" id="swap-cancel" onclick="closeSwap()"></button>
+      </div>
+    </div>
+
     <div class="overlay" id="promo-overlay">
       <div class="modal" style="text-align:left;gap:10px;">
         <div style="text-align:center;">
@@ -2321,6 +2360,46 @@
       return Math.min(-1, Math.round(delta * mult));
     }
 
+    // What the candidate says themselves (q1, q2) can be false, and the "ex-manager" can be a friend.
+    // Social profiles are honest. Outside sources are sometimes unreachable; then the question is given back.
+    const LIE_CHANCE = 0.55, NERVES_CHANCE = 0.14, FAKE_REF = 0.28, NO_REF = 0.15, NO_SOCIAL = 0.18;
+    const NERVES = [
+      '😰 Elleri titredi, cevabın yarısında soruyu unuttu.',
+      '😳 Heyecandan kızardı, "bir daha sorar mısınız" dedi.'
+    ];
+    function disguiseClues(prof, clues) {
+      // The first two days of a first career stay honest while the basics sink in
+      if (typeof state !== 'undefined' && state && state.gated && state.day < 3) return;
+      const shady = prof.kind === 'toxic' || prof.kind === 'nepotism';
+      if (shady && Math.random() < LIE_CHANCE) {
+        const k = Math.random() < 0.5 ? 'q1' : 'q2';
+        clues[k] = { ...pick(PROFILES[Math.random() < 0.5 ? 0 : 1].clues[k].filter(c => c.type === 'good')), lie: true };
+      } else if (Math.random() < NERVES_CHANCE) {
+        clues.q2 = { type: 'info', text: pick(NERVES), nerves: !shady };
+      }
+      if (shady && Math.random() < FAKE_REF) {
+        clues.ref = { ...pick(PROFILES[1].clues.ref.filter(c => c.type === 'good')), lie: true };
+      } else if (Math.random() < NO_REF) clues.ref = { type: 'info', text: '📵 Eski müdür telefonu açmadı. Hakkın ve paran sende kaldı.', empty: true };
+      else if (Math.random() < NO_SOCIAL) clues.social = { type: 'info', text: '🔒 Profilleri gizli, bir şey çıkmadı. Hakkın sende kaldı.', empty: true };
+    }
+
+    // The range a player can read for one stat from the questions asked so far; null = no idea yet
+    const STAT_SOURCES = { perf: ['q2', 'ref'], fit: ['q1', 'social'], risk: ['ref', 'social'] };
+    function readStat(c, id, used) {
+      const seen = STAT_SOURCES[id].filter(k => used[k] && c.clues[k] && !c.clues[k].empty && !(c.lieCaught && c.clues[k].lie)).map(k => {
+        const clue = c.clues[k], drift = ((c.noise || {})[k] || 0) * 8;
+        return clue.lie ? (id === 'risk' ? 26 : 72) + drift : c.stats[id] + drift - (clue.nerves ? 24 : 0);
+      });
+      if (!seen.length) return null;
+      let mid = seen[0], half = 12;
+      if (seen.length === 2) {
+        // Two sources that agree narrow it down; if they clash, trust the outside one (always listed last)
+        if (Math.abs(seen[0] - seen[1]) < 20) { mid = (seen[0] + seen[1]) / 2; half = 8; } else mid = seen[1];
+      }
+      mid = Math.round(mid);
+      return { lo: clamp(mid - half), hi: clamp(mid + half, 0, 99), mid: clamp(mid) };
+    }
+
     function generateCandidate(officeTier) {
       const needed = (typeof state !== 'undefined' && state && state.neededRole) ? state.neededRole : null;
       const neededObj = needed ? ROLES.find(x => x.role === needed) : null;
@@ -2334,7 +2413,9 @@
 
       const nepoW = clamp((bossN.nepoChance || 0.14) + (did === 'bagcilar' ? 0.05 : 0), 0.02, 0.45);
       const baseStar = salPol === 3 ? 0.17 : salPol === 1 ? 0.08 : 0.12;
-      const starW = clamp(baseStar + mktPol * 0.01 - (did === 'sultanbeyli' ? 0.03 : 0), 0.04, 0.25);
+      // A full team is a good name in the market: stronger people apply
+      const fullW = (typeof state !== 'undefined' && state && state.employees && isOfficeFull()) ? 0.05 : 0;
+      const starW = clamp(baseStar + mktPol * 0.01 + fullW - (did === 'sultanbeyli' ? 0.03 : 0), 0.04, 0.25);
       const rem = Math.max(0.20, 1 - nepoW - starW);
       const solidW = clamp(rem * 0.50 + (did === 'esenyurt' ? 0.10 : 0), 0.10, rem * 0.78);
       const toxicW = (rem - solidW) * 0.60;
@@ -2369,9 +2450,11 @@
         pickedClues[k] = Array.isArray(src) ? pick(src) : src;
       });
 
+      disguiseClues(prof, pickedClues);
       const intro = candidateIntro(prof, Math.random(), Math.random());
 
       return {
+        noise: { q1: rand(-1, 1), q2: rand(-1, 1), ref: rand(-1, 1), social: rand(-1, 1) },
         id: Date.now() + Math.random(),
         name: `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`,
         avatar: r.avatar, role: r.role, city: pick(CITIES),
@@ -2419,6 +2502,7 @@
         moraleStreak: 0, profitLog: [], monthProfit: 0, skipStreak: 0,
         loanUsed: false, policyChangedDay: {}, lossLog: [],
         calendarEvent: null, achievements: {}, ended: false,
+        bench: [], gated: false, freshTab: null, judged: 0, hits: 0, rivalId: null, rivalDay: 0,
         policies: { ...DEFAULT_POLICIES }
       };
     }
@@ -2579,6 +2663,9 @@
       if (!Array.isArray(state.lossLog)) state.lossLog = [];
       if (typeof state.liesCaught !== 'number') state.liesCaught = 0;
       if (typeof state.nepoRejected !== 'number') state.nepoRejected = 0;
+      if (!Array.isArray(state.bench)) state.bench = [];
+      if (typeof state.gated !== 'boolean') state.gated = false;
+      ['judged', 'hits', 'rivalDay'].forEach(k => { if (typeof state[k] !== 'number') state[k] = 0; });
     }
 
     // Reasons shown on the game over screen: [TR, EN, TR tip, EN tip]
@@ -2660,7 +2747,28 @@
     }
 
     // Istanbul & Turkish Economic Calendar Events
+    const rivalTarget = () => state.employees.find(e => e.id === state.rivalId);
+    const rivalFee = () => Math.round(((rivalTarget() || {}).salary || 0) * 0.5 / 1000) * 1000;
     const CALENDAR_EVENTS = [
+      {
+        id: 'rival_offer', valid: () => !!rivalTarget(),
+        tagTr: '🦈 Rakip', tagEn: '🦈 Rival',
+        titleTr: 'En iyine teklif var!', titleEn: 'They want your best!',
+        get descTr() { const e = rivalTarget(); return `Rakip ajans ${esc(trEk(e.name, 'i'))} istiyor (⚡ ${e.stats.perf}). Bırakırsan bonservisini öderler, masası boşalır.`; },
+        get descEn() { const e = rivalTarget(); return `A rival agency wants ${esc(e.name)} (⚡ ${e.stats.perf}). Let them go and you get a transfer fee and an empty desk.`; },
+        optATr: '💸 Maaşına %10 zam yap, kalsın', optAEn: '💸 Give a 10% raise, keep them',
+        get optBTr() { return `👋 Bırak gitsin (+${fmtMoney(rivalFee())} · +2🪙 · -5 Takım)`; },
+        get optBEn() { return `👋 Let them go (+${fmtMoney(rivalFee())} · +2🪙 · -5 Team)`; },
+        applyA: () => { const e = rivalTarget(); e.salary = Math.round(e.salary * 1.10 / 1000) * 1000; return {}; },
+        applyB: () => {
+          const fee = rivalFee(), e = rivalTarget();
+          // Their unpaid days are settled out of the fee, like any other exit
+          const owed = exitTerms(e).pay;
+          state.employees = state.employees.filter(p => p !== e);
+          pruneNpcStates();
+          return { budget: fee - owed, tokens: 2, team: -5 };
+        }
+      },
       {
         id: 'min_wage',
         tagTr: '📆 Ocak/Temmuz Ekonomisi', tagEn: '📆 Istanbul Economy',
@@ -2714,6 +2822,7 @@
       if (!evId) { slot.innerHTML = ''; return; }
       const ev = CALENDAR_EVENTS.find(x => x.id === evId);
       if (!ev) { slot.innerHTML = ''; return; }
+      if (ev.valid && !ev.valid()) { state.calendarEvent = null; slot.innerHTML = ''; return; }
       const en = I18N.getLang() === 'en';
       slot.innerHTML = `
         <div class="cal-card">
@@ -2729,6 +2838,7 @@
     function resolveCalendarEvent(choice) {
       const ev = CALENDAR_EVENTS.find(x => x.id === state.calendarEvent);
       if (!ev) return;
+      if (ev.valid && !ev.valid()) { renderCalendarEvent(); return; }
       const d = choice === 'A' ? ev.applyA() : ev.applyB();
       if (d.boss) d.boss = adjustBossDelta(d.boss);
       const noted = watchLoss('choice');
@@ -2745,8 +2855,7 @@
       flashStatDeltas(d);
       feedback('sm', choice === 'A' ? 'praise' : 'click');
       showToast(biText(msg));
-      renderCalendarEvent();
-      updateHUD();
+      renderCandidate();
       checkGameOver();
       save();
     }
@@ -3530,7 +3639,7 @@
       return { grossRev, revCapped, dailyCost, policyCost, netRev, realDailyProfit, moraleDelta, strain, burnMor, waitMor, settle, avgBurn, fightRisk, quitRisk, bossDelta, repDelta, extraTokens, churnRate, delayMult };
     }
 
-    let activePolicyCat = 'all';
+    let activePolicyCat = 'team';
     function setPolicyCat(cat) {
       activePolicyCat = cat;
       ['all', 'team', 'fin', 'hr'].forEach(c => {
@@ -3692,6 +3801,10 @@
       };
       if (!person(s.current) || !isObj(s.current.clues)) return null;
       s.employees = (Array.isArray(s.employees) ? s.employees : []).filter(person);
+      s.bench = (Array.isArray(s.bench) ? s.bench : []).filter(p => person(p) && isObj(p.clues) && p.stats).slice(0, 2);
+      s.bench.forEach(p => { num(p, 'benchUntil', 0, 0, 1e6); if (!isObj(p.asked)) p.asked = {}; });
+      [s.current, ...s.bench].forEach(p => { if (!isObj(p.noise)) p.noise = {}; ['q1', 'q2', 'ref', 'social'].forEach(k => num(p.noise, k, 0, -1, 1)); });
+      num(s, 'judged', 0, 0, 1e6); num(s, 'hits', 0, 0, 1e6); num(s, 'rivalDay', 0, 0, 1e6);
       s.bossProfile = BOSSES.find(b => b.id === (s.bossProfile || {}).id) || BOSSES[0];
       num(s, 'day', 1, 1, 1e5); num(s, 'budget', s.bossProfile.budget, -1e9, 1e9);
       num(s, 'boss', 60, 0, 100); num(s, 'team', 60, 0, 100); num(s, 'rep', 45, 0, 100);
@@ -3716,7 +3829,11 @@
       try {
         const raw = localStorage.getItem(SAVE_KEY);
         const saved = raw ? loadSave(raw) : null;
-        if (saved) return saved;
+        if (saved) {
+          // Players from before the step-by-step opening already know every tab
+          if (saved.gated === undefined) window.NativeBridge.savePref('ik_masasi_open_v1', '1');
+          return saved;
+        }
       } catch {}
       const s = freshState('haluk', 'esenyurt');
       s.current = generateCandidate(1);
@@ -3911,7 +4028,8 @@
       });
 
       document.getElementById('dot-team').classList.toggle('hidden', !(state.conflict || state.employees.some(e => !onLeave(e) && ((e.burn || 0) >= 60 || promoWait(e) > PROMO_PATIENCE))));
-      document.getElementById('dot-boss').classList.toggle('hidden', state.bossAnswered);
+      document.getElementById('dot-boss').classList.toggle('hidden', state.bossAnswered || tabLocked('boss'));
+      renderTabs();
       updatePrefButtons();
     }
 
@@ -4030,16 +4148,8 @@
           risk: Math.round((pf.radar.risk[0] + pf.radar.risk[1]) / 2)
         };
       }
-      const u = state.usedClues || {};
-      const showPerf = !!(u.q2 || u.ref);
-      const showFit = !!(u.q1 || u.social);
-      const showRisk = !!(u.ref || u.social || c.lieCaught);
-      const items = [
-        { id: 'perf', val: c.stats.perf, shown: showPerf, invert: false },
-        { id: 'fit', val: c.stats.fit, shown: showFit, invert: false },
-        { id: 'risk', val: c.stats.risk, shown: showRisk, invert: true }
-      ];
-      items.forEach(({ id, val, shown, invert }) => {
+      ['perf', 'fit', 'risk'].forEach(id => {
+        const band = readStat(c, id, state.usedClues || {}), shown = !!band, invert = id === 'risk';
         const box = document.getElementById(`rad-${id}`);
         const vEl = document.getElementById(`rad-${id}-val`);
         const bEl = document.getElementById(`rad-${id}-bar`);
@@ -4050,13 +4160,13 @@
           bEl.style.width = '100%';
           bEl.style.background = 'repeating-linear-gradient(90deg, #cbd5e1 0 6px, #e2e8f0 6px 12px)';
         } else {
-          vEl.textContent = `${val}`;
-          bEl.style.width = `${clamp(val, 8, 100)}%`;
-          const score = invert ? 100 - val : val;
+          vEl.textContent = `${band.lo}–${band.hi}`;
+          bEl.style.width = '100%';
+          const score = invert ? 100 - band.mid : band.mid;
           const cls = score >= 65 ? 'revealed-good' : score >= 40 ? 'revealed-mid' : 'revealed-bad';
-          const grad = score >= 65 ? 'linear-gradient(90deg,#10b981,#34d399)' : score >= 40 ? 'linear-gradient(90deg,#f59e0b,#fbbf24)' : 'linear-gradient(90deg,#f43f5e,#fb7185)';
+          const col = score >= 65 ? '#10b981' : score >= 40 ? '#f59e0b' : '#f43f5e';
           box.classList.add(cls);
-          bEl.style.background = grad;
+          bEl.style.background = `linear-gradient(90deg, transparent ${band.lo}%, ${col} ${band.lo}% ${band.hi}%, transparent ${band.hi}%)`;
         }
       });
     }
@@ -4075,6 +4185,7 @@
     }
 
     const ASK_ICONS = { q1: '💬', q2: '🧠', ref: '☎️', social: '🔍' };
+    const ASK_MEASURES = { q1: '🤝', q2: '⚡', ref: '⚡🚨', social: '🤝🚨' };
     function renderCandidate() {
       ensureExtras();
       renderConflictCard();
@@ -4094,7 +4205,7 @@
       document.getElementById('c-quote').textContent = `“${I18N.trPhrase(c.quote, bossFirst, activeBp.gender)}”`;
       const isNeeded = state.neededRole && c.role === state.neededRole;
       document.getElementById('c-tags').innerHTML =
-        (isNeeded
+        (isOfficeFull() ? `<span class="tag">${I18N.t('fullTag')}</span>` : isNeeded
           ? `<span class="tag good">${I18N.t('urgentTag')}</span>`
           : `<span class="tag">${I18N.t('seekingTag', { role: esc(I18N.trRole(state.neededRole)) })}</span>`);
       const lieEl = document.getElementById('lie-banner');
@@ -4123,17 +4234,128 @@
         const ask = document.getElementById(`btn-${k}`);
         ask.disabled = !!state.usedClues[k] || state.ap <= 0;
         ask.classList.toggle('asked', !!state.usedClues[k]);
-        ask.firstElementChild.textContent = state.usedClues[k] ? '✅' : ASK_ICONS[k];
+        ask.firstElementChild.innerHTML = state.usedClues[k] ? '✅' : `${ASK_ICONS[k]}<em>${ASK_MEASURES[k]}</em>`;
         if (state.usedClues[k]) {
           const clue = c.clues[k];
           const div = document.createElement('div');
-          div.className = `clue-item ${clue.type}`;
-          div.textContent = I18N.trPhrase(clue.text, bossFirst, activeBp.gender);
+          const exposed = c.lieCaught && clue.lie;
+          div.className = `clue-item ${exposed ? 'warn' : clue.type}`;
+          div.textContent = (exposed ? I18N.t('lieMark') : '') + I18N.trPhrase(clue.text, bossFirst, activeBp.gender);
           document.getElementById('clues-log').appendChild(div);
         }
       });
       setOffer(state.offer);
+      renderBench();
+      renderTierStrip();
       updateHUD();
+    }
+
+    // ---- Waitlist: two candidates kept for a few days, questions already asked stay answered
+    const BENCH_SIZE = 2, BENCH_DAYS = 7;
+    function benchLeft(c) { return Math.max(0, (c.benchUntil || 0) - state.day); }
+    function toBench(c) {
+      c.asked = { ...state.usedClues };
+      c.benchUntil = state.day + BENCH_DAYS;
+      state.bench.push(c);
+    }
+    function bandText(c, used) {
+      const icon = { perf: '⚡', fit: '🤝', risk: '🚨' };
+      return ['perf', 'fit', 'risk'].map(id => { const b = readStat(c, id, used); return b ? `${icon[id]} ${b.lo}–${b.hi}` : ''; }).filter(Boolean).join(' · ') || I18N.t('benchUnknown');
+    }
+    function renderBench() {
+      const el = document.getElementById('bench-slot');
+      el.classList.toggle('hidden', !state.bench.length);
+      el.innerHTML = `<div class="sec-title"><span>${I18N.t('benchTitle')}</span><span>${state.bench.length}/${BENCH_SIZE}</span></div>` +
+        state.bench.map((c, i) => `<div class="pick-row"><div><b>${esc(c.avatar)} ${esc(c.name)}</b><br>${esc(I18N.trRole(c.role))} · ${I18N.t('benchLeft', { d: benchLeft(c) })}<br>${bandText(c, c.asked || {})}</div>` +
+          `<button class="btn btn-purple btn-sm" onclick="callBench(${i})">${I18N.t('benchCall')}</button></div>`).join('');
+    }
+    // Brings someone back to the table; today's candidate takes their place on the list
+    function callBench(i) {
+      if (isDeciding || !state.bench[i]) return;
+      const c = state.bench.splice(i, 1)[0], now = state.current;
+      toBench(now);
+      state.current = c; state.usedClues = { ...(c.asked || {}) }; state.offer = 'fair';
+      playSfx('click');
+      save(); renderCandidate();
+    }
+    // Middle button: pass the day, or with a full office keep the candidate for later
+    function canBench() { return isOfficeFull() && state.bench.length < BENCH_SIZE; }
+    function middleAction() {
+      if (!canBench()) { skipDay(); return; }
+      if (isDeciding) return;
+      const c = state.current;
+      playSfx('click');
+      stampCandidate(I18N.t('stampBench'), 'skip', () => {
+        toBench(c);
+        advanceDay(bi(en => en ? `📋 ${c.name} is on your waitlist for ${BENCH_DAYS} days.` : `📋 ${c.name} ${BENCH_DAYS} gün yedek listende.`), true);
+      });
+    }
+
+    // ---- Swap: full office, someone has to make room
+    function openSwap() {
+      const c = state.current, used = state.usedClues || {};
+      document.getElementById('swap-title').textContent = I18N.t('swapTitle', { name: c.name });
+      document.getElementById('swap-sub').textContent = bandText(c, used);
+      document.getElementById('swap-cancel').textContent = I18N.t('swapCancel');
+      document.getElementById('swap-list').innerHTML = state.employees.map((e, i) => {
+        const x = exitTerms(e);
+        const fx = [`-${fmtMoney(x.pay + x.sev)}`, e.revealed ? `${I18N.t('swapTeam')} ${x.team > 0 ? '+' : ''}${x.team}` : '', e.revealed && x.rep ? `${I18N.t('swapRep')} ${x.rep > 0 ? '+' : ''}${x.rep}` : '', e.revealed && x.boss ? `${I18N.t('swapBoss')} ${x.boss}` : ''].filter(Boolean).join(' · ');
+        const st = e.revealed && e.stats ? `⚡ ${e.stats.perf} · 🤝 ${e.stats.fit} · 🚨 ${e.stats.risk}` : I18N.t('badgeWatch');
+        return `<div class="pick-row"><div><b>${esc(e.avatar)} ${esc(e.name)}</b><br>${st}<br>${fx}</div><button class="btn btn-red btn-sm" onclick="confirmSwap(${i})">${I18N.t('swapOut')}</button></div>`;
+      }).join('');
+      document.getElementById('swap-overlay').classList.add('show');
+    }
+    function closeSwap() { document.getElementById('swap-overlay').classList.remove('show'); }
+    function confirmSwap(i) {
+      const e = state.employees[i];
+      closeSwap();
+      if (e) decide('hire', e.id);
+    }
+
+    // ---- How close the next office is, without opening the map
+    function nextTierDistrict() {
+      const t = Math.max(state.maxTierUnlocked || 1, state.officeLv || 1) + 1;
+      return t > MAX_TIER ? null : ISTANBUL.DISTRICTS.find(d => d.tier === t);
+    }
+    function renderTierStrip() {
+      const el = document.getElementById('tier-strip'), d = state.day >= 3 ? nextTierDistrict() : null;
+      el.classList.toggle('hidden', !d);
+      if (!d) return;
+      const ev = evalDistrictMove(d.id), tc = ev.tc;
+      const gates = [
+        [ev.staffOk, `👥 ${ev.seniorStaff}/${tc.minStaff} ${I18N.t('tsStaff')}`],
+        [ev.repOk, `⭐ ${I18N.t('tsRep')} ${state.rep}/${tc.minRep}`],
+        [ev.tokOk, `🪙 ${state.tokens}/${tc.tokens}`],
+        [ev.cashOk, `💰 ${fmtMoney(state.budget)}/${fmtMoney(tc.cost)}`],
+        [ev.reserveOk, `🏦 ${I18N.t('tsReserve')}`],
+        [ev.moraleOk, `⚡ ${I18N.t('tsMorale', { n: ev.moraleStreak, m: tc.minMorale })}`],
+        [ev.profitOk, `📈 ${I18N.t('tsProfit')}`]
+      ];
+      const ok = gates.filter(g => g[0]).length, miss = gates.find(g => !g[0]);
+      el.innerHTML = `<span>🏙️ <b>${I18N.t('tsTitle', { t: d.tier, n: ok })}</b> · ${miss ? `${I18N.t('tsNext')} ${miss[1]}` : I18N.t('tsReady')}</span><div class="bar"><i style="width:${ok / 7 * 100}%"></i></div>`;
+    }
+    function openNextTier() {
+      const d = nextTierDistrict();
+      if (d) selectedMapDistrictId = d.id;
+      playSfx('click');
+      document.getElementById('map-overlay').classList.remove('hidden');
+      renderMap();
+    }
+
+    // ---- First career: tabs open one by one so day 1 is only about hiring
+    const OPEN_KEY = 'ik_masasi_open_v1';
+    const TAB_DAYS = { boss: 2, walk: 4, policy: 6, office: 8 };
+    function tabLocked(tab) { return !!state.gated && state.day < (TAB_DAYS[tab] || 0); }
+    function renderTabs() {
+      Object.keys(TAB_DAYS).forEach(t => {
+        const btn = document.getElementById(`tab-${t}`), lock = tabLocked(t);
+        btn.classList.toggle('locked', lock);
+        btn.classList.toggle('fresh', state.freshTab === t && !(t === 'boss' && !state.bossAnswered));
+        const ico = btn.querySelector('.tab-ico');
+        if (!ico.dataset.i) ico.dataset.i = ico.textContent;
+        ico.textContent = lock ? '🔒' : ico.dataset.i;
+        document.getElementById(`lbl-tab-${t}`).textContent = lock ? I18N.t('tabDay', { d: TAB_DAYS[t] }) : I18N.t(`tab${t[0].toUpperCase()}${t.slice(1)}`);
+      });
     }
 
     // What payday will really take: each salary for the days worked by then, plus tax and profit share
@@ -4399,6 +4621,12 @@
     }
 
     function switchTab(tab) {
+      if (tabLocked(tab)) {
+        playSfx('click');
+        showToast(I18N.t('tabLockedMsg', { d: TAB_DAYS[tab], what: I18N.t(`open_${tab}`) }));
+        return;
+      }
+      if (state.freshTab === tab) { state.freshTab = null; renderTabs(); }
       ['hire', 'team', 'walk', 'policy', 'boss', 'office'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
@@ -4610,7 +4838,8 @@
     function investigate(key) {
       if (state.usedClues[key] || state.ap <= 0) return;
       const en = I18N.getLang() === 'en';
-      if (key === 'ref') {
+      const empty = !!(state.current.clues[key] || {}).empty;
+      if (key === 'ref' && !empty) {
         if (state.budget < 3000) {
           playSfx('warn');
           showToast(en ? 'Not enough budget (3K ₺ needed).' : 'Yetersiz bütçe (3K ₺ gerekli).');
@@ -4618,24 +4847,22 @@
         }
         state.budget -= 3000; recordLoss('budget', -3000, 'spend'); flashStatDeltas({ budget: -3000 });
       }
-      state.usedClues[key] = true; state.ap -= 1;
+      state.usedClues[key] = true;
+      if (!empty) state.ap -= 1;
       const c = state.current;
       const clue = c.clues[key];
 
-      // Contradiction / Lie Detector: triggers ONLY on true contradiction (a positive/neutral claim vs a red flag) for deceptive profiles!
-      const usedKeys = Object.keys(state.usedClues).filter(k => state.usedClues[k]);
-      if (!c.lieCaught && usedKeys.length >= 2 && (c.kind === 'toxic' || c.kind === 'nepotism')) {
-        const revealedTypes = usedKeys.map(k => c.clues[k] && c.clues[k].type);
-        const hasWarn = revealedTypes.includes('warn');
-        const hasClaim = revealedTypes.includes('good') || revealedTypes.includes('info');
-        if (hasWarn && hasClaim) {
-          c.lieCaught = true;
-          state.tokens += 1;
-          state.liesCaught = (state.liesCaught || 0) + 1;
-          flashStatDeltas({ tokens: 1 });
-          feedback('md', 'alarm');
-          if (state.liesCaught >= 3) unlockAchievement('lie_hunter');
-        }
+      // Lie Detector: a false answer meets a true one that clashes with it
+      const heard = k => state.usedClues[k] && c.clues[k] && !c.clues[k].empty;
+      const lied = ['q1', 'q2', 'ref'].some(k => heard(k) && c.clues[k].lie);
+      const truth = heard('social') || ['q1', 'q2', 'ref'].some(k => heard(k) && !c.clues[k].lie && c.clues[k].type === 'warn');
+      if (!c.lieCaught && lied && truth) {
+        c.lieCaught = true;
+        state.tokens += 1;
+        state.liesCaught = (state.liesCaught || 0) + 1;
+        flashStatDeltas({ tokens: 1 });
+        feedback('md', 'alarm');
+        if (state.liesCaught >= 3) unlockAchievement('lie_hunter');
       }
 
       playSfx(clue && clue.type === 'warn' ? 'warn' : clue && clue.type === 'info' ? 'click' : 'praise');
@@ -4690,7 +4917,7 @@
         state.rep = clamp(state.rep - 1);
       }
 
-      const tired = [];
+      const tired = [], verdicts = [];
       let rawTok = m.extraTokens;
       state.employees.forEach(e => {
         e.daysWorked += 1;
@@ -4703,7 +4930,8 @@
           if (burnBefore < 60 && e.burn >= 60) tired.push(e);
         }
         if (promoWait(e) > PROMO_PATIENCE) e.mood = clamp(e.mood - 2);
-        if (e.daysWorked >= 2) e.revealed = true;
+        // End of the trial: the player finds out whether the hire was right
+        if (e.daysWorked >= 3 && !e.revealed) { e.revealed = true; verdicts.push(e); }
         if (e.kind === 'star' && state.day % 2 === 0) rawTok += 1;
         if (e.kind === 'toxic' || e.kind === 'nepotism') { deltas.team -= 2; toxicPen -= 2; }
         e.mood = clamp(e.mood + Math.round(m.moraleDelta / 2));
@@ -4791,6 +5019,12 @@
         }
       }
 
+      // A rival goes after your best person once the team is complete
+      if (!state.calendarEvent && isOfficeFull() && state.day >= 10 && state.day - (state.rivalDay || 0) >= 9 && Math.random() < 0.16) {
+        const best = state.employees.filter(e => e.revealed && e.stats && !onLeave(e) && e.kind !== 'nepotism').sort((a, b) => b.stats.perf - a.stats.perf)[0];
+        if (best && best.stats.perf >= 60) { state.calendarEvent = 'rival_offer'; state.rivalId = best.id; state.rivalDay = state.day; }
+      }
+
       // Trigger Istanbul Calendar / Economic Events on milestone days
       if (!state.calendarEvent && state.employees.length >= 1) {
         const dayInMonth = ((state.day - 1) % 30) + 1;
@@ -4801,9 +5035,11 @@
         else if (dayInMonth === 22 && Math.random() < 0.40) state.calendarEvent = 'bridge_holiday';
       }
 
-      if (state.employees.length >= 1 && Math.random() * 100 < m.quitRisk) {
-        const idx = Math.floor(Math.random() * state.employees.length);
-        const quitter = state.employees[idx];
+      // Nobody walks out in their first days: a fresh hire quitting overnight feels like a dice roll, not a choice
+      const settled = state.employees.filter(e => e.daysWorked >= 5);
+      if (settled.length && Math.random() * 100 < m.quitRisk) {
+        const quitter = pick(settled);
+        const idx = state.employees.indexOf(quitter);
         state.employees.splice(idx, 1);
         pruneNpcStates();
         deltas.team -= 6;
@@ -4920,7 +5156,15 @@
       state.walkOps = 3;
       state.usedClues = {}; state.offer = 'fair';
       state.lastNews = msg;
+      const gone = state.bench.filter(c => benchLeft(c) <= 0);
+      state.bench = state.bench.filter(c => benchLeft(c) > 0);
       state.current = generateCandidate(getOffice().tier);
+      let opened = null;
+      if (state.gated) {
+        opened = Object.keys(TAB_DAYS).find(t => TAB_DAYS[t] === state.day) || null;
+        if (opened) state.freshTab = opened;
+        if (state.day >= 8) window.NativeBridge.savePref(OPEN_KEY, '1');
+      }
 
       flashStatDeltas(deltas);
       showToast(biText(msg));
@@ -4930,6 +5174,14 @@
           ? `😮‍💨 ${n}${more ? ` and ${more} more` : ''} close to burnout. Send them on leave from the Team tab.`
           : `😮‍💨 ${n}${more ? ` ve ${more} kişi daha` : ''} tükenmek üzere. Ekip sekmesinden izne gönder.`)));
       }
+      verdicts.forEach(e => {
+        const hit = e.kind === 'star' || e.kind === 'solid';
+        state.judged += 1; if (hit) state.hits += 1;
+        showToast(I18N.t(`verdict_${e.kind}`, { name: e.name }) + ' ' + I18N.t('verdictScore', { h: state.hits, n: state.judged }));
+      });
+      if (opened) showToast(I18N.t('tabOpened', { what: I18N.t(`open_${opened}`) }));
+      if (state.gated && state.day === 3) showToast(I18N.t('liesBegin'));
+      if (gone.length) showToast(I18N.t('benchGone', { name: gone[0].name }));
       checkContract();
       updateHUD();
       checkGameOver();
@@ -4965,7 +5217,10 @@
     // Tells the player beforehand whether passing the day will annoy the boss
     function renderSkipHint() {
       const el = document.getElementById('lbl-btn-skip-sub');
-      if (el) el.textContent = I18N.t(isOfficeFull() ? 'btnSkipSubFull' : (state.skipStreak || 0) >= 2 ? 'btnSkipSubWarn' : 'btnSkipSub');
+      const full = isOfficeFull(), keep = canBench();
+      if (el) el.textContent = I18N.t(keep ? 'btnBenchSub' : full ? 'btnSkipSubFull' : (state.skipStreak || 0) >= 2 ? 'btnSkipSubWarn' : 'btnSkipSub');
+      document.getElementById('lbl-btn-skip').textContent = I18N.t(keep ? 'btnBench' : 'btnSkip');
+      document.getElementById('lbl-btn-hire').textContent = I18N.t(full ? 'btnSwap' : 'btnHire');
     }
 
     function skipDay() {
@@ -4978,18 +5233,13 @@
       });
     }
 
-    function decide(action) {
+    function decide(action, outId) {
       if (isDeciding) return;
       const c = state.current, off = getOffice();
       const en = I18N.getLang() === 'en';
       if (action === 'hire') {
-        if (state.employees.length >= off.cap) {
-          playSfx('warn');
-          showToast(en
-            ? `Office is full (${off.cap}/${off.cap})! Unlock a larger office on the Map or let someone go.`
-            : `Ofis dolu (${off.cap}/${off.cap})! Haritadan yeni ofis aç veya birini çıkar.`);
-          return;
-        }
+        const out = outId ? state.employees.find(e => e.id === outId) : null;
+        if (state.employees.length >= off.cap && !out) { openSwap(); return; }
         const mult = state.offer === 'low' ? 0.85 : state.offer === 'high' ? 1.15 : 1;
         const finalSal = Math.round((c.salary * mult) / 1000) * 1000;
         // Realistic Lowball 85% risk: Stars always walk; Solid/Wildcard 40% walk; accepted hires start demoralized!
@@ -5006,6 +5256,7 @@
         stampCandidate(I18N.t('stampHire'), 'hire', () => {
           ensureExtras();
           const bp = getActiveBoss();
+          if (out) releaseEmployee(out);
           const noted = watchLoss('hire');
           c.salary = finalSal;
           if (state.offer === 'high') c.mood = clamp(c.mood + 15);
@@ -5016,7 +5267,9 @@
 
           let bossImp = c.bossImpact;
           let repImp = c.repImpact;
-          let extraMsg = bi(en => en ? `${c.name} joined the team.` : `${c.name} ekibe katıldı.`);
+          let extraMsg = out
+            ? bi(en => en ? `🔁 ${c.name} replaced ${out.name}.` : `🔁 ${out.name} gitti, yerine ${c.name} geldi.`)
+            : bi(en => en ? `${c.name} joined the team.` : `${c.name} ekibe katıldı.`);
 
           if (c.kind === 'nepotism') {
             if (bp.id === 'selin') {
@@ -5028,7 +5281,8 @@
             }
           }
 
-          if (state.neededRole && c.role === state.neededRole) {
+          // The urgent-role bonus is for an empty desk, not for swapping people around
+          if (!out && state.neededRole && c.role === state.neededRole) {
             state.budget += 12000;
             state.tokens += 2;
             bossImp += 4;
@@ -5114,6 +5368,35 @@
       return true;
     }
 
+    // Pay owed + severance, and what letting someone go does. During the 5-day trial there is no severance.
+    const TRIAL_DAYS = 5;
+    function exitTerms(e) {
+      const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
+      const trial = (e.daysWorked || 0) <= TRIAL_DAYS;
+      const daysInCycle = Math.min(e.daysWorked || 0, (state.day - 1) % 30);
+      return {
+        pay: Math.round((e.salary / 30) * daysInCycle),
+        // Severance grows with time served, full rate from day 40
+        sev: trial ? 0 : Math.round(e.salary * [0.20, 0.35, 0.60][sevIdx] * Math.min(1, (e.daysWorked || 0) / 40)),
+        team: e.kind === 'toxic' ? 8 : trial ? -2 : [-8, -5, -1][sevIdx],
+        rep: e.kind === 'toxic' || trial ? 0 : [-3, -1, 1][sevIdx],
+        boss: e.kind === 'nepotism' ? adjustBossDelta(-6) : 0
+      };
+    }
+    function releaseEmployee(e) {
+      const x = exitTerms(e), total = x.pay + x.sev, noted = watchLoss('fire');
+      state.budget -= total; state.firedTotal += 1;
+      state.team = clamp(state.team + x.team);
+      state.rep = clamp(state.rep + x.rep);
+      state.boss = clamp(state.boss + x.boss);
+      noted();
+      state.employees = state.employees.filter(p => p !== e);
+      if (state.calendarEvent === 'rival_offer' && state.rivalId === e.id) state.calendarEvent = null;
+      pruneNpcStates();
+      if (state.bench.length) showToast(I18N.t('benchReady', { n: state.bench.length }));
+      return total;
+    }
+
     function empAction(index, type) {
       const e = state.employees[index]; if (!e) return;
       const en = I18N.getLang() === 'en';
@@ -5152,22 +5435,7 @@
         }
         feedback('sm', 'warn');
       } else if (type === 'fire') {
-        // Close Day-29 payroll exploit + honor severancePol (20% / 35% / 60%)!
-        const noted = watchLoss('fire');
-        const sevIdx = clamp((state.policies && state.policies.severancePol) || 2, 1, 3) - 1;
-        const sevRate = [0.20, 0.35, 0.60][sevIdx];
-        const fireMor = [-8, -5, -1][sevIdx];
-        const fireRep = [-3, -1, 1][sevIdx];
-        const daysInCycle = Math.min(e.daysWorked || 0, (state.day - 1) % 30);
-        const accruedPay = Math.round((e.salary / 30) * daysInCycle);
-        const sev = Math.round(e.salary * sevRate);
-        const totalExit = accruedPay + sev;
-        state.budget -= totalExit; state.firedTotal += 1;
-        state.team = clamp(state.team + (e.kind === 'toxic' ? 8 : fireMor));
-        state.rep = clamp(state.rep + (e.kind === 'toxic' ? 0 : fireRep));
-        noted();
-        state.employees.splice(index, 1);
-        pruneNpcStates();
+        const totalExit = releaseEmployee(e);
         feedback('md', 'warn');
         flashStatDeltas({ budget: -totalExit });
 
@@ -5303,6 +5571,7 @@
             <div style="min-width:0;">
               <div class="bs-name">${b.name}</div>
               <div class="bs-role">${b.title}</div>
+              ${b.id === 'haluk' && !localStorage.getItem(OPEN_KEY) ? `<span class="bs-tip">${I18N.t('bsFirst')}</span>` : ''}
             </div>
           </div>
           <div class="bs-bars">
@@ -5379,6 +5648,7 @@
       npcStates = {}; selectedNpcIdx = null; floatFx = [];
       state = freshState(selectedBossId, selectedStarterId);
       state.difficulty = selectedDifficulty;
+      state.gated = !localStorage.getItem(OPEN_KEY);
       state.current = generateCandidate(1);
       mapTierFilter = 0;
       selectedMapDistrictId = selectedStarterId;
@@ -5557,6 +5827,8 @@
         if (daily && daily.classList.contains('show')) { DailyChallenge.close(); return true; }
         const career = document.getElementById('career-overlay');
         if (career && career.classList.contains('show')) { closeCareerReport(); return true; }
+        const swap = document.getElementById('swap-overlay');
+        if (swap.classList.contains('show')) { closeSwap(); return true; }
         const starterSel = document.getElementById('starter-select-overlay');
         if (starterSel && !starterSel.classList.contains('hidden')) {
           backToBossFromStarter(); return true;
@@ -5668,7 +5940,8 @@
       Promise.all([
         window.NativeBridge.hydrateFromPreferences(SAVE_KEY),
         window.NativeBridge.hydrateFromPreferences('ik_masasi_daily_v1'),
-        window.NativeBridge.hydrateFromPreferences(TOUR_KEY)
+        window.NativeBridge.hydrateFromPreferences(TOUR_KEY),
+        window.NativeBridge.hydrateFromPreferences(OPEN_KEY)
       ]).then(([restoredSave]) => {
         if (restoredSave) {
           const saved = loadSave(restoredSave);
