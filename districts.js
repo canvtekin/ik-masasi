@@ -53,53 +53,53 @@
   // Exact 39 official districts of Istanbul (25 European, 14 Anatolian)
   const DISTRICTS = [
     // --- TIER 1 (6: 4 Rough Starters + 2) ---
-    { id: 'esenyurt',    name: 'Esenyurt',      en: 'Esenyurt',      side: 'eu', tier: 1, starter: true, x: 11, y: 52, officeTr: 'Esenyurt Bodrum Ofisi',      officeEn: 'Esenyurt Basement Office' },
-    { id: 'bagcilar',    name: 'Bağcılar',      en: 'Bagcilar',      side: 'eu', tier: 1, starter: true, x: 22, y: 54, officeTr: 'Bağcılar Çarşı Katı',        officeEn: 'Bagcilar Bazaar Floor' },
-    { id: 'sultangazi',  name: 'Sultangazi',    en: 'Sultangazi',    side: 'eu', tier: 1, starter: true, x: 28, y: 36, officeTr: 'Sultangazi Sanayi Ofisi',    officeEn: 'Sultangazi Industrial Office' },
+    { id: 'esenyurt',    name: 'Esenyurt',      en: 'Esenyurt',      side: 'eu', tier: 1, starter: true, x: 10.3, y: 50.8, officeTr: 'Esenyurt Bodrum Ofisi',      officeEn: 'Esenyurt Basement Office' },
+    { id: 'bagcilar',    name: 'Bağcılar',      en: 'Bagcilar',      side: 'eu', tier: 1, starter: true, x: 21.9, y: 53.4, officeTr: 'Bağcılar Çarşı Katı',        officeEn: 'Bagcilar Bazaar Floor' },
+    { id: 'sultangazi',  name: 'Sultangazi',    en: 'Sultangazi',    side: 'eu', tier: 1, starter: true, x: 27.7, y: 35.8, officeTr: 'Sultangazi Sanayi Ofisi',    officeEn: 'Sultangazi Industrial Office' },
     { id: 'sultanbeyli', name: 'Sultanbeyli',   en: 'Sultanbeyli',   side: 'as', tier: 1, starter: true, x: 89, y: 69, officeTr: 'Sultanbeyli Giriş Katı',     officeEn: 'Sultanbeyli Ground Floor' },
-    { id: 'esenler',     name: 'Esenler',       en: 'Esenler',       side: 'eu', tier: 1, x: 27, y: 50, officeTr: 'Esenler Otogar Yakını',      officeEn: 'Esenler Transit Office' },
+    { id: 'esenler',     name: 'Esenler',       en: 'Esenler',       side: 'eu', tier: 1, x: 22.5, y: 46.1, officeTr: 'Esenler Otogar Yakını',      officeEn: 'Esenler Transit Office' },
     { id: 'arnavutkoy',  name: 'Arnavutköy',    en: 'Arnavutkoy',    side: 'eu', tier: 1, x: 20, y: 18, officeTr: 'Arnavutköy Lojistik Ofis',   officeEn: 'Arnavutkoy Logistics Office' },
 
     // --- TIER 2 (7) ---
-    { id: 'gop',         name: 'Gaziosmanpaşa', en: 'Gaziosmanpasa', side: 'eu', tier: 2, x: 32, y: 44, officeTr: 'GOP Merkez Ofisi',           officeEn: 'Gaziosmanpasa Center Office' },
-    { id: 'gungoren',    name: 'Güngören',      en: 'Gungoren',      side: 'eu', tier: 2, x: 25, y: 59, officeTr: 'Güngören Tekstil Katı',      officeEn: 'Gungoren Textile Floor' },
-    { id: 'bayrampasa',  name: 'Bayrampaşa',    en: 'Bayrampasa',    side: 'eu', tier: 2, x: 31, y: 49, officeTr: 'Bayrampaşa İş Hanı',         officeEn: 'Bayrampasa Business Block' },
-    { id: 'avcilar',     name: 'Avcılar',       en: 'Avcilar',       side: 'eu', tier: 2, x: 14, y: 63, officeTr: 'Avcılar Metrobüs Ofisi',     officeEn: 'Avcilar Metrobus Office' },
-    { id: 'sancaktepe',  name: 'Sancaktepe',    en: 'Sancaktepe',    side: 'as', tier: 2, x: 83, y: 59, officeTr: 'Sancaktepe Ticaret Katı',    officeEn: 'Sancaktepe Trade Floor' },
+    { id: 'gop',         name: 'Gaziosmanpaşa', en: 'Gaziosmanpasa', side: 'eu', tier: 2, x: 30.7, y: 42.8, officeTr: 'GOP Merkez Ofisi',           officeEn: 'Gaziosmanpasa Center Office' },
+    { id: 'gungoren',    name: 'Güngören',      en: 'Gungoren',      side: 'eu', tier: 2, x: 30, y: 56.8, officeTr: 'Güngören Tekstil Katı',      officeEn: 'Gungoren Textile Floor' },
+    { id: 'bayrampasa',  name: 'Bayrampaşa',    en: 'Bayrampasa',    side: 'eu', tier: 2, x: 33.6, y: 49.8, officeTr: 'Bayrampaşa İş Hanı',         officeEn: 'Bayrampasa Business Block' },
+    { id: 'avcilar',     name: 'Avcılar',       en: 'Avcilar',       side: 'eu', tier: 2, x: 11.2, y: 64.5, officeTr: 'Avcılar Metrobüs Ofisi',     officeEn: 'Avcilar Metrobus Office' },
+    { id: 'sancaktepe',  name: 'Sancaktepe',    en: 'Sancaktepe',    side: 'as', tier: 2, x: 83.9, y: 58.6, officeTr: 'Sancaktepe Ticaret Katı',    officeEn: 'Sancaktepe Trade Floor' },
     { id: 'catalca',     name: 'Çatalca',       en: 'Catalca',       side: 'eu', tier: 2, x: 7,  y: 26, officeTr: 'Çatalca Teknoloji Atölyesi', officeEn: 'Catalca Tech Workshop' },
     { id: 'silivri',     name: 'Silivri',       en: 'Silivri',       side: 'eu', tier: 2, x: 5,  y: 42, officeTr: 'Silivri Sahil Ofisi',        officeEn: 'Silivri Coast Office' },
 
     // --- TIER 3 (7) ---
-    { id: 'kucukcekmece',name: 'Küçükçekmece',  en: 'Kucukcekmece',  side: 'eu', tier: 3, x: 18, y: 60, officeTr: 'Küçükçekmece Göl Ofisi',     officeEn: 'Kucukcekmece Lake Office' },
-    { id: 'bahcelievler',name: 'Bahçelievler',  en: 'Bahcelievler',  side: 'eu', tier: 3, x: 22, y: 64, officeTr: 'Bahçelievler Plaza',         officeEn: 'Bahcelievler Plaza' },
-    { id: 'pendik',      name: 'Pendik',        en: 'Pendik',        side: 'as', tier: 3, x: 87, y: 80, officeTr: 'Pendik Marina Ofisi',        officeEn: 'Pendik Marina Office' },
+    { id: 'kucukcekmece',name: 'Küçükçekmece',  en: 'Kucukcekmece',  side: 'eu', tier: 3, x: 14.2, y: 57.5, officeTr: 'Küçükçekmece Göl Ofisi',     officeEn: 'Kucukcekmece Lake Office' },
+    { id: 'bahcelievler',name: 'Bahçelievler',  en: 'Bahcelievler',  side: 'eu', tier: 3, x: 22.3, y: 60.8, officeTr: 'Bahçelievler Plaza',         officeEn: 'Bahcelievler Plaza' },
+    { id: 'pendik',      name: 'Pendik',        en: 'Pendik',        side: 'as', tier: 3, x: 88.4, y: 80.3, officeTr: 'Pendik Marina Ofisi',        officeEn: 'Pendik Marina Office' },
     { id: 'tuzla',       name: 'Tuzla',         en: 'Tuzla',         side: 'as', tier: 3, x: 93, y: 88, officeTr: 'Tuzla Teknopark Katı',       officeEn: 'Tuzla Technopark Floor' },
     { id: 'cekmekoy',    name: 'Çekmeköy',      en: 'Cekmekoy',      side: 'as', tier: 3, x: 81, y: 45, officeTr: 'Çekmeköy Orman Ofisi',       officeEn: 'Cekmekoy Forest Office' },
-    { id: 'buyukcekmece',name: 'Büyükçekmece',  en: 'Buyukcekmece',  side: 'eu', tier: 3, x: 7,  y: 59, officeTr: 'Büyükçekmece Körfez Ofisi',  officeEn: 'Buyukcekmece Bay Office' },
+    { id: 'buyukcekmece',name: 'Büyükçekmece',  en: 'Buyukcekmece',  side: 'eu', tier: 3, x: 5.3,  y: 58.9, officeTr: 'Büyükçekmece Körfez Ofisi',  officeEn: 'Buyukcekmece Bay Office' },
     { id: 'sile',        name: 'Şile',          en: 'Sile',          side: 'as', tier: 3, x: 92, y: 20, officeTr: 'Şile Doğa Stüdyosu',         officeEn: 'Sile Nature Studio' },
 
     // --- TIER 4 (7) ---
-    { id: 'beylikduzu',  name: 'Beylikdüzü',    en: 'Beylikduzu',    side: 'eu', tier: 4, x: 10, y: 68, officeTr: 'Beylikdüzü Modern Plaza',    officeEn: 'Beylikduzu Modern Plaza' },
+    { id: 'beylikduzu',  name: 'Beylikdüzü',    en: 'Beylikduzu',    side: 'eu', tier: 4, x: 6.9, y: 71, officeTr: 'Beylikdüzü Modern Plaza',    officeEn: 'Beylikduzu Modern Plaza' },
     { id: 'basaksehir',  name: 'Başakşehir',    en: 'Basaksehir',    side: 'eu', tier: 4, x: 19, y: 38, officeTr: 'Başakşehir Teknokent',       officeEn: 'Basaksehir Technopolis' },
-    { id: 'kartal',      name: 'Kartal',        en: 'Kartal',        side: 'as', tier: 4, x: 80, y: 78, officeTr: 'Kartal Adliye Plazası',      officeEn: 'Kartal Business Tower' },
-    { id: 'maltepe',     name: 'Maltepe',       en: 'Maltepe',       side: 'as', tier: 4, x: 74, y: 74, officeTr: 'Maltepe Sahil Plaza',        officeEn: 'Maltepe Coastal Plaza' },
+    { id: 'kartal',      name: 'Kartal',        en: 'Kartal',        side: 'as', tier: 4, x: 79.6, y: 78.5, officeTr: 'Kartal Adliye Plazası',      officeEn: 'Kartal Business Tower' },
+    { id: 'maltepe',     name: 'Maltepe',       en: 'Maltepe',       side: 'as', tier: 4, x: 73.1, y: 73.3, officeTr: 'Maltepe Sahil Plaza',        officeEn: 'Maltepe Coastal Plaza' },
     { id: 'umraniye',    name: 'Ümraniye',      en: 'Umraniye',      side: 'as', tier: 4, x: 74, y: 50, officeTr: 'Ümraniye Finans Kampüsü',    officeEn: 'Umraniye Finance Campus' },
-    { id: 'eyupsultan',  name: 'Eyüpsultan',    en: 'Eyupsultan',    side: 'eu', tier: 4, x: 35, y: 39, officeTr: 'Eyüpsultan Haliç Stüdyosu',  officeEn: 'Eyupsultan Golden Horn Studio' },
-    { id: 'zeytinburnu', name: 'Zeytinburnu',   en: 'Zeytinburnu',   side: 'eu', tier: 4, x: 30, y: 66, officeTr: 'Zeytinburnu Fişekhane Ofis', officeEn: 'Zeytinburnu Heritage Office' },
+    { id: 'eyupsultan',  name: 'Eyüpsultan',    en: 'Eyupsultan',    side: 'eu', tier: 4, x: 36.6, y: 37.2, officeTr: 'Eyüpsultan Haliç Stüdyosu',  officeEn: 'Eyupsultan Golden Horn Studio' },
+    { id: 'zeytinburnu', name: 'Zeytinburnu',   en: 'Zeytinburnu',   side: 'eu', tier: 4, x: 29.4, y: 65.7, officeTr: 'Zeytinburnu Fişekhane Ofis', officeEn: 'Zeytinburnu Heritage Office' },
 
     // --- TIER 5 (6) ---
-    { id: 'fatih',       name: 'Fatih',         en: 'Fatih',         side: 'eu', tier: 5, x: 37, y: 63, officeTr: 'Fatih Tarihi Yarımada Ofis', officeEn: 'Fatih Historic Peninsula Office' },
-    { id: 'kagithane',   name: 'Kağıthane',     en: 'Kagithane',     side: 'eu', tier: 5, x: 39, y: 34, officeTr: 'Kağıthane Vadisi Plaza',     officeEn: 'Kagithane Valley Plaza' },
-    { id: 'bakirkoy',    name: 'Bakırköy',      en: 'Bakirkoy',      side: 'eu', tier: 5, x: 21, y: 72, officeTr: 'Bakırköy Sahil Ajansı',      officeEn: 'Bakirkoy Coastal Agency' },
+    { id: 'fatih',       name: 'Fatih',         en: 'Fatih',         side: 'eu', tier: 5, x: 37, y: 61.6, officeTr: 'Fatih Tarihi Yarımada Ofis', officeEn: 'Fatih Historic Peninsula Office' },
+    { id: 'kagithane',   name: 'Kağıthane',     en: 'Kagithane',     side: 'eu', tier: 5, x: 41.2, y: 30.8, officeTr: 'Kağıthane Vadisi Plaza',     officeEn: 'Kagithane Valley Plaza' },
+    { id: 'bakirkoy',    name: 'Bakırköy',      en: 'Bakirkoy',      side: 'eu', tier: 5, x: 19.3, y: 67.8, officeTr: 'Bakırköy Sahil Ajansı',      officeEn: 'Bakirkoy Coastal Agency' },
     { id: 'uskudar',     name: 'Üsküdar',       en: 'Uskudar',       side: 'as', tier: 5, x: 65, y: 56, officeTr: 'Üsküdar Boğaz Katı',         officeEn: 'Uskudar Bosphorus Floor' },
-    { id: 'atasehir',    name: 'Ataşehir',      en: 'Atasehir',      side: 'as', tier: 5, x: 77, y: 62, officeTr: 'Ataşehir Finans Kulesi',     officeEn: 'Atasehir Finance Tower' },
+    { id: 'atasehir',    name: 'Ataşehir',      en: 'Atasehir',      side: 'as', tier: 5, x: 76.1, y: 62.4, officeTr: 'Ataşehir Finans Kulesi',     officeEn: 'Atasehir Finance Tower' },
     { id: 'beykoz',      name: 'Beykoz',        en: 'Beykoz',        side: 'as', tier: 5, x: 75, y: 26, officeTr: 'Beykoz Boğaz Villası',       officeEn: 'Beykoz Bosphorus Villa' },
 
     // --- TIER 6 — SUMMIT (6) ---
     { id: 'kadikoy',     name: 'Kadıköy',       en: 'Kadikoy',       side: 'as', tier: 6, x: 66, y: 68, officeTr: 'Kadıköy Moda Yaratıcı Hub',  officeEn: 'Kadikoy Moda Creative Hub' },
-    { id: 'beyoglu',     name: 'Beyoğlu',       en: 'Beyoglu',       side: 'eu', tier: 6, x: 41, y: 53, officeTr: 'Beyoğlu Galata Tasarım Evi', officeEn: 'Beyoglu Galata Design House' },
-    { id: 'sisli',       name: 'Şişli',         en: 'Sisli',         side: 'eu', tier: 6, x: 43, y: 45, officeTr: 'Şişli Nişantaşı Merkezi',    officeEn: 'Sisli Nisantasi HQ' },
-    { id: 'besiktas',    name: 'Beşiktaş',      en: 'Besiktas',      side: 'eu', tier: 6, x: 47, y: 41, officeTr: 'Beşiktaş Levent Holding',    officeEn: 'Besiktas Levent Holding' },
+    { id: 'beyoglu',     name: 'Beyoğlu',       en: 'Beyoglu',       side: 'eu', tier: 6, x: 42, y: 52.8, officeTr: 'Beyoğlu Galata Tasarım Evi', officeEn: 'Beyoglu Galata Design House' },
+    { id: 'sisli',       name: 'Şişli',         en: 'Sisli',         side: 'eu', tier: 6, x: 41.8, y: 45.4, officeTr: 'Şişli Nişantaşı Merkezi',    officeEn: 'Sisli Nisantasi HQ' },
+    { id: 'besiktas',    name: 'Beşiktaş',      en: 'Besiktas',      side: 'eu', tier: 6, x: 45.5, y: 38.6, officeTr: 'Beşiktaş Levent Holding',    officeEn: 'Besiktas Levent Holding' },
     { id: 'sariyer',     name: 'Sarıyer',       en: 'Sariyer',       side: 'eu', tier: 6, x: 47, y: 17, officeTr: 'Sarıyer Maslak Zirve Kule',  officeEn: 'Sariyer Maslak Summit Tower' },
     { id: 'adalar',      name: 'Adalar',        en: 'Princes Isl.',  side: 'as', tier: 6, x: 52, y: 86, officeTr: 'Adalar VIP Köşk Ofisi',      officeEn: 'Princes Islands VIP Retreat' }
   ];

@@ -248,7 +248,7 @@
     if (session.done) {
       const shareTxt = getShareText();
       const rows = (session.notes || []).map(n =>
-        `<div style="display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:5px 8px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
+        `<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 8px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0;">
           <span>${n.icon} <b>${window.NativeBridge.esc(n.name)}</b></span>
           <span style="color:#475569;">${window.NativeBridge.esc(en ? n.en : n.tr)}</span>
         </div>`
@@ -257,10 +257,10 @@
         <div style="text-align:center;padding:8px 0;">
           <div style="font-size:28px;letter-spacing:4px;">${session.grid.join('')}</div>
           <div style="font-size:24px;font-weight:900;color:#16243d;margin-top:4px;">${session.score} / 100</div>
-          <div style="font-size:11.5px;color:#059669;font-weight:800;">🔥 ${en ? `Daily Streak: ${session.streak || 1} day(s)` : `Günlük Seri: ${session.streak || 1} gün`}</div>
+          <div style="font-size:13px;color:#059669;font-weight:800;">🔥 ${en ? `Daily Streak: ${session.streak || 1} day(s)` : `Günlük Seri: ${session.streak || 1} gün`}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:5px;">${rows}</div>
-        <pre style="background:#f1f5f9;border-radius:12px;padding:8px 10px;font-size:11px;text-align:center;font-family:inherit;font-weight:700;color:#16243d;white-space:pre-wrap;">${shareTxt}</pre>
+        <pre style="background:#f1f5f9;border-radius:12px;padding:8px 10px;font-size:12.5px;text-align:center;font-family:inherit;font-weight:700;color:#16243d;white-space:pre-wrap;">${shareTxt}</pre>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-green" style="flex:1;" onclick="DailyChallenge.copyShare()">📋 ${en ? 'Copy Share Card' : 'Karneyi Kopyala'}</button>
           <button class="btn btn-amber" onclick="DailyChallenge.close()">${en ? 'Close' : 'Kapat'}</button>
@@ -282,7 +282,7 @@
     }).join('');
 
     body.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#64748b;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#64748b;">
         <span>${en ? `Candidate ${session.idx + 1}/5` : `Aday ${session.idx + 1}/5`} · ${session.grid.join('') || '⬜⬜⬜⬜⬜'}</span>
         <span>${en ? `Intel: ${session.ap}` : `İstihbarat: ${session.ap}`}</span>
       </div>
@@ -291,10 +291,10 @@
           <div class="avatar" style="width:46px;height:46px;font-size:24px;">${c.avatar}</div>
           <div>
             <div style="font-size:15px;font-weight:900;color:#16243d;">${c.name}</div>
-            <div style="font-size:11.5px;font-weight:800;color:#0284c7;">${roleTxt} · ${c.exp} ${en ? 'yrs' : 'yıl'}</div>
+            <div style="font-size:13px;font-weight:800;color:#0284c7;">${roleTxt} · ${c.exp} ${en ? 'yrs' : 'yıl'}</div>
           </div>
         </div>
-        <div class="cv-box" style="padding:8px 10px;font-size:11.5px;">
+        <div class="cv-box" style="padding:8px 10px;font-size:13px;">
           <div style="font-weight:700;">${sumTxt}</div>
           <div class="cv-quote" style="margin-top:5px;">“${qTxt}”</div>
         </div>

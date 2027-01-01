@@ -6,6 +6,7 @@
   "scripts": {
     "bundle:three": "node scripts/make-three-global.mjs",
     "build:www": "node scripts/build-www.mjs",
+    "ios:setup": "npm run build:www && node scripts/setup-ios.mjs && npx cap sync ios",
     "cap:sync": "npm run bundle:three && npm run build:www && npx cap sync"
   },
   "dependencies": {

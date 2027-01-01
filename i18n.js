@@ -19,7 +19,6 @@
       lieDetected: '🚨 ÇELİŞKİ YAKALANDI! (+1🪙 · Risk açıldı)',
       swipeHint: '← Reddet için sola · İşe al için sağa kaydır →',
       secAchievements: '🏆 Başarımlar',
-      bossPacksNote: '✨ Fair Model: Ekstra hikâyeli patron paketleri yakında — Token satışı yok!',
       careerReportTitle: '🏆 Kariyer Raporu · Zirve',
       btnContinueEndless: 'Sonsuz Modda Devam Et →',
       btnCopyCareer: '📋 Kariyer Kartını Kopyala',
@@ -27,7 +26,7 @@
       btnBossBack: '✕ Geri',
       splashTitle: 'İK <span>Masası</span>',
       splashSub: 'İSTANBUL · YÖNETİM & 3D OFİS',
-      splashTagline: 'İstanbul\'un 4 zorlu semtinden birinde başla, 14 parametreyi yönet ve 39 ilçede zirveye çık.',
+      splashTagline: 'İstanbul\'un zorlu bir semtinde küçük bir ofisle başla, doğru insanları seç ve şehrin zirvesine çık.',
       splashStart: '🚀 Kariyere Başla →',
       splashContinue: '▶️ Devam Et · Gün {d} ({short})',
       splashDaily: '📅 Günün Adayı',
@@ -61,12 +60,12 @@
       radPerf: '⚡ Verim',
       radFit: '🤝 Uyum',
       radRisk: '🚨 Risk',
-      secInterview: 'Mülakat & İstihbarat',
+      secInterview: 'Adaya Sor',
       apPill: 'Hak: {n}',
-      btnQ1: '💬 "Neden ayrıldın?"',
-      btnQ2: '🧠 Teknik / Saha Sorusu',
-      btnRef: '☎️ Eski Müdürü Ara (-3K ₺)',
-      btnSocial: '🔍 LinkedIn / X İncele',
+      btnQ1: 'Neden ayrıldın?',
+      btnQ2: 'Teknik soru',
+      btnRef: 'Eski müdür -3K ₺',
+      btnSocial: 'LinkedIn / X',
       secOffer: 'Maaş Teklifi',
       offLowBtn: '📉 %85',
       offFairBtn: '🤝 %100',
@@ -74,8 +73,17 @@
       offLowLbl: 'Sert (%85)',
       offFairLbl: 'Piyasa (%100)',
       offHighLbl: 'Cömert (%115)',
-      kpiRev: 'Aylık Toplam Gelir (30g)',
-      kpiPay: 'Aylık Maaş Yükü (30g)',
+      monTitle: 'Aylık Para Tablosu',
+      monIncome: 'Gelir',
+      monOffice: 'Kira ve ofis',
+      monPolicy: 'Ayar giderleri',
+      monPay: 'Maaşlar',
+      monTax: 'Vergi',
+      monNet: 'Aylık net',
+      monPaydayOk: '💸 Maaş gününe <b>{d} gün</b> var: <b>{sum}</b> çıkacak. Bu gidişle sonrasında <b class="pos">yaklaşık {left} kalır.</b>',
+      monPaydayShort: '💸 Maaş gününe <b>{d} gün</b> var: <b>{sum}</b> çıkacak. Bu gidişle <b class="neg">yaklaşık {left} açık verirsin.</b>',
+      monCapped: 'Gelirin bu kademenin tavanında; daha fazlası için üst kademeye taşın.',
+      monRent: 'İlk 14 gün kira %40 indirimli, sonra artacak.',
       walkHint: 'Yürümek için zemine dokun · Çalışana dokun',
       secWalkInspect: 'Canlı 3D Ofis Denetimi',
       walkInfoDefault: 'İK karakterini 3D ofiste yürüt. <b>Kaytaranları</b> (kırmızı ünlem) yakalarsan verim artar!',
@@ -83,7 +91,7 @@
       btnWalkPraise: '👏 Takdir Et (+Moral)',
       btnCamIso: '🎥 İzometrik',
       btnCamFollow: '🎥 Yakın Takip',
-      secForecast: 'Canlı Tahmin (Bir Sonraki Gün)',
+      secForecast: 'Canlı Tahmin',
       fcNet: 'Net/ay',
       fcMorale: 'Moral/gün',
       fcFight: 'Kavga %',
@@ -251,7 +259,6 @@
       lieDetected: '🚨 LIE DETECTED! (+1🪙 · Risk revealed)',
       swipeHint: '← Swipe left to Reject · Swipe right to Hire →',
       secAchievements: '🏆 Achievements',
-      bossPacksNote: '✨ Fair Model: Story boss packs coming soon — zero pay-to-win tokens!',
       careerReportTitle: '🏆 Career Report · Peak',
       btnContinueEndless: 'Keep Playing (Endless) →',
       btnCopyCareer: '📋 Copy Career Card',
@@ -259,7 +266,7 @@
       btnBossBack: '✕ Back',
       splashTitle: 'HR <span>Desk</span>',
       splashSub: 'ISTANBUL · 3D OFFICE TYCOON',
-      splashTagline: 'Start in 1 of 4 gritty Istanbul districts, master 14 HR parameters, and conquer all 39 districts.',
+      splashTagline: 'Start with a tiny office in a tough Istanbul district, pick the right people and climb to the top of the city.',
       splashStart: '🚀 Start Career →',
       splashContinue: '▶️ Continue · Day {d} ({short})',
       splashDaily: '📅 Daily Challenge',
@@ -293,12 +300,12 @@
       radPerf: '⚡ Output',
       radFit: '🤝 Fit',
       radRisk: '🚨 Risk',
-      secInterview: 'Interview & Intel',
+      secInterview: 'Ask the Candidate',
       apPill: 'Actions: {n}',
-      btnQ1: '💬 "Why did you leave?"',
-      btnQ2: '🧠 Tech / Case Question',
-      btnRef: '☎️ Call Former Boss (-3K)',
-      btnSocial: '🔍 Check LinkedIn / X',
+      btnQ1: 'Why did you leave?',
+      btnQ2: 'Skill question',
+      btnRef: 'Call ex-boss -3K ₺',
+      btnSocial: 'LinkedIn / X',
       secOffer: 'Salary Offer',
       offLowBtn: '📉 85%',
       offFairBtn: '🤝 100%',
@@ -306,8 +313,17 @@
       offLowLbl: 'Lowball (85%)',
       offFairLbl: 'Market (100%)',
       offHighLbl: 'Generous (115%)',
-      kpiRev: 'Monthly Revenue (30d)',
-      kpiPay: 'Monthly Payroll (30d)',
+      monTitle: 'Monthly Money',
+      monIncome: 'Revenue',
+      monOffice: 'Rent & office',
+      monPolicy: 'Settings costs',
+      monPay: 'Salaries',
+      monTax: 'Tax',
+      monNet: 'Monthly net',
+      monPaydayOk: '💸 <b>{d} days</b> to payday: <b>{sum}</b> will go out. At this pace <b class="pos">about {left} is left after.</b>',
+      monPaydayShort: '💸 <b>{d} days</b> to payday: <b>{sum}</b> will go out. At this pace <b class="neg">you fall about {left} short.</b>',
+      monCapped: 'Revenue is at this tier\'s cap; move up a tier to earn more.',
+      monRent: 'Rent is 40% off for the first 14 days, then it goes up.',
       walkHint: 'Tap the floor to walk · Tap staff to inspect',
       secWalkInspect: 'Live 3D Office Inspection',
       walkInfoDefault: 'Walk your HR manager around the 3D office. Catch <b>slackers</b> (red badge) to boost output!',
@@ -315,7 +331,7 @@
       btnWalkPraise: '👏 Praise (+Morale)',
       btnCamIso: '🎥 Isometric',
       btnCamFollow: '🎥 Follow Cam',
-      secForecast: 'Live Forecast (Next Day)',
+      secForecast: 'Live Forecast',
       fcNet: 'Net/mo',
       fcMorale: 'Morale/d',
       fcFight: 'Drama %',
@@ -784,7 +800,10 @@
     '1 yeni çalışan işe al': 'Hire 1 new employee',
     'Takım moralini %78 yap': 'Reach 78% team morale',
     'Patron memnuniyetini %78 yap': 'Reach 78% boss approval',
-    'Şirket itibarını %72 yap': 'Reach 72% company reputation'
+    'Şirket itibarını %72 yap': 'Reach 72% company reputation',
+    'Takım moralini yüksek tut (3g · 2+ kişi)': 'Keep team morale high (3d · 2+ staff)',
+    'Patron memnuniyetini %76 tut (3g · 2+ kişi)': 'Keep boss approval at 76% (3d · 2+ staff)',
+    'Şirket itibarını yükselt (3g · 2+ kişi)': 'Raise company reputation (3d · 2+ staff)'
   };
 
   const BOSS_CHAT_EN = {
@@ -1071,7 +1090,6 @@
     setTxt('lbl-swipe-hint', 'swipeHint');
     setTxt('btn-consultant', 'btnConsultant');
     setTxt('lbl-sec-ach', 'secAchievements');
-    setTxt('lbl-boss-packs', 'bossPacksNote');
     setTxt('career-title', 'careerReportTitle');
     setTxt('btn-continue-endless', 'btnContinueEndless');
     setTxt('btn-copy-career', 'btnCopyCareer');
@@ -1109,16 +1127,14 @@
     setTxt('lbl-rad-fit', 'radFit');
     setTxt('lbl-rad-risk', 'radRisk');
     setTxt('lbl-sec-interview', 'secInterview');
-    setTxt('btn-q1', 'btnQ1');
-    setTxt('btn-q2', 'btnQ2');
-    setTxt('btn-ref', 'btnRef');
-    setTxt('btn-social', 'btnSocial');
+    setTxt('lbl-q1', 'btnQ1');
+    setTxt('lbl-q2', 'btnQ2');
+    setTxt('lbl-ref', 'btnRef');
+    setTxt('lbl-social', 'btnSocial');
     setTxt('lbl-sec-offer', 'secOffer');
     setTxt('off-low', 'offLowBtn');
     setTxt('off-fair', 'offFairBtn');
     setTxt('off-high', 'offHighBtn');
-    setTxt('lbl-kpi-rev', 'kpiRev');
-    setTxt('lbl-kpi-pay', 'kpiPay');
     setTxt('o3d-hint', 'walkHint');
     setTxt('lbl-sec-walk', 'secWalkInspect');
     setTxt('btn-walk-warn', 'btnWalkWarn');

@@ -7,10 +7,10 @@
   },
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#fffaf2"
+    "backgroundColor": "#0A2540"
   },
   "android": {
-    "backgroundColor": "#fffaf2",
+    "backgroundColor": "#0A2540",
     "adjustMarginsForEdgeToEdge": "auto"
   }
 }

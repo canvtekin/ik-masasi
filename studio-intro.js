@@ -125,7 +125,7 @@
     build();
     root.addEventListener('pointerdown', e => e.stopPropagation());
     root.addEventListener('click', e => { e.stopPropagation(); finish(); });
-    window.addEventListener('resize', finish, { once: true }); // rotated mid-intro: go straight to the menu
+    window.addEventListener('resize', () => { if (!done) { root.textContent = ''; build(); } }); // rotated or scaled for a tablet: redraw at the new size
     const end = still ? 1400 : TOTAL;
     const shift = TOTAL - end;
     let t0 = 0;

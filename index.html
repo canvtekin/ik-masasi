@@ -2,7 +2,26 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <script>
+    // Tablets: lay the game out for a 900px tall screen and let the browser enlarge it, instead of a phone-sized box
+    (() => {
+      let used = 1;
+      const fit = () => {
+        const v = window.visualViewport;
+        if (!v || !navigator.maxTouchPoints) return;
+        const w = Math.round(v.width * v.scale), h = Math.round(v.height * v.scale); // real size, whatever scale is on
+        const zoom = Math.min(w, h) < 600 ? 1 : Math.max(1, Math.min(1.6, h / 900));
+        if (!w || Math.abs(zoom - used) < 0.01) return;
+        used = zoom;
+        const size = zoom === 1 ? 'width=device-width' : `width=${Math.round(w / zoom)}`;
+        const k = zoom.toFixed(3);
+        document.getElementById('viewport').content = `${size}, initial-scale=${k}, minimum-scale=${k}, maximum-scale=${k}, user-scalable=no, viewport-fit=cover`;
+      };
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
@@ -85,6 +104,10 @@
     .head-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .map-header .brand-row.sub { margin-bottom: 0; }
     .brand-row .logo { white-space: nowrap; }
+    /* Small-looking header buttons still get a full-size touch area */
+    .head-actions > button { position: relative; min-height: 32px; }
+    .head-actions > button::after { content: ""; position: absolute; inset: -6px 0; }
+    .screen > div:empty { display: none; }
     .logo {
       font-weight: 900; font-size: 18px; letter-spacing: -0.03em; color: #16243d;
       display: flex; align-items: center; gap: 5px;
@@ -94,11 +117,11 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .office-sub {
-      font-size: 10px; color: #64748b; display: block; margin-top: 1px; font-weight: 700;
+      font-size: 11px; color: #64748b; display: block; margin-top: 1px; font-weight: 700;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 162px;
     }
     .day-pill {
-      font-size: 10.5px; font-weight: 800;
+      font-size: 11px; font-weight: 800;
       background: #e0f2fe;
       border: 1px solid #bae6fd;
       padding: 5px 10px; border-radius: 999px; color: #0369a1; white-space: nowrap;
@@ -106,7 +129,7 @@
     .map-btn-top {
       border: 1px solid #fcd34d;
       background: linear-gradient(180deg, #fef3c7, #fde68a);
-      color: #92400e; font-size: 10.2px; font-weight: 900;
+      color: #92400e; font-size: 11px; font-weight: 900;
       padding: 5px 8px; border-radius: 999px; cursor: pointer;
       white-space: nowrap;
       box-shadow: 0 2px 0 #f59e0b;
@@ -124,7 +147,7 @@
     }
     .stat.flash-pos { border-color: #10b981; transform: translateY(-2px); background: #ecfdf5; }
     .stat.flash-neg { border-color: #f43f5e; transform: translateY(1px); background: #fff1f2; }
-    .stat-label { font-size: 10px; color: #64748b; display: block; font-weight: 800; letter-spacing: 0.01em; }
+    .stat-label { font-size: 11px; color: #64748b; display: block; font-weight: 800; letter-spacing: 0.01em; }
     .stat-val { font-size: 13px; font-weight: 900; margin-top: 2px; display: block; letter-spacing: -0.02em; color: #16243d; }
     .stat-val.low { color: #e11d48; }
     .stat-val.ok { color: #059669; }
@@ -140,7 +163,7 @@
     }
     .stat-delta {
       position: absolute; top: -10px; right: 2px;
-      font-size: 10px; font-weight: 900; padding: 2px 6px;
+      font-size: 11px; font-weight: 900; padding: 2px 6px;
       border-radius: 999px; pointer-events: none;
       box-shadow: 0 4px 10px rgba(22, 36, 61, 0.18);
       animation: popUp 1.35s ease forwards; z-index: 8;
@@ -163,7 +186,7 @@
     }
     .tab-btn {
       border: 1.5px solid transparent; background: transparent; color: #6b7280;
-      font-size: 10px; font-weight: 800; padding: 6px 2px 5px;
+      font-size: 11px; font-weight: 800; padding: 6px 2px 5px; min-height: 46px;
       border-radius: 13px;
       cursor: pointer; position: relative;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -171,7 +194,7 @@
       white-space: nowrap;
     }
     .tab-ico { font-size: 16px; line-height: 1.05; display: block; }
-    .tab-lbl { font-size: 10px; line-height: 1.05; letter-spacing: 0.01em; }
+    .tab-lbl { font-size: 11px; line-height: 1.05; letter-spacing: 0.01em; }
     .tab-btn:active { transform: scale(0.92); }
     .tab-btn.active {
       color: #0369a1;
@@ -213,7 +236,7 @@
       border: 1.5px solid #fcd34d;
       box-shadow: 0 2px 0 #fde68a;
       border-radius: 14px; padding: 9px 11px;
-      font-size: 11.5px; color: #92400e; font-weight: 700;
+      font-size: 13px; color: #92400e; font-weight: 700;
       display: flex; gap: 8px; align-items: center; line-height: 1.38;
     }
 
@@ -243,13 +266,13 @@
       flex-shrink: 0;
     }
     .cand-name { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: #16243d; }
-    .cand-role { font-size: 12.5px; color: #0284c7; font-weight: 800; margin-top: 1px; }
-    .cand-meta { font-size: 11px; color: #64748b; margin-top: 3px; font-weight: 700; }
+    .cand-role { font-size: 14px; color: #0284c7; font-weight: 800; margin-top: 1px; }
+    .cand-meta { font-size: 12.5px; color: #64748b; margin-top: 3px; font-weight: 700; }
 
     .cv-box {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0; border-radius: 15px;
-      padding: 11px 12px; font-size: 12.5px; line-height: 1.5; color: #1e293b; font-weight: 500;
+      padding: 11px 12px; font-size: 14px; line-height: 1.5; color: #1e293b; font-weight: 500;
     }
     .cv-quote {
       font-style: italic; color: #78350f; font-weight: 600;
@@ -261,16 +284,17 @@
 
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tag {
-      font-size: 10.5px; font-weight: 800;
+      font-size: 12px; font-weight: 800;
       padding: 3.5px 9px; border-radius: 999px;
       background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
     }
+    .sec-title .tag { white-space: nowrap; }
     .tag.good { background: #dcfce7; border-color: #86efac; color: #166534; }
     .tag.warn { background: #ffe4e6; border-color: #fda4af; color: #9f1239; }
     .tag.blue { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
 
     .sec-title {
-      font-size: 10.5px; font-weight: 900; text-transform: uppercase;
+      font-size: 12px; font-weight: 900; text-transform: uppercase;
       letter-spacing: 0.07em; color: #64748b;
       display: flex; justify-content: space-between; align-items: center;
       padding: 0 2px;
@@ -280,12 +304,13 @@
     .btn {
       border: 1.5px solid #d9cbb6;
       background: #ffffff;
-      color: #1e293b; font-size: 12px; font-weight: 800;
+      color: #1e293b; font-size: 13px; font-weight: 800;
       padding: 10px 9px; border-radius: 14px; cursor: pointer;
       box-shadow: 0 3px 0 #e5d8c3;
       transition: transform 0.09s ease, box-shadow 0.09s ease, opacity 0.15s ease, filter 0.15s ease;
       text-align: center;
     }
+    .btn, .offer-btn, .pol-cat-btn, .diff-btn, .boss-reply { min-height: 44px; }
     .btn:hover:not(:disabled) { filter: brightness(0.98); }
     .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #e5d8c3; }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
@@ -309,24 +334,24 @@
     .btn-amber:active:not(:disabled) { box-shadow: 0 1px 0 #d97706; }
     .btn-green {
       background: linear-gradient(180deg, #34d399, #10b981);
-      border-color: #059669; color: #ffffff; font-size: 12.5px;
+      border-color: #059669; color: #ffffff; font-size: 14px;
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
       box-shadow: 0 3px 0 #047857, 0 8px 18px rgba(16, 185, 129, 0.24);
     }
     .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 #047857; }
     .btn-red {
       background: linear-gradient(180deg, #fb7185, #f43f5e);
-      border-color: #e11d48; color: #ffffff; font-size: 12.5px;
+      border-color: #e11d48; color: #ffffff; font-size: 14px;
       text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
       box-shadow: 0 3px 0 #be123c, 0 8px 18px rgba(244, 63, 94, 0.20);
     }
     .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 #be123c; }
-    .btn-sm { padding: 7px 8px; font-size: 11px; border-radius: 11px; }
+    .btn-sm { padding: 7px 8px; font-size: 12.5px; border-radius: 11px; }
 
     .clues:empty { display: none; }
     .clues { display: flex; flex-direction: column; gap: 6px; }
     .clue-item {
-      font-size: 11.5px; padding: 8px 11px; border-radius: 12px; font-weight: 700;
+      font-size: 13px; padding: 8px 11px; border-radius: 12px; font-weight: 700;
       background: #e0f2fe; border: 1.5px solid #7dd3fc;
       color: #075985; line-height: 1.42;
       animation: cardEnter 0.2s ease;
@@ -339,7 +364,7 @@
       border: 1.5px solid #e2d8c7;
       background: #ffffff;
       color: #475569; border-radius: 13px; padding: 8px 4px;
-      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      font-size: 13px; font-weight: 800; cursor: pointer;
       box-shadow: 0 2px 0 #ede4d5;
       transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
     }
@@ -359,8 +384,8 @@
       display: flex; flex-direction: column; gap: 9px;
       animation: cardEnter 0.25s ease;
     }
-    .conflict-title { font-size: 13px; font-weight: 900; color: #be123c; }
-    .conflict-desc { font-size: 12px; color: #4c0519; line-height: 1.42; font-weight: 600; }
+    .conflict-title { font-size: 14px; font-weight: 900; color: #be123c; }
+    .conflict-desc { font-size: 13px; color: #4c0519; line-height: 1.42; font-weight: 600; }
     .conflict-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
     /* Boss Chat Card */
@@ -369,7 +394,7 @@
       border: 1.5px solid #bae6fd;
       border-left: 4px solid #f59e0b;
       border-radius: 18px 18px 18px 5px; padding: 13px;
-      font-size: 13px; line-height: 1.5; color: #0f172a; font-weight: 600;
+      font-size: 14px; line-height: 1.5; color: #0f172a; font-weight: 600;
       box-shadow: 0 3px 0 #e0f2fe;
     }
     .boss-reply-list { display: flex; flex-direction: column; gap: 8px; }
@@ -377,7 +402,7 @@
       text-align: left; padding: 11px 12px; border-radius: 14px;
       border: 1.5px solid #e2d8c7;
       background: #ffffff;
-      color: #16243d; font-size: 12px; font-weight: 800; cursor: pointer;
+      color: #16243d; font-size: 13px; font-weight: 800; cursor: pointer;
       box-shadow: 0 3px 0 #ebe1d2;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       transition: transform 0.09s ease, border-color 0.15s ease;
@@ -386,7 +411,7 @@
     .boss-reply:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #ebe1d2; }
     .boss-reply:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .boss-reply small {
-      color: #92400e; font-weight: 800; font-size: 10px; white-space: nowrap;
+      color: #92400e; font-weight: 800; font-size: 12px; white-space: nowrap;
       background: #fef3c7; padding: 3px 8px; border-radius: 999px;
       border: 1px solid #fcd34d;
     }
@@ -400,8 +425,8 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .emp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .emp-name { font-size: 13.5px; font-weight: 900; color: #16243d; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .emp-sub { font-size: 11px; color: #64748b; font-weight: 700; margin-top: 2px; }
+    .emp-name { font-size: 15px; font-weight: 900; color: #16243d; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .emp-sub { font-size: 12.5px; color: #64748b; font-weight: 700; margin-top: 2px; }
     .emp-mood-bar {
       height: 6px; border-radius: 999px; background: #e9eef5; overflow: hidden;
     }
@@ -410,26 +435,40 @@
       transition: width 0.35s ease;
     }
     .emp-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-    .fc-why { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 6px; text-align: center; }
+    .fc-why { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 6px; text-align: center; }
     .emp-actions.two { grid-template-columns: 1fr 1fr; }
 
-    .decision-bar {
-      padding: 10px 12px 15px; border-top: 1.5px solid #efe4d2;
-      background: #ffffff;
+    .ask-dock {
+      padding: 8px 12px 9px; border-top: 1.5px solid #efe4d2; background: #ffffff;
       box-shadow: 0 -8px 24px rgba(22, 36, 61, 0.06);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .ask-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .ask-row .btn {
+      min-height: 60px; padding: 5px 2px; font-size: 12px; line-height: 1.15;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .ask-row i { font-style: normal; font-size: 16px; line-height: 1; }
+    .ask-row .btn.asked { opacity: 0.6; }
+
+    .decision-bar {
+      padding: 4px 12px 15px;
+      background: #ffffff;
       display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px;
     }
 
+    /* Sits over the brand rows, so it never hides the content or the buttons below */
     .toast {
-      position: absolute; left: 14px; right: 14px; bottom: 88px;
+      position: absolute; left: 10px; right: 10px; top: max(8px, env(safe-area-inset-top));
+      min-height: 56px; display: flex; align-items: center;
       background: #16243d;
       border: 2px solid #fbbf24; border-radius: 16px;
-      padding: 10px 13px; font-size: 12px; font-weight: 800; color: #ffffff;
-      line-height: 1.4; box-shadow: 0 14px 32px rgba(22, 36, 61, 0.28);
-      opacity: 0; transform: translateY(12px) scale(0.97); pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); z-index: 40;
+      padding: 8px 13px; font-size: 13px; font-weight: 800; color: #ffffff;
+      line-height: 1.35; box-shadow: 0 14px 32px rgba(22, 36, 61, 0.28);
+      opacity: 0; transform: translateY(-14px) scale(0.97); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); z-index: 70;
     }
-    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+    .toast.show { pointer-events: auto; cursor: pointer; opacity: 1; transform: translateY(0) scale(1); }
 
     /* Istanbul Map Start Screen — Bright Sunny Coastal Map */
     .map-overlay {
@@ -445,7 +484,7 @@
     }
     .token-pill {
       display: inline-flex; align-items: center; gap: 5px;
-      font-size: 12px; font-weight: 900; color: #92400e;
+      font-size: 13px; font-weight: 900; color: #92400e;
       background: linear-gradient(180deg, #fef3c7, #fde68a);
       border: 1.5px solid #f59e0b;
       box-shadow: 0 2px 0 #d97706;
@@ -478,11 +517,11 @@
       transform: translate(-50%, -50%) scale(1.1);
       z-index: 4;
     }
-    .pin-name { font-size: 10.5px; font-weight: 900; white-space: nowrap; color: #16243d; }
-    .pin-req { font-size: 10px; font-weight: 800; color: #b45309; white-space: nowrap; }
+    .pin-name { font-size: 11px; font-weight: 900; white-space: nowrap; color: #16243d; }
+    .pin-req { font-size: 11px; font-weight: 800; color: #b45309; white-space: nowrap; }
     .pin-req.ok { color: #047857; }
     .map-side-label {
-      position: absolute; font-size: 10px; font-weight: 900;
+      position: absolute; font-size: 11px; font-weight: 900;
       letter-spacing: 0.16em; text-transform: uppercase;
       color: rgba(22, 36, 61, 0.45); pointer-events: none;
     }
@@ -495,7 +534,7 @@
     }
     .map-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .map-card-title { font-size: 16.5px; font-weight: 900; color: #16243d; }
-    .map-card-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; font-weight: 700; }
+    .map-card-sub { font-size: 13px; color: #64748b; margin-top: 2px; font-weight: 700; }
     .req-row { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -505,15 +544,28 @@
       box-shadow: 0 3px 0 #f0e6d6;
       border-radius: 15px; padding: 10px 11px;
     }
-    .kpi-box small { font-size: 10px; color: #64748b; display: block; font-weight: 800; }
+    .kpi-box small { font-size: 12px; color: #64748b; display: block; font-weight: 800; }
     .kpi-box strong { font-size: 15.5px; font-weight: 900; display: block; margin-top: 2px; }
+
+    .money-card {
+      background: #ffffff; border: 1.5px solid #ebe0cf; border-radius: 18px;
+      padding: 12px 13px; box-shadow: 0 4px 0 #f0e6d6;
+      display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #475569;
+    }
+    .money-row { display: flex; justify-content: space-between; gap: 10px; }
+    .money-row b { color: #16243d; font-weight: 900; white-space: nowrap; }
+    .money-row.net { border-top: 1.5px solid #ebe0cf; padding-top: 7px; font-size: 16px; font-weight: 900; color: #16243d; }
+    .money-row.net b.pos, .money-pay b.pos { color: #047857; }
+    .money-row.net b.neg, .money-pay b.neg { color: #e11d48; }
+    .money-pay { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 8px 10px; line-height: 1.4; }
+    .money-note { font-size: 12px; color: #64748b; line-height: 1.35; }
 
     /* Synergy & Contract Badges */
     .syn-box {
       background: linear-gradient(90deg, #e0f2fe, #f0f9ff);
       border: 1.5px solid #7dd3fc;
       border-radius: 15px; padding: 10px 12px;
-      font-size: 11.5px; font-weight: 700; color: #075985; line-height: 1.42;
+      font-size: 13px; font-weight: 700; color: #075985; line-height: 1.42;
       display: flex; flex-direction: column; gap: 3px;
     }
     .syn-box.bad {
@@ -525,7 +577,7 @@
       border: 1.5px solid #6ee7b7;
       box-shadow: 0 2px 0 #a7f3d0;
       border-radius: 14px; padding: 9px 12px;
-      font-size: 11.5px; font-weight: 700; color: #065f46;
+      font-size: 13px; font-weight: 700; color: #065f46;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .upg-item {
@@ -533,8 +585,8 @@
       background: #f8fafc; border: 1.5px solid #e2e8f0;
       border-radius: 14px; padding: 10px 11px;
     }
-    .upg-item strong { font-size: 12.5px; font-weight: 800; color: #16243d; display: block; }
-    .upg-item small { font-size: 10.5px; color: #64748b; font-weight: 700; display: block; margin-top: 2px; }
+    .upg-item strong { font-size: 14px; font-weight: 800; color: #16243d; display: block; }
+    .upg-item small { font-size: 12px; color: #64748b; font-weight: 700; display: block; margin-top: 2px; }
 
     /* Interactive Playable Top-Down Office Canvas */
     .office-canvas-wrap {
@@ -558,7 +610,7 @@
       pointer-events: none; z-index: 4;
     }
     .canvas-badge {
-      font-size: 10px; font-weight: 900; color: #16243d;
+      font-size: 11px; font-weight: 900; color: #16243d;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1.5px solid #cbd5e1;
@@ -567,7 +619,7 @@
     }
     .canvas-hint {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      font-size: 10px; font-weight: 800; color: #1e293b;
+      font-size: 11px; font-weight: 800; color: #1e293b;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border: 1.5px solid #cbd5e1;
@@ -585,18 +637,18 @@
       display: flex; flex-direction: column; gap: 7px;
     }
     .policy-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .policy-name { font-size: 12.5px; font-weight: 900; color: #16243d; }
+    .policy-name { font-size: 14px; font-weight: 900; color: #16243d; }
     .policy-val {
-      font-size: 10.5px; font-weight: 900; color: #92400e;
+      font-size: 12px; font-weight: 900; color: #92400e;
       background: #fef3c7; border: 1px solid #fcd34d;
       padding: 3px 9px; border-radius: 999px;
     }
     .policy-slider {
-      width: 100%; height: 6px; border-radius: 999px;
+      width: 100%; height: 44px; margin: -12px 0; border-radius: 999px;
       background: #e2e8f0; outline: none;
       accent-color: #0ea5e9; cursor: pointer;
     }
-    .policy-effect { font-size: 11px; color: #475569; line-height: 1.38; font-weight: 700; }
+    .policy-effect { font-size: 12.5px; color: #475569; line-height: 1.38; font-weight: 700; }
     .policy-effect b.pos { color: #059669; }
     .policy-effect b.neg { color: #e11d48; }
     .forecast-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -606,8 +658,8 @@
       box-shadow: 0 3px 0 #f0e6d6;
       border-radius: 13px; padding: 8px 4px; text-align: center;
     }
-    .forecast-box small { font-size: 10px; color: #64748b; display: block; font-weight: 800; }
-    .forecast-box strong { font-size: 12px; font-weight: 900; display: block; margin-top: 2px; }
+    .forecast-box small { font-size: 12px; color: #64748b; display: block; font-weight: 800; }
+    .forecast-box strong { font-size: 13px; font-weight: 900; display: block; margin-top: 2px; }
 
     .overlay {
       position: absolute; inset: 0; background: rgba(22, 36, 61, 0.55);
@@ -626,7 +678,7 @@
     }
     .modal-emoji { font-size: 44px; }
     .modal h2 { font-size: 22px; font-weight: 900; color: #16243d; }
-    .modal p { font-size: 13px; color: #475569; line-height: 1.5; font-weight: 600; }
+    .modal p { font-size: 14px; color: #475569; line-height: 1.5; font-weight: 600; }
     .tour { position: absolute; inset: 0; z-index: 60; }
     .tour-ring {
       position: absolute; border-radius: 18px; border: 3px solid #fbbf24;
@@ -637,15 +689,15 @@
       padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
       box-shadow: 0 16px 40px rgba(22, 36, 61, 0.35);
     }
-    .tour-card small { font-size: 10px; font-weight: 900; color: #0284c7; }
+    .tour-card small { font-size: 12px; font-weight: 900; color: #0284c7; }
     .tour-card b { font-size: 16px; font-weight: 900; color: #16243d; }
-    .tour-card p { font-size: 13px; line-height: 1.45; color: #475569; font-weight: 600; }
+    .tour-card p { font-size: 14px; line-height: 1.45; color: #475569; font-weight: 600; }
     .tour-btns { display: flex; gap: 8px; margin-top: 6px; }
     .tour-btns .btn { flex: 1; }
     .tour-skip { background: #f1f5f9; color: #475569; }
     .loss-box {
       background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 16px;
-      padding: 11px 13px; text-align: left; font-size: 12px; color: #475569; font-weight: 700;
+      padding: 11px 13px; text-align: left; font-size: 13px; color: #475569; font-weight: 700;
       display: flex; flex-direction: column; gap: 5px;
     }
     .loss-box b { color: #9f1239; font-weight: 900; }
@@ -654,7 +706,7 @@
     .loss-box em { font-style: normal; color: #166534; line-height: 1.4; margin-top: 2px; }
     .delta-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
     .delta {
-      font-size: 12px; font-weight: 800; padding: 5px 11px;
+      font-size: 13px; font-weight: 800; padding: 5px 11px;
       border-radius: 999px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #1e293b;
     }
     .icon-toggle {
@@ -776,6 +828,7 @@
       background: linear-gradient(180deg, #fffdf9 0%, #fff4e0 100%);
       display: flex; flex-direction: column; z-index: 48;
     }
+    .boss-select-header button { min-height: 40px; min-width: 40px; }
     .boss-select-overlay.hidden { display: none !important; }
     .boss-select-header {
       flex-shrink: 0;
@@ -811,7 +864,7 @@
     }
     .diff-btn {
       border: 1.5px solid #e2d8c7; background: #f8fafc; color: #475569;
-      font-size: 10.5px; font-weight: 800; padding: 6px 4px;
+      font-size: 12px; font-weight: 800; padding: 6px 4px;
       border-radius: 11px; cursor: pointer;
     }
     .diff-btn.active {
@@ -832,15 +885,15 @@
       background: linear-gradient(145deg, #e0f2fe, #fef3c7);
       border: 1.5px solid #fff;
     }
-    .bs-name { font-size: 11.8px; font-weight: 900; color: #16243d; line-height: 1.15; }
-    .bs-role { font-size: 10px; font-weight: 700; color: #0284c7; line-height: 1.15; }
+    .bs-name { font-size: 13px; font-weight: 900; color: #16243d; line-height: 1.15; }
+    .bs-role { font-size: 11px; font-weight: 700; color: #0284c7; line-height: 1.15; }
     .bs-bars { display: flex; flex-direction: column; gap: 2.5px; margin-top: 2px; }
-    .bs-bar-row { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; color: #64748b; }
+    .bs-bar-row { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #64748b; }
     .bs-bar-row span { width: 44px; flex-shrink: 0; }
     .bs-bar-track { flex: 1; height: 4px; border-radius: 99px; background: #e9eef5; overflow: hidden; }
     .bs-bar-track i { display: block; height: 100%; border-radius: 99px; }
     .bs-perk {
-      font-size: 10px; font-weight: 700; color: #78350f;
+      font-size: 11px; font-weight: 700; color: #78350f;
       background: #fffbeb; border: 1px solid #fde68a;
       border-radius: 8px; padding: 3px 6px; line-height: 1.28;
     }
@@ -851,12 +904,12 @@
       display: flex; flex-direction: column; gap: 7px;
       box-shadow: 0 -8px 20px rgba(22,36,61,0.06);
     }
-    .bs-summary { font-size: 11px; color: #475569; font-weight: 700; text-align: center; }
+    .bs-summary { font-size: 12.5px; color: #475569; font-weight: 700; text-align: center; }
     .promo-btn { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; }
-    .promo-btn small { font-size: 10px; opacity: 0.9; font-weight: 700; }
+    .promo-btn small { font-size: 12px; opacity: 0.9; font-weight: 700; }
     .map-pin { min-width: 72px; padding: 4px 7px; border-radius: 12px; }
-    .pin-name { font-size: 10px; }
-    .pin-req { font-size: 10px; }
+    .pin-name { font-size: 11px; }
+    .pin-req { font-size: 11px; }
 
     /* Hidden-to-Revealed Candidate Stat Radar (Verim / Uyum / Risk) */
     .radar-grid {
@@ -873,9 +926,9 @@
     .radar-box.revealed-bad { background: #fff1f2; border-color: #fda4af; }
     .radar-top {
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 10px; font-weight: 800; color: #475569;
+      font-size: 12px; font-weight: 800; color: #475569;
     }
-    .radar-top strong { font-size: 10px; font-weight: 900; color: #94a3b8; }
+    .radar-top strong { font-size: 12px; font-weight: 900; color: #94a3b8; }
     .radar-box.revealed-good .radar-top strong { color: #059669; }
     .radar-box.revealed-mid .radar-top strong { color: #d97706; }
     .radar-box.revealed-bad .radar-top strong { color: #e11d48; }
@@ -921,7 +974,7 @@
     .lang-toggle-btn {
       border: 1.5px solid #bae6fd;
       background: linear-gradient(180deg, #f0f9ff, #e0f2fe);
-      color: #0369a1; font-size: 10px; font-weight: 900;
+      color: #0369a1; font-size: 11px; font-weight: 900;
       padding: 5px 8px; border-radius: 999px; cursor: pointer;
       box-shadow: 0 2px 0 #7dd3fc;
       letter-spacing: 0.03em;
@@ -936,7 +989,7 @@
     .o3d-tag {
       position: absolute; transform: translate(-50%, -100%);
       display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10px; font-weight: 900; color: #16243d;
+      font-size: 11px; font-weight: 900; color: #16243d;
       text-shadow: 0 1px 0 rgba(255,255,255,0.95), 0 0 6px rgba(255,255,255,0.9);
       white-space: nowrap;
     }
@@ -946,11 +999,11 @@
     }
     .o3d-tag-player {
       background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
-      padding: 1px 7px; border-radius: 999px; font-size: 10px;
+      padding: 1px 7px; border-radius: 999px; font-size: 11px;
       box-shadow: 0 2px 6px rgba(22,36,61,0.16);
     }
     .o3d-pill {
-      padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 900; color: #fff;
+      padding: 1px 6px; border-radius: 999px; font-size: 11px; font-weight: 900; color: #fff;
       box-shadow: 0 2px 6px rgba(22,36,61,0.22);
     }
     .o3d-pill.warn { background: #f43f5e; animation: dotPulse 1.1s ease-in-out infinite; }
@@ -958,14 +1011,14 @@
     .o3d-pill.good { background: #10b981; }
     .o3d-fx {
       position: absolute; transform: translate(-50%, -100%);
-      font-size: 11px; font-weight: 900; white-space: nowrap;
+      font-size: 12.5px; font-weight: 900; white-space: nowrap;
       text-shadow: 0 1px 2px rgba(255,255,255,0.95);
     }
     .o3d-cam-btn {
       position: absolute; bottom: 36px; right: 9px; z-index: 5;
       border: 1.5px solid #cbd5e1; background: rgba(255,255,255,0.94);
-      color: #16243d; font-size: 10px; font-weight: 800;
-      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+      color: #16243d; font-size: 11px; font-weight: 800;
+      padding: 4px 13px; min-height: 40px; border-radius: 999px; cursor: pointer;
       box-shadow: 0 2px 6px rgba(22,36,61,0.14);
     }
 
@@ -974,11 +1027,11 @@
       background: linear-gradient(90deg, #ffe4e6, #fecdd3);
       border: 1.5px solid #f43f5e; color: #9f1239;
       border-radius: 12px; padding: 7px 10px;
-      font-size: 11px; font-weight: 900; text-align: center;
+      font-size: 12.5px; font-weight: 900; text-align: center;
       animation: cardEnter 0.22s ease;
     }
     .swipe-hint {
-      text-align: center; font-size: 10px; font-weight: 800;
+      text-align: center; font-size: 12px; font-weight: 800;
       color: #94a3b8; margin-top: -2px; user-select: none;
     }
     #cand-card { touch-action: pan-y; user-select: none; }
@@ -991,18 +1044,18 @@
       display: flex; flex-direction: column; gap: 8px;
       animation: cardEnter 0.24s ease;
     }
-    .cal-title { font-size: 12.5px; font-weight: 900; color: #92400e; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-    .cal-desc { font-size: 11.8px; color: #78350f; font-weight: 600; line-height: 1.4; }
+    .cal-title { font-size: 14px; font-weight: 900; color: #92400e; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+    .cal-desc { font-size: 13px; color: #78350f; font-weight: 600; line-height: 1.4; }
     .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .ach-item {
       background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px;
       padding: 8px 9px; opacity: 0.55; display: flex; flex-direction: column; gap: 2px;
     }
     .ach-item.unlocked { background: #ecfdf5; border-color: #6ee7b7; opacity: 1; }
-    .ach-item strong { font-size: 11px; color: #16243d; font-weight: 900; }
-    .ach-item small { font-size: 10px; color: #64748b; font-weight: 700; line-height: 1.25; }
+    .ach-item strong { font-size: 12.5px; color: #16243d; font-weight: 900; }
+    .ach-item small { font-size: 12px; color: #64748b; font-weight: 700; line-height: 1.25; }
     .emp-history {
-      font-size: 10px; color: #475569; background: #f8fafc;
+      font-size: 12px; color: #475569; background: #f8fafc;
       border-radius: 9px; padding: 5px 8px; border: 1px solid #e2e8f0;
       display: flex; flex-direction: column; gap: 2px; font-weight: 600;
     }
@@ -1040,7 +1093,7 @@
     }
     .splash-lang-pill {
       border: none; background: transparent; color: #64748b;
-      font-size: 11px; font-weight: 900; padding: 5px 11px;
+      font-size: 12.5px; font-weight: 900; padding: 5px 11px;
       border-radius: 999px; cursor: pointer;
     }
     .splash-lang-pill.active {
@@ -1067,18 +1120,18 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .splash-sub {
-      font-size: 10.5px; font-weight: 900; letter-spacing: 0.14em; color: #0284c7;
+      font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: #0284c7;
       text-transform: uppercase;
     }
     .splash-tagline {
-      font-size: 12.8px; color: #475569; font-weight: 600; line-height: 1.48;
+      font-size: 14px; color: #475569; font-weight: 600; line-height: 1.48;
       max-width: 310px;
     }
     .splash-pills {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px;
     }
     .splash-pill {
-      font-size: 10.5px; font-weight: 800; color: #1e293b;
+      font-size: 12px; font-weight: 800; color: #1e293b;
       background: rgba(255,255,255,0.88); border: 1.5px solid #e2e8f0;
       padding: 4px 10px; border-radius: 999px;
       box-shadow: 0 2px 0 rgba(22,36,61,0.06);
@@ -1087,10 +1140,10 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .splash-primary-btn {
-      padding: 14px 14px; font-size: 14.5px; border-radius: 17px;
+      padding: 14px 14px; font-size: 15px; border-radius: 17px;
     }
     .splash-foot {
-      text-align: center; font-size: 10px; font-weight: 800; color: #94a3b8;
+      text-align: center; font-size: 12px; font-weight: 800; color: #94a3b8;
       margin-top: 4px;
     }
 
@@ -1103,7 +1156,7 @@
     .map-tier-bar::-webkit-scrollbar { display: none; }
     .map-tier-btn {
       border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569;
-      font-size: 10px; font-weight: 900; padding: 4px 8px;
+      font-size: 12px; font-weight: 900; padding: 4px 11px; min-height: 40px; min-width: 40px; flex-shrink: 0;
       border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
     .map-tier-btn.active {
@@ -1111,21 +1164,21 @@
     }
     .map-dot {
       position: absolute; transform: translate(-50%, -50%);
-      width: 14px; height: 14px; border-radius: 999px;
+      width: 20px; height: 20px; border-radius: 999px;
       border: 2px solid #ffffff; background: #64748b;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
       cursor: pointer; padding: 0;
       transition: transform 0.14s ease, background 0.16s ease;
     }
-    .map-dot.unlocked { background: #10b981; width: 15px; height: 15px; }
-    .map-dot.next-tier { background: #0ea5e9; width: 15px; height: 15px; }
-    .map-dot.can-unlock { background: #f59e0b; width: 17px; height: 17px; animation: pinPulse 1.7s ease-in-out infinite; }
-    .map-dot.current { background: #f59e0b; border-color: #16243d; width: 19px; height: 19px; z-index: 5; }
-    .map-dot.selected { transform: translate(-50%, -50%) scale(1.35); z-index: 6; border-color: #16243d; }
+    .map-dot.unlocked { background: #10b981; }
+    .map-dot.next-tier { background: #0ea5e9; }
+    .map-dot.can-unlock { background: #f59e0b; width: 22px; height: 22px; animation: pinPulse 1.7s ease-in-out infinite; }
+    .map-dot.current { background: #f59e0b; border-color: #16243d; width: 24px; height: 24px; z-index: 5; }
+    .map-dot.selected { transform: translate(-50%, -50%) scale(1.2); z-index: 6; border-color: #16243d; }
     .map-dot-tag {
-      position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+      position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
       background: #16243d; color: #ffffff;
-      font-size: 10px; font-weight: 900; padding: 2px 7px;
+      font-size: 11px; font-weight: 900; padding: 2px 7px;
       border-radius: 999px; white-space: nowrap; pointer-events: none;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.3);
     }
@@ -1137,14 +1190,14 @@
     }
     .pol-cat-btn {
       border: 1.5px solid #e2d8c7; background: #ffffff; color: #475569;
-      font-size: 10.5px; font-weight: 800; padding: 6px 4px;
+      font-size: 12px; font-weight: 800; padding: 6px 4px;
       border-radius: 11px; cursor: pointer;
     }
     .pol-cat-btn.active {
       background: #e0f2fe; border-color: #38bdf8; color: #0369a1;
     }
     .pol-cd-pill {
-      font-size: 10px; font-weight: 900; color: #b45309;
+      font-size: 12px; font-weight: 900; color: #b45309;
       background: #fef3c7; border: 1px solid #fcd34d;
       padding: 2px 6px; border-radius: 999px; margin-left: 4px;
     }
@@ -1165,13 +1218,18 @@
       box-shadow: 0 3px 0 #d97706, 0 8px 18px rgba(245,158,11,0.18);
     }
     .starter-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .starter-name { font-size: 14.5px; font-weight: 900; color: #16243d; display: flex; align-items: center; gap: 7px; }
-    .starter-flavor { font-size: 11px; color: #64748b; font-weight: 600; }
-    .starter-pro { font-size: 11px; color: #047857; font-weight: 800; }
-    .starter-con { font-size: 11px; color: #be123c; font-weight: 800; }
+    .starter-name { font-size: 15px; font-weight: 900; color: #16243d; display: flex; align-items: center; gap: 7px; }
+    .starter-flavor { font-size: 12.5px; color: #64748b; font-weight: 600; }
+    .starter-pro { font-size: 12.5px; color: #047857; font-weight: 800; }
+    .starter-con { font-size: 12.5px; color: #be123c; font-weight: 800; }
 
     /* Native Mobile / Capacitor Full-Bleed Safe-Area Layout */
-    @media (max-width: 520px) {
+    /* Landscape tablets and desktop: a wider frame that uses the full height */
+    @media (min-width: 721px) {
+      body { padding: 8px; }
+      .app { max-width: 540px; height: 900px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+    }
+    @media (max-width: 720px) {
       body { padding: 0; background: #fffaf2; }
       .app {
         max-width: none; height: 100vh; height: 100dvh; max-height: none;
@@ -1184,13 +1242,61 @@
         padding-bottom: max(14px, env(safe-area-inset-bottom));
       }
     }
+    @media (max-width: 350px) {
+      #cand-card .radar-box { padding: 4px 5px; }
+      .radar-top { font-size: 11px; letter-spacing: -0.03em; white-space: nowrap; }
+    }
+    @media (max-width: 350px) { .map-tier-btn { padding: 4px 6px; min-width: 36px; } }
+    /* Most phones: the candidate comes first, goal and news move below the card */
+    @media (max-height: 900px) {
+      #contract-strip, .news-bar { order: 2; }
+      #cand-card ~ * { order: 1; }
+    }
+    /* Small phones: a tighter candidate card that fits above the questions */
+    @media (max-height: 740px) {
+      #view-hire { padding-top: 8px; }
+      #cand-card { padding: 10px 11px 9px; gap: 7px; border-radius: 18px; }
+      #cand-card .avatar { width: 46px; height: 46px; border-radius: 15px; font-size: 25px; }
+      #cand-card .cand-head { gap: 11px; }
+      #cand-card .cand-name { font-size: 16px; line-height: 1.15; }
+      #cand-card .cand-role { font-size: 13px; margin-top: 0; }
+      #cand-card .cand-meta { font-size: 12px; margin-top: 1px; }
+      #cand-card .cv-box { padding: 7px 9px; font-size: 13px; line-height: 1.35; }
+      #cand-card .cv-quote { margin-top: 5px; padding: 4px 8px; }
+      #cand-card .radar-box { padding: 4px 7px; }
+      .swipe-hint { display: none; }
+    }
+    /* Short phones: give the candidate card the room back */
+    @media (max-height: 640px) {
+      .topbar { padding-bottom: 6px; }
+      .brand-row.sub { margin-bottom: 5px; }
+      .stat { padding: 4px 4px; }
+      .tabs { padding: 4px 8px; }
+      .ask-dock { padding: 5px 10px 6px; gap: 3px; }
+      .ask-row i { display: none; }
+      .ask-row .btn { min-height: 46px; }
+      .decision-bar { padding: 2px 10px 8px; }
+      .decision-bar .btn { padding: 5px 6px; }
+      .screen { padding-top: 8px; gap: 8px; }
+    }
+    @media (max-height: 600px) {
+      .stat-meter { display: none; }
+      #view-hire { padding-top: 4px; }
+      #cand-card { padding: 8px 10px 6px; gap: 5px; }
+      #cand-card .avatar { width: 40px; height: 40px; font-size: 22px; }
+      #cand-card .cv-box { padding: 5px 8px; }
+      #cand-card .cv-quote { margin-top: 3px; padding: 3px 8px; }
+      #cand-card .tag { padding: 2px 8px; }
+      #cand-card .cand-meta { font-size: 11px; letter-spacing: -0.02em; }
+      .ask-row .btn { font-size: 11px; }
+    }
     @media (max-width: 520px) {
       .topbar { padding-left: 10px; padding-right: 10px; }
       .logo { font-size: 15.5px; }
-      .map-btn-top { white-space: nowrap; padding: 4px 7px; font-size: 10px; }
-      .day-pill { padding: 4px 7px; font-size: 10px; }
+      .map-btn-top { white-space: nowrap; padding: 4px 7px; font-size: 11px; }
+      .day-pill { padding: 4px 7px; font-size: 11px; }
       .icon-toggle { padding: 4px 5px; font-size: 11px; min-width: 28px; min-height: 28px; }
-      .lang-toggle-btn { padding: 4px 6px; font-size: 10px; }
+      .lang-toggle-btn { padding: 4px 6px; font-size: 11px; }
     }
   </style>
 </head>
@@ -1264,15 +1370,6 @@
         <div class="swipe-hint" id="lbl-swipe-hint">← Reddet için sola · İşe al için sağa kaydır →</div>
       </div>
 
-      <div class="sec-title"><span id="lbl-sec-interview">Mülakat & İstihbarat</span><span id="ap-pill">Hak: 2</span></div>
-      <div class="actions-2">
-        <button class="btn btn-blue" onclick="investigate('q1')" id="btn-q1">💬 "Neden ayrıldın?"</button>
-        <button class="btn btn-blue" onclick="investigate('q2')" id="btn-q2">🧠 Teknik / Saha Sorusu</button>
-        <button class="btn btn-purple" onclick="investigate('ref')" id="btn-ref">☎️ Eski Müdürü Ara (-3K ₺)</button>
-        <button class="btn btn-amber" onclick="investigate('social')" id="btn-social">🔍 LinkedIn / X İncele</button>
-      </div>
-      <button class="btn btn-purple btn-sm hidden" id="btn-consultant" onclick="useConsultantBoost()">🎁 Danışman Ara (+1 Hak · Ücretsiz)</button>
-
       <div class="sec-title" style="margin-top:2px;"><span id="lbl-sec-offer">Maaş Teklifi</span><span id="offer-label">Piyasa</span></div>
       <div class="offer-row">
         <button class="offer-btn" id="off-low" onclick="setOffer('low')">📉 %85</button>
@@ -1285,10 +1382,7 @@
     <div class="screen hidden" id="view-team">
       <div id="team-conflict-slot"></div>
       <div id="synergy-slot"></div>
-      <div class="kpi-grid">
-        <div class="kpi-box"><small id="lbl-kpi-rev">Aylık Toplam Gelir (30g)</small><strong id="kpi-rev" style="color:var(--green);">+0 ₺/ay</strong></div>
-        <div class="kpi-box"><small id="lbl-kpi-pay">Aylık Maaş Yükü (30g)</small><strong id="kpi-pay" style="color:var(--amber);">-0 ₺</strong></div>
-      </div>
+      <div class="money-card" id="money-card"></div>
       <div id="team-list" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
@@ -1307,7 +1401,7 @@
 
       <div class="card" id="o3d-inspector">
         <div class="sec-title"><span id="lbl-sec-walk">Canlı 3D Ofis Denetimi</span><span id="o3d-state-tag" class="tag">Hazır</span></div>
-        <div style="font-size:12.5px;color:#334155;line-height:1.45;" id="o3d-info">
+        <div style="font-size:14px;color:#334155;line-height:1.45;" id="o3d-info">
           İK karakterini 3D ofiste yürüt. <b>Kaytaranları</b> (kırmızı ünlem) yakalarsan verim artar!
         </div>
         <div class="inspect-actions hidden" id="o3d-actions">
@@ -1349,7 +1443,7 @@
             <div class="cand-meta" id="boss-rep-meta">Şirket İtibarı: 60%</div>
           </div>
         </div>
-        <div class="syn-box" id="boss-passive-strip" style="padding:8px 10px;font-size:11px;"></div>
+        <div class="syn-box" id="boss-passive-strip" style="padding:8px 10px;font-size:12.5px;"></div>
         <div class="boss-bubble" id="boss-msg"></div>
         <div class="sec-title"><span id="lbl-sec-boss-reply">Yanıtın / Hamlen</span></div>
         <div class="boss-reply-list" id="boss-replies"></div>
@@ -1370,7 +1464,7 @@
       <div class="card">
         <div class="sec-title"><span id="lbl-sec-cur-office">Mevcut Ofis</span><span id="cap-pill">0 / 4 Kişi</span></div>
         <h3 id="off-title" style="font-size:17px;">Kadıköy Apartman Ofisi</h3>
-        <p style="font-size:12.5px;color:var(--muted);" id="off-desc"></p>
+        <p style="font-size:14px;color:var(--muted);" id="off-desc"></p>
         <button class="btn btn-green" id="btn-upgrade" onclick="upgradeOffice()">Ofisi Büyüt</button>
       </div>
       <div class="card">
@@ -1393,6 +1487,18 @@
       </div>
     </div>
 
+    <!-- Questions stay docked above the decision, so they are always in reach -->
+    <div class="ask-dock" id="ask-dock">
+      <div class="sec-title"><span id="lbl-sec-interview">Adaya Sor</span><span id="ap-pill">Hak: 2</span></div>
+      <div class="ask-row">
+        <button class="btn btn-blue" onclick="investigate('q1')" id="btn-q1"><i>💬</i><span id="lbl-q1">Neden ayrıldın?</span></button>
+        <button class="btn btn-blue" onclick="investigate('q2')" id="btn-q2"><i>🧠</i><span id="lbl-q2">Teknik soru</span></button>
+        <button class="btn btn-purple" onclick="investigate('ref')" id="btn-ref"><i>☎️</i><span id="lbl-ref">Eski müdür -3K ₺</span></button>
+        <button class="btn btn-amber" onclick="investigate('social')" id="btn-social"><i>🔍</i><span id="lbl-social">LinkedIn / X</span></button>
+      </div>
+      <button class="btn btn-purple btn-sm hidden" id="btn-consultant" onclick="useConsultantBoost()">🎁 Danışman Ara (+1 Hak · Ücretsiz)</button>
+    </div>
+
     <!-- Bottom Decision Bar -->
     <div class="decision-bar" id="decision-bar">
       <button class="btn btn-red" onclick="decide('reject')"><span id="lbl-btn-reject">❌ Reddet</span><br><small id="lbl-btn-reject-sub" style="font-weight:500;opacity:0.85;">Adayı geç</small></button>
@@ -1400,7 +1506,7 @@
       <button class="btn btn-green" onclick="decide('hire')"><span id="lbl-btn-hire">✅ İşe Al</span><br><small style="font-weight:600;opacity:0.85;" id="hire-cost"></small></button>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status" onclick="dismissToast()"></div>
 
     <!-- Istanbul Map Start Screen (10 Districts) -->
     <div class="map-overlay" id="map-overlay">
@@ -1431,8 +1537,8 @@
         <button class="map-tier-btn" id="mtab-6" onclick="setMapTierFilter(6)">T6 🏆</button>
       </div>
 
-      <div class="map-stage">
-        <svg class="map-svg" viewBox="0 0 440 540" preserveAspectRatio="xMidYMid slice">
+      <div class="map-stage" onclick="tapMap(event)">
+        <svg class="map-svg" viewBox="0 0 440 540" preserveAspectRatio="none">
           <defs>
             <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#38bdf8" />
@@ -1553,7 +1659,6 @@
           <button class="diff-btn" id="diff-hard" onclick="setDifficulty('hard')">🔴 Acımasız</button>
         </div>
         <div class="bs-summary" id="bs-summary">Bir patron seç ve kariyerine başla.</div>
-        <div id="lbl-boss-packs" style="font-size:10px;color:#64748b;text-align:center;font-weight:700;">✨ Fair Model: Ekstra hikâyeli patron paketleri yakında — Token satışı yok!</div>
         <button class="btn btn-green" id="btn-start-boss" onclick="confirmBossSelection()">Bu Patronla Başla →</button>
       </div>
     </div>
@@ -1628,7 +1733,7 @@
     <!-- Branded Launch / Splash Title Screen -->
     <div class="splash-overlay" id="splash-overlay">
       <div class="splash-top">
-        <span class="tag blue" style="font-size:10px;">v1.1 · 3D</span>
+        <span class="tag blue" style="font-size:12px;">v1.1</span>
         <div class="splash-lang-group">
           <button class="splash-lang-pill" id="sp-lang-tr" onclick="setSplashLang('tr')">🇹🇷 TR</button>
           <button class="splash-lang-pill" id="sp-lang-en" onclick="setSplashLang('en')">🇬🇧 EN</button>
@@ -1641,7 +1746,7 @@
           <div class="splash-logo" id="splash-logo">İK <span>Masası</span></div>
           <div class="splash-sub" id="splash-sub">İSTANBUL · YÖNETİM & 3D OFİS</div>
         </div>
-        <p class="splash-tagline" id="splash-tagline">Doğru ekibi kur, yalanları yakala, 10 patronu idare et ve Kadıköy'den Levent Kulesi'ne yüksel.</p>
+        <p class="splash-tagline" id="splash-tagline">İstanbul\'un zorlu bir semtinde küçük bir ofisle başla, doğru insanları seç ve şehrin zirvesine çık.</p>
         <div class="splash-pills">
           <span class="splash-pill" id="sp-pill-1">🏢 10 İstanbul İlçesi</span>
           <span class="splash-pill" id="sp-pill-2">👔 10 Farklı Patron</span>
@@ -1656,7 +1761,7 @@
           <button class="btn btn-amber" id="splash-daily-btn" onclick="splashOpenDaily()">📅 Günün Adayı</button>
           <button class="btn btn-blue hidden" id="splash-new-btn" onclick="splashNewCareer()">🆕 Yeni Kariyer</button>
         </div>
-        <div class="splash-foot">Swoop · Offline 3D · iOS & Android Ready</div>
+        <div class="splash-foot">Swoop Medya</div>
       </div>
     </div>
 
@@ -3334,6 +3439,8 @@
       const remoteSave = p.remote >= 5 ? 900 : p.remote >= 3 ? 350 : 0;
       const bossCostMult = bid === 'kenan' ? 0.82 : 1.0;
       const dailyCost = Math.max(0, Math.round((officeRent + emptyDeskCost + upgMaint + perksCost + trainCost + screenCost + mktCost - remoteSave) * dc.cost * bossCostMult));
+      // The part of dailyCost chosen in Settings (perks, training, screening, marketing)
+      const policyCost = Math.min(dailyCost, Math.round((perksCost + trainCost + screenCost + mktCost) * dc.cost * bossCostMult));
       const netRev = grossRev - dailyCost;
 
       // True daily economic profit (netRev minus prorated daily payroll + tax)
@@ -3420,7 +3527,7 @@
       const churnRate = clamp(dc.churn + ([0, -0.05, 0, 0.06, 0.14][effPricing] || 0), 0.04, 0.45);
       const delayMult = did === 'bagcilar' ? 1.3 : 1.0;
 
-      return { grossRev, revCapped, dailyCost, netRev, realDailyProfit, moraleDelta, strain, burnMor, waitMor, settle, avgBurn, fightRisk, quitRisk, bossDelta, repDelta, extraTokens, churnRate, delayMult };
+      return { grossRev, revCapped, dailyCost, policyCost, netRev, realDailyProfit, moraleDelta, strain, burnMor, waitMor, settle, avgBurn, fightRisk, quitRisk, bossDelta, repDelta, extraTokens, churnRate, delayMult };
     }
 
     let activePolicyCat = 'all';
@@ -3741,8 +3848,13 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.classList.remove('show');
-        setTimeout(showNextToast, 180);
+        toastTimer = setTimeout(showNextToast, 180);
       }, toastQueue.length ? 1900 : 2700);
+    }
+    function dismissToast() {
+      clearTimeout(toastTimer);
+      document.getElementById('toast').classList.remove('show');
+      toastTimer = setTimeout(showNextToast, 180);
     }
     function showToast(text) {
       if (!text) return;
@@ -3962,6 +4074,7 @@
       if (!isInfo) ava.classList.add(isGood ? 'pop-good' : 'wobble-warn');
     }
 
+    const ASK_ICONS = { q1: '💬', q2: '🧠', ref: '☎️', social: '🔍' };
     function renderCandidate() {
       ensureExtras();
       renderConflictCard();
@@ -4007,7 +4120,10 @@
       document.getElementById('clues-log').innerHTML = '';
       document.getElementById('ap-pill').textContent = I18N.t('apPill', { n: state.ap });
       ['q1', 'q2', 'ref', 'social'].forEach(k => {
-        document.getElementById(`btn-${k}`).disabled = !!state.usedClues[k] || state.ap <= 0;
+        const ask = document.getElementById(`btn-${k}`);
+        ask.disabled = !!state.usedClues[k] || state.ap <= 0;
+        ask.classList.toggle('asked', !!state.usedClues[k]);
+        ask.firstElementChild.textContent = state.usedClues[k] ? '✅' : ASK_ICONS[k];
         if (state.usedClues[k]) {
           const clue = c.clues[k];
           const div = document.createElement('div');
@@ -4020,16 +4136,49 @@
       updateHUD();
     }
 
+    // What payday will really take: each salary for the days worked by then, plus tax and profit share
+    function nextPayday() {
+      const days = 30 - ((state.day - 1) % 30);
+      const pay = state.employees.reduce((s, e) => s + Math.round((e.salary / 30) * Math.min(30, (e.daysWorked || 0) + days)), 0);
+      const rate = [0, 0.05, 0.10, 0.15][state.policies.bonusPol || 0] || 0;
+      const profit = (state.monthProfit || 0) + calcDayMetrics().realDailyProfit * days;
+      const share = state.employees.length && rate && profit > 0 ? Math.round(profit * rate) : 0;
+      return { days, total: pay + Math.round(pay * getDiffCfg().taxRate) + share };
+    }
+
+    // One table for the whole month; its last line is the same number as "net" in the Settings tab
+    function renderMoney() {
+      const m = calcDayMetrics(), pay = getPayroll();
+      const wages = Math.round((pay * (1 + getDiffCfg().taxRate)) / 30);
+      const net = m.realDailyProfit * 30;
+      const row = (k, v) => `<div class="money-row"><span>${I18N.t(k)}</span><b>${v < 0 ? '' : '+'}${fmtMoney(v)}</b></div>`;
+      const pd = nextPayday();
+      // Where the budget lands right after payday if every day until then looks like today
+      const left = state.budget + m.netRev * pd.days - pd.total;
+      const notes = [
+        m.revCapped ? I18N.t('monCapped') : '',
+        state.day <= 14 ? I18N.t('monRent') : ''
+      ].filter(Boolean);
+      document.getElementById('money-card').innerHTML =
+        `<div class="sec-title"><span>${I18N.t('monTitle')}</span></div>` +
+        row('monIncome', m.grossRev * 30) +
+        row('monOffice', -(m.dailyCost - m.policyCost) * 30) +
+        (m.policyCost ? row('monPolicy', -m.policyCost * 30) : '') +
+        (pay ? row('monPay', -pay) + row('monTax', pay - wages * 30) : '') +
+        `<div class="money-row net"><span>${I18N.t('monNet')}</span><b class="${net < 0 ? 'neg' : 'pos'}">${net < 0 ? '' : '+'}${fmtMoney(net)}</b></div>` +
+        (pay ? `<div class="money-pay">${I18N.t(left < 0 ? 'monPaydayShort' : 'monPaydayOk', { d: pd.days, sum: fmtMoney(pd.total), left: fmtMoney(Math.abs(left)) })}</div>` : '') +
+        notes.map(n => `<div class="money-note">ℹ️ ${n}</div>`).join('');
+    }
+
     function renderTeam() {
       renderConflictCard();
       const syn = calcSynergy();
       document.getElementById('synergy-slot').innerHTML =
         `<div class="syn-box ${syn.isBad ? 'bad' : ''}">${syn.notes.map(n => `<div>${n}</div>`).join('')}</div>`;
-      document.getElementById('kpi-rev').textContent = `+${fmtMoney(getDailyRev() * 30)}${I18N.t('perMonth')}`;
-      document.getElementById('kpi-pay').textContent = `-${fmtMoney(getPayroll())}`;
+      renderMoney();
       const list = document.getElementById('team-list');
       if (!state.employees.length) {
-        list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">${I18N.t('noTeamYet')}</div>`;
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:14px;">${I18N.t('noTeamYet')}</div>`;
         return;
       }
       const nextUp = nextInLine(), pCost = promoCost();
@@ -4067,7 +4216,7 @@
               ${statPills}
               ${condPills}
             </div>
-            <div style="font-size:11px;font-weight:800;color:${moodColor};">${I18N.t('empMorale', { n: e.mood })}</div>
+            <div style="font-size:12.5px;font-weight:800;color:${moodColor};">${I18N.t('empMorale', { n: e.mood })}</div>
           </div>
           <div class="emp-mood-bar"><i style="width:${clamp(e.mood, 0, 100)}%;background:${moodColor};"></i></div>
           ${histHtml}
@@ -4254,7 +4403,7 @@
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
       });
-      document.getElementById('decision-bar').classList.toggle('hidden', tab !== 'hire');
+      ['ask-dock', 'decision-bar'].forEach(id => document.getElementById(id).classList.toggle('hidden', tab !== 'hire'));
       if (tab === 'team') renderTeam();
       if (tab === 'walk') render3DOffice();
       if (tab === 'policy') renderPolicies();
@@ -4267,6 +4416,17 @@
       selectedMapDistrictId = state.districtId;
       document.getElementById('map-overlay').classList.remove('hidden');
       renderMap(); // after showing: name tags are measured on screen
+    }
+    // A finger covers several districts, so a tap picks the nearest dot instead of needing a direct hit
+    function tapMap(e) {
+      let best = e.detail ? null : e.target.closest('.map-dot'); // keyboard and screen readers have no position
+      let min = 32;
+      if (!best) document.querySelectorAll('#map-pins .map-dot').forEach(dot => {
+        const r = dot.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY);
+        if (d < min) { min = d; best = dot; }
+      });
+      if (best) selectMapDistrict(best.dataset.id);
     }
     function selectMapDistrict(id) {
       selectedMapDistrictId = id;
@@ -4288,6 +4448,16 @@
       }
       playSfx('click');
       renderMap();
+    }
+
+    // The panel under the map keeps its tallest height, so the map does not jump between taps
+    let mapPanelKey = '', mapPanelMax = 0;
+    function steadyMapPanel() {
+      const panel = document.querySelector('.map-bottom');
+      const key = `${innerWidth}x${innerHeight}${I18N.getLang()}`;
+      if (key !== mapPanelKey) { mapPanelKey = key; mapPanelMax = 0; panel.style.minHeight = ''; }
+      const h = panel.offsetHeight;
+      if (h > mapPanelMax) { mapPanelMax = h; panel.style.minHeight = `${h}px`; }
     }
 
     function renderMap() {
@@ -4314,7 +4484,7 @@
         const isNext = d.tier === curMaxTier + 1;
         const cls = `map-dot ${isCurrent ? 'current' : unlocked ? 'unlocked' : (isNext && nextTierReady) ? 'can-unlock' : isNext ? 'next-tier' : ''} ${isSelected ? 'selected' : ''}`;
         const label = (isSelected || isCurrent) ? `<span class="map-dot-tag">${en ? d.en : d.name} · T${d.tier}</span>` : '';
-        return `<button class="${cls}" style="left:${d.x}%;top:${d.y}%;" title="${en ? d.en : d.name} (T${d.tier})" onclick="selectMapDistrict('${d.id}')">${label}</button>`;
+        return `<button class="${cls}" style="left:${d.x}%;top:${d.y}%;" title="${en ? d.en : d.name} (T${d.tier})" data-id="${d.id}">${label}</button>`;
       }).join('');
       // Dots near the edge: slide their name tag back inside the map
       const stage = document.querySelector('.map-stage').getBoundingClientRect();
@@ -4375,11 +4545,12 @@
           ? I18N.t('unlockTierAction', { t: tc.tier })
           : (onlyReserveMissing ? I18N.t('reserveFail') : I18N.t('reqInsufficient'));
       }
+      steadyMapPanel();
     }
 
     // First-career tour: five short stops, shown once
     const TOUR_KEY = 'ik_masasi_tour_v1';
-    const TOUR_STOPS = ['#cand-card', '#view-hire .actions-2', '#decision-bar', '.stats', '#btn-map-top'];
+    const TOUR_STOPS = ['#cand-card', '#ask-dock', '#decision-bar', '.stats', '#btn-map-top'];
     let tourAt = -1;
     function startTour() {
       if (state.day !== 1 || localStorage.getItem(TOUR_KEY)) return;
@@ -4469,19 +4640,16 @@
 
       playSfx(clue && clue.type === 'warn' ? 'warn' : clue && clue.type === 'info' ? 'click' : 'praise');
       save(); renderCandidate();
-      showInterviewTools();
+      showAnswers();
       if (clue) flashCandidateReaction(clue.type);
     }
 
-    // After a question: scroll just enough to see the answers together with the remaining buttons
-    function showInterviewTools() {
+    // After a question: scroll just enough to see the answers above the docked buttons
+    function showAnswers() {
       const view = document.getElementById('view-hire');
-      const cons = document.getElementById('btn-consultant');
-      const last = cons.classList.contains('hidden') ? document.getElementById('btn-social') : cons;
-      const v = view.getBoundingClientRect();
-      // On very short screens the answers win over the buttons
-      const room = document.getElementById('clues-log').getBoundingClientRect().top - v.top - 8;
-      const hidden = Math.min(last.getBoundingClientRect().bottom + 10 - v.bottom, room);
+      const v = view.getBoundingClientRect(), log = document.getElementById('clues-log').getBoundingClientRect();
+      // On very short screens the start of the answers wins over the end
+      const hidden = Math.min(log.bottom + 10 - v.bottom, log.top - v.top - 8);
       if (hidden > 0) view.scrollBy({ top: hidden, behavior: state.reduceMotion ? 'auto' : 'smooth' });
     }
 
