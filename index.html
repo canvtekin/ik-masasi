@@ -1007,6 +1007,19 @@
       display: flex; flex-direction: column; gap: 2px; font-weight: 600;
     }
 
+    /* Swoop studio intro (studio-intro.js); painted navy before any script runs */
+    .studio-intro {
+      position: absolute; inset: 0; z-index: 90;
+      background: #0A2540;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: pointer;
+    }
+    .studio-intro svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ffffff; }
+    .studio-intro .wall { fill: #0A2540; fill-rule: evenodd; }
+    .studio-intro .plug { fill: #0A2540; stroke: #0A2540; stroke-width: 1; }
+    .studio-intro .o { fill: #00C2FF; }
+    .studio-intro .trail { fill: none; stroke: #00C2FF; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+
     /* Branded Launch / Splash Title Screen */
     .splash-overlay {
       position: absolute; inset: 0; z-index: 60;
@@ -1289,7 +1302,7 @@
         <canvas id="office-canvas" width="400" height="360"></canvas>
         <div class="o3d-overlay" id="o3d-overlay"></div>
         <button class="o3d-cam-btn" id="btn-cam-mode" onclick="toggleOfficeCam()">🎥 İzometrik</button>
-        <div class="canvas-hint" id="o3d-hint">Zemine tıkla veya WASD ile yürü · Çalışana dokun</div>
+        <div class="canvas-hint" id="o3d-hint">Yürümek için zemine dokun · Çalışana dokun</div>
       </div>
 
       <div class="card" id="o3d-inspector">
@@ -1609,6 +1622,9 @@
       </div>
     </div>
 
+    <!-- Studio intro: plays once per launch, tap to skip -->
+    <div class="studio-intro" id="studio-intro" role="img" aria-label="Swoop Medya"></div>
+
     <!-- Branded Launch / Splash Title Screen -->
     <div class="splash-overlay" id="splash-overlay">
       <div class="splash-top">
@@ -1677,6 +1693,7 @@
   <script src="./districts.js"></script>
   <script src="./office3d.js"></script>
   <script src="./daily.js"></script>
+  <script src="./studio-intro.js"></script>
   <script>
     const MAX_TIER = 6;
     const STARTER_IDS = ['esenyurt', 'bagcilar', 'sultangazi', 'sultanbeyli'];
@@ -2894,7 +2911,6 @@
 
     let walkLoopId = null;
     let playerPos = { x: 200, y: 332, tx: 200, ty: 332 };
-    let keysDown = {};
     let npcStates = {};
     let selectedNpcIdx = null;
     let floatFx = [];
@@ -3070,27 +3086,15 @@
       walkTick += dt * 60;
       syncNpcs();
 
-      // Player WASD / pointer movement (frame-rate independent)
+      // Player walks to the tapped spot (frame-rate independent)
       const moveSpeed = 158;
-      let mx = 0, my = 0;
-      if (keysDown['ArrowLeft'] || keysDown['a'] || keysDown['A']) mx -= 1;
-      if (keysDown['ArrowRight'] || keysDown['d'] || keysDown['D']) mx += 1;
-      if (keysDown['ArrowUp'] || keysDown['w'] || keysDown['W']) my -= 1;
-      if (keysDown['ArrowDown'] || keysDown['s'] || keysDown['S']) my += 1;
-      if (mx || my) {
-        const len = Math.hypot(mx, my) || 1;
-        playerPos.x = clamp(playerPos.x + (mx / len) * moveSpeed * dt, 22, 378);
-        playerPos.y = clamp(playerPos.y + (my / len) * moveSpeed * dt, 62, 340);
-        playerPos.tx = playerPos.x; playerPos.ty = playerPos.y;
-      } else {
-        const dx = playerPos.tx - playerPos.x;
-        const dy = playerPos.ty - playerPos.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 2) {
-          const step = Math.min(dist, moveSpeed * 1.1 * dt);
-          playerPos.x += (dx / dist) * step;
-          playerPos.y += (dy / dist) * step;
-        }
+      const dx = playerPos.tx - playerPos.x;
+      const dy = playerPos.ty - playerPos.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 2) {
+        const step = Math.min(dist, moveSpeed * 1.1 * dt);
+        playerPos.x += (dx / dist) * step;
+        playerPos.y += (dy / dist) * step;
       }
 
       if (canvasTrauma > 0) canvasTrauma = Math.max(0, canvasTrauma - dt * 2.4);
@@ -3196,9 +3200,6 @@
         selectedNpcIdx = hit;
         updateInspectorUI();
       });
-      window.addEventListener('keydown', (e) => { keysDown[e.key] = true; });
-      window.addEventListener('keyup', (e) => { keysDown[e.key] = false; });
-      window.addEventListener('blur', () => { keysDown = {}; });
     }
 
     function render3DOffice() {
@@ -5382,6 +5383,7 @@
     // Android Hardware Back Button via Capacitor App plugin
     if (window.NativeBridge) {
       window.NativeBridge.bindAndroidBack(() => {
+        if (window.StudioIntro && StudioIntro.finish()) return true;
         if (tourAt >= 0) { endTour(); return true; }
         const daily = document.getElementById('daily-overlay');
         if (daily && daily.classList.contains('show')) { DailyChallenge.close(); return true; }
@@ -5490,6 +5492,8 @@
     }
 
     bootAppUI();
+    if (window.StudioIntro) StudioIntro.play();
+    else document.getElementById('studio-intro').remove();
 
     // Hydrate from Capacitor Preferences on iOS if localStorage was cleared by OS storage pressure
     if (window.NativeBridge && window.NativeBridge.isNative()) {
