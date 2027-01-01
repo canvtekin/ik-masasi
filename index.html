@@ -1413,6 +1413,7 @@
       <div id="team-conflict-slot"></div>
       <div id="synergy-slot"></div>
       <div class="money-card" id="money-card"></div>
+      <button class="btn btn-purple hidden" id="btn-rest" onclick="restTired()"></button>
       <div id="team-list" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
@@ -4408,6 +4409,9 @@
       document.getElementById('synergy-slot').innerHTML =
         `<div class="syn-box ${syn.isBad ? 'bad' : ''}">${syn.notes.map(n => `<div>${n}</div>`).join('')}</div>`;
       renderMoney();
+      const rest = restBatch().length, restBtn = document.getElementById('btn-rest');
+      restBtn.classList.toggle('hidden', rest < 2); // one tired person has the button on their own card
+      restBtn.textContent = I18N.t('restBtn', { n: rest, d: LEAVE_DAYS });
       const list = document.getElementById('team-list');
       if (!state.employees.length) {
         list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:14px;">${I18N.t('noTeamYet')}</div>`;
@@ -5333,15 +5337,34 @@
       }
     }
 
+    function startLeave(e) {
+      e.leaveDays = LEAVE_DAYS; e.lastLeaveDay = state.day;
+      e.mood = clamp(e.mood + 10);
+      addEmpHistory(e, `Gün ${state.day}: İzne çıktı`, `Day ${state.day}: Went on leave`);
+    }
+    // The most tired people who can go now; at most a fifth of the team is away at once
+    function restBatch() {
+      if (state.policies.leave === 0) return [];
+      const room = Math.ceil(state.employees.length / 5) - state.employees.filter(onLeave).length;
+      return state.employees.filter(e => !onLeave(e) && (e.burn || 0) >= 50 && leaveWait(e) === 0)
+        .sort((a, b) => b.burn - a.burn).slice(0, Math.max(0, room));
+    }
+    function restTired() {
+      const batch = restBatch();
+      if (!batch.length) return;
+      batch.forEach(startLeave);
+      feedback('sm', 'praise');
+      showToast(I18N.t('restDone', { n: batch.length, d: LEAVE_DAYS }));
+      updateHUD(); renderTeam(); save();
+    }
+
     function sendOnLeave(e, en) {
       const wait = leaveWait(e);
       const no = (tr, eng) => { playSfx('warn'); showToast(en ? eng : tr); return false; };
       if (onLeave(e)) return no(`${e.name} zaten izinde.`, `${e.name} is already on leave.`);
       if (state.policies.leave === 0) return no('İzin politikan kapalı. Ayar sekmesinden aç.', 'Leave is switched off. Turn it on in the Policy tab.');
       if (wait > 0) return no(`${e.name} izinden yeni döndü (${wait}g bekle).`, `${e.name} just came back (wait ${wait}d).`);
-      e.leaveDays = LEAVE_DAYS; e.lastLeaveDay = state.day;
-      e.mood = clamp(e.mood + 10);
-      addEmpHistory(e, `Gün ${state.day}: İzne çıktı`, `Day ${state.day}: Went on leave`);
+      startLeave(e);
       feedback('sm', 'praise');
       showToast(en ? `🏖️ ${e.name} is off for ${LEAVE_DAYS} days.` : `🏖️ ${e.name} ${LEAVE_DAYS} gün izinde.`);
       return true;
