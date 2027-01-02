@@ -515,6 +515,12 @@
       border-bottom: 1.5px solid #e0f2fe;
       box-shadow: 0 4px 16px rgba(14, 165, 233, 0.12);
     }
+    .map-back {
+      min-height: 44px; padding: 0 14px; border-radius: 14px; cursor: pointer;
+      border: 1.5px solid #bae6fd; background: #f0f9ff; color: #0369a1;
+      font-size: 13px; font-weight: 900; white-space: nowrap;
+    }
+    .map-back:active { transform: translateY(1px); }
     .token-pill {
       display: inline-flex; align-items: center; gap: 5px;
       font-size: 13px; font-weight: 900; color: #92400e;
@@ -1647,7 +1653,7 @@
           </div>
         </div>
         <div class="brand-row sub">
-          <span class="office-sub" id="map-sub">Ofis aç, token topla, şehri yönet</span>
+          <button class="map-back" id="btn-map-back" onclick="playSfx('click');closeMap()">← Ofise dön</button>
           <div class="head-actions">
             <button class="map-btn-top" id="btn-map-daily" onclick="DailyChallenge.open()">📅 Günlük</button>
             <button class="map-btn-top" id="btn-map-boss" onclick="openBossSelect()" title="Patron Seç / Yeni Dönem">👔 Patron</button>
@@ -4991,6 +4997,12 @@
       document.getElementById('map-overlay').classList.remove('hidden');
       renderMap(); // after showing: name tags are measured on screen
     }
+    // Leaving the map always leads to the office you already have
+    function closeMap() {
+      document.getElementById('map-overlay').classList.add('hidden');
+      renderCandidate();
+      startTour();
+    }
     // A finger covers several districts, so a tap picks the nearest dot instead of needing a direct hit
     function tapMap(e) {
       let best = e.detail ? null : e.target.closest('.map-dot'); // keyboard and screen readers have no position
@@ -5303,12 +5315,7 @@
 
     function handleMapAction() {
       const ev = evalDistrictMove(selectedMapDistrictId);
-      if (ev.mode === 'current') {
-        document.getElementById('map-overlay').classList.add('hidden');
-        renderCandidate();
-        startTour();
-        return;
-      }
+      if (ev.mode === 'current') { closeMap(); return; }
       if (ev.canMove && executeDistrictMove(selectedMapDistrictId)) {
         document.getElementById('map-overlay').classList.add('hidden');
         renderCandidate();
@@ -6364,7 +6371,7 @@
         const promo = document.getElementById('promo-overlay');
         if (promo && promo.classList.contains('show')) { return true; } // keep player on mandatory final choice
         const map = document.getElementById('map-overlay');
-        if (map && !map.classList.contains('hidden')) { map.classList.add('hidden'); return true; }
+        if (map && !map.classList.contains('hidden')) { closeMap(); return true; }
         return false;
       });
     }

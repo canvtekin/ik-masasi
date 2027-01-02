@@ -7,7 +7,7 @@
       brandHtml: 'İK <span>Masası</span>',
       brandMapHtml: 'İK <span>Masası</span> · İstanbul',
       brandBossHtml: 'İK <span>Masası</span> · Patronunu Seç',
-      mapSub: 'Ofis aç, token topla, şehri yönet',
+      mapBack: '← Ofise dön',
       bossSelectSub: '10 farklı patron, 39 İstanbul ilçesi, her birinin tarzı ve torpil baskısı farklı!',
       btnMap: '🗺️ Harita',
       btnDaily: '📅 Günlük',
@@ -356,7 +356,7 @@
       brandHtml: 'HR <span>Desk</span>',
       brandMapHtml: 'HR <span>Desk</span> · Istanbul',
       brandBossHtml: 'HR <span>Desk</span> · Pick Your Boss',
-      mapSub: 'Unlock offices, earn tokens, conquer the city',
+      mapBack: '← Back to office',
       bossSelectSub: '10 distinct bosses, 39 Istanbul districts — each with unique perks & nepotism pressure!',
       btnMap: '🗺️ Map',
       btnDaily: '📅 Daily',
@@ -1237,7 +1237,7 @@
     setHtml('brand-main', 'brandHtml');
     setHtml('brand-map', 'brandMapHtml');
     setHtml('brand-boss', 'brandBossHtml');
-    setTxt('map-sub', 'mapSub');
+    setTxt('btn-map-back', 'mapBack');
     setTxt('boss-select-sub', 'bossSelectSub');
     setTxt('btn-map-top', 'btnMap');
     setTxt('btn-map-daily', 'btnDaily');
