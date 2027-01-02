@@ -7,7 +7,7 @@ fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(path.join(www, 'vendor'), { recursive: true });
 fs.mkdirSync(path.join(www, 'assets'), { recursive: true });
 
-for (const file of ['index.html', 'i18n.js', 'districts.js', 'office3d.js', 'native-bridge.js', 'daily.js', 'studio-intro.js']) {
+for (const file of ['index.html', 'i18n.js', 'districts.js', 'office3d.js', 'native-bridge.js', 'daily.js', 'events.js', 'profile.js', 'studio-intro.js']) {
   const src = path.join(root, file);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, file));
 }

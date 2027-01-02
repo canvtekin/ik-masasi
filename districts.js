@@ -121,7 +121,7 @@
     const tc = getTierCfg(d.tier);
     const en = lang === 'en';
     const revCapTxt = tc.revCap
-      ? (en ? `Cap ${(tc.revCap / 1000).toFixed(tc.revCap % 1000 ? 1 : 0)}K/d` : `Tavan ${(tc.revCap / 1000).toFixed(tc.revCap % 1000 ? 1 : 0)}K/g`)
+      ? (en ? `Cap ${(tc.revCap / 1000).toFixed(tc.revCap % 1000 ? 1 : 0)}K/day` : `Tavan ${(tc.revCap / 1000).toFixed(tc.revCap % 1000 ? 1 : 0)}K/gün`)
       : (en ? 'No rev cap' : 'Gelir tavanı yok');
     return {
       id: d.id,

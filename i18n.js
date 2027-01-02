@@ -27,6 +27,39 @@
       splashTitle: 'İK <span>Masası</span>',
       splashSub: 'İSTANBUL · YÖNETİM & 3D OFİS',
       splashTagline: 'İstanbul\'un zorlu bir semtinde küçük bir ofisle başla, doğru insanları seç ve şehrin zirvesine çık.',
+      close: 'Kapat', ok: 'Anladım',
+      evLater: 'Sonra karar vereceğim',
+      soonDay: '{d} gün sonra {name}',
+      jobNew: 'Yeni iş:', jobActive: 'Süren işler', jobLeft: '{d} gün kaldı', jobDays: '{d} gün sürer', jobOdds: '%{c} şans',
+      jobText: 'Müşteri bu iş için birini istiyor. Kimi verirsin? Verimi yüksek olan ve bu işin mesleğinden gelen daha şanslı. Masasındaki işi de sürer ama biraz yorulur. Olmazsa 2 itibar gider.',
+      jobFull: 'Şu an yeni iş alamazsın, önce süren iş bitsin.', jobNobody: 'Şu an verebileceğin kimse yok. Yeni gelenler 3. günden sonra iş alabilir.',
+      jobGiven: '📋 {name} işe başladı, {d} gün sürecek.', jobPass: 'Bu işi alma',
+      jobOnJob: '{name} şu an bir müşteri işinde, bitince izne çıkabilir.',
+      gate_cash: 'Taşınma ücreti', gate_reserve: 'Kasada kalacak', gate_tokens: 'Token', gate_staff: '{s}+ gün çalışan', gate_rep: 'İtibar', gate_morale: 'Takım %{m} üstü', gate_profit: 'Günlük kâr',
+      gateDays: '{n} / 5 gün', gateHelp: 'Bunlar ne?', gateCount: '{n}/7 şart tamam · Listeyi gör', gateTitle: 'T{t} ofisin şartları',
+      gateWhy_cash: 'Yeni ofise geçerken bir kez ödersin.',
+      gateWhy_reserve: 'Ücreti ve birikmiş maaşları ödedikten sonra kasanda kalması gereken en az para. Taşındığın gün batmayasın diye.',
+      gateWhy_tokens: 'Taşınırken harcanır. Görev, müşteri işi, eğitim ve yıldız çalışanlardan gelir.',
+      gateWhy_staff: 'En az {n} kişi {s} gün veya daha uzun süredir yanında çalışıyor olmalı.',
+      gateWhy_rep: 'Şirketin itibarı. Reklam, iyi kararlar ve özel günler yükseltir.',
+      gateWhy_morale: 'Takım göstergesi 5 gün üst üste %{m} veya üstünde kalmalı. Altına düşerse sayaç sıfırlanır.',
+      gateWhy_profit: 'Son 7 günün ortalama kârı, maaşlar düşülmüş halde.',
+      infoTitle_budget: '💰 Bütçen', infoTitle_boss: '👔 Patron', infoTitle_team: '⚡ Takım', infoTitle_tokens: '🪙 Token',
+      infoBudget: 'Şirketin kasasındaki bütün para. Sıfıra inerse oyun biter.',
+      infoReserveTitle: 'Rezerv ne demek?',
+      infoReserve: 'Ayrı bir kasa değil, bütçenin taşınırken <b>dokunamadığın</b> kısmı. Sıradaki ofis için: ücret {cost} + birikmiş maaş {owed} + rezerv {res} = <b>{sum}</b>. Sende {have} var.',
+      infoBoss: 'Patronun sana güveni. Sıfıra inerse kovulursun. Bu gidişle yarın <b>{v}</b>. Patron sekmesindeki cevaplar, biten müşteri işleri ve acil pozisyonu doldurmak yükseltir; boş masa varken üst üste gün geçmek düşürür.',
+      infoTeam: 'Ekibin morali. Sıfıra inerse herkes istifa eder. Bu gidişle yarın <b>{v}</b>. Yorulanı izne göndermek, sırası geleni terfi ettirmek ve özel günleri kutlamak yükseltir.',
+      infoTeamGate: 'Sıradaki ofis için 5 gün üst üste %{m} veya üstü gerekiyor: <b>{n}/5 gün</b> oldu.',
+      infoTokens: 'Terfi vermek, ofis yükseltmek ve taşınmak için harcanır. Hedefler, müşteri işleri, yakaladığın yalanlar, eğitim ve yıldız çalışanlar kazandırır.',
+      infoTokensGate: 'Sıradaki ofis <b>{n} token</b> istiyor. Hepsini terfiye harcama.',
+      hrTitle: 'Karakterini yarat', hrName: 'Adın', hrYou: 'Sen', hrEdit: 'Düzenle', hrRandom: '🎲 Rastgele', hrSave: 'Kaydet', hrGo: 'Devam →',
+      hrSkin: 'Ten', hrHair: 'Saç', hrHairColor: 'Saç rengi', hrOutfit: 'Kıyafet', hrExtra: 'Aksesuar',
+      hr_short: 'Kısa', hr_long: 'Uzun', hr_bun: 'Topuz', hr_curly: 'Kıvırcık', hr_scarf: 'Başörtüsü', hr_bald: 'Saçsız',
+      hr_none: 'Yok', hr_glasses: 'Gözlük', hr_beard: 'Sakal', hr_both: 'Gözlük + sakal',
+      secDecor: '🎨 Dekorasyon', decorNote: 'Sadece görünüş, oyunu etkilemez. Aldıkların yeni kariyerde de senin.',
+      decor_wall: 'Duvar', decor_floor: 'Zemin', decor_rug: 'Halı', decor_desk: 'Masa', decor_sign: 'Tabela', decor_corner: 'Köşe', decor_pet: 'Hayvan',
+      decorOn: '✓ Kullanılıyor', decorUse: 'Senin, kullan', decorAsk: '{c} · Almak için tekrar dokun', decorBought: '🎨 {name} alındı, 3D Ofis\'te görebilirsin.',
       splashStart: '🚀 Kariyere Başla →',
       splashContinue: '▶️ Devam Et · Gün {d} ({short})',
       splashDaily: '📅 Günün Adayı',
@@ -131,7 +164,7 @@
       tsTitle: 'T{t} ofis: {n}/7 şart',
       tsNext: 'Sıradaki:',
       tsReady: 'Hazır, taşınabilirsin!',
-      tsStaff: 'kişi (12+ gün)',
+      tsStaff: 'kişi ({d}+ gün)',
       tsRep: 'İtibar',
       tsReserve: 'Yedek para',
       tsMorale: '{n}/5 gün %{m}+ moral',
@@ -166,7 +199,7 @@
       tour3Title: 'Sonra karar ver',
       tour3Text: 'Her karar bir gün geçirir. Boş masan varken üst üste gün geçersen patron kızar.',
       tour4Title: 'Bu göstergeleri koru',
-      tour4Text: 'Bütçe, patron veya takım 0 olursa oyun biter. Maaşlar 30 günde bir ödenir.',
+      tour4Text: 'Bütçe, patron veya takım 0 olursa oyun biter. Maaşlar 30 günde bir ödenir. Bir göstergeye dokununca ne olduğu açılır.',
       tour5Title: 'Hedef: daha iyi bir semt',
       tour5Text: 'Haritada bir semte dokun, taşınma şartlarını gör. Yeşil olanlar tamam demek.',
       btnHire: '✅ İşe Al',
@@ -206,9 +239,9 @@
       restBtn: '🏖️ En yorgun {n} kişiyi izne gönder ({d} gün)',
       restDone: '🏖️ {n} kişi {d} gün izinde.',
       empBurn: 'Tükenme {n}%',
-      empOnLeave: 'İzinde ({d}g)',
-      empPromoteIn: '🏅 Terfi: {d}g sonra',
-      empLeaveIn: '🏖️ İzin: {d}g sonra',
+      empOnLeave: 'İzinde ({d} gün)',
+      empPromoteIn: '🏅 Terfi: {d} gün sonra',
+      empLeaveIn: '🏖️ İzin: {d} gün sonra',
       empTop: '🏅 En üst seviye',
       fcWhy: 'Morali düşüren:',
       fcBurn: 'Tükenme {n}',
@@ -247,7 +280,7 @@
       btnWarnConfSub: 'Sert tutum',
       btnIgnore: '🙈 Boşver',
       btnIgnoreSub: 'Müdahale yok',
-      contractPrefix: '📜 <b>Hedef:</b> {label} ({left}g kaldı)',
+      contractPrefix: '📜 <b>Hedef:</b> {label} ({left} gün kaldı)',
       walkHeader: '{short} · Lv.{lv} 3D Ofis',
       walkAllWorking: '✅ Herkes çalışıyor',
       walkSlackers: '🚨 {n} kişi kaytarıyor!',
@@ -286,6 +319,39 @@
       goTeam: 'Ekip toplu istifa etti. {d}. güne kadar dayandın.'
     },
     en: {
+      close: 'Close', ok: 'Got it',
+      evLater: 'I will decide later',
+      soonDay: '{name} in {d} days',
+      jobNew: 'New job:', jobActive: 'Running jobs', jobLeft: '{d} days left', jobDays: 'takes {d} days', jobOdds: '{c}% chance',
+      jobText: 'A client needs someone for this job. Who do you send? High output and the right profession raise the odds. They keep up their desk work but get a little tired. If it fails you lose 2 rep.',
+      jobFull: 'You cannot take a new job until the running one is done.', jobNobody: 'Nobody is free right now. New hires can take jobs after day 3.',
+      jobGiven: '📋 {name} started the job. It takes {d} days.', jobPass: 'Skip this job',
+      jobOnJob: '{name} is on a client job and can go on leave when it is done.',
+      gate_cash: 'Moving cost', gate_reserve: 'Left in the till', gate_tokens: 'Tokens', gate_staff: 'Staff {s}+ days', gate_rep: 'Reputation', gate_morale: 'Team over {m}%', gate_profit: 'Daily profit',
+      gateDays: '{n} / 5 days', gateHelp: 'What are these?', gateCount: '{n}/7 done · See the list', gateTitle: 'T{t} office: conditions',
+      gateWhy_cash: 'Paid once when you move.',
+      gateWhy_reserve: 'The least money that must remain after the moving cost and the wages earned so far, so the move does not ruin you.',
+      gateWhy_tokens: 'Spent when you move. Goals, client jobs, training and star employees bring them in.',
+      gateWhy_staff: 'At least {n} people must have worked for you for {s} days or more.',
+      gateWhy_rep: 'The name of your company. Advertising, good choices and special days raise it.',
+      gateWhy_morale: 'The Team bar must stay at {m}% or more for 5 days in a row. One day below resets the count.',
+      gateWhy_profit: 'Average profit of the last 7 days, wages already taken off.',
+      infoTitle_budget: '💰 Your budget', infoTitle_boss: '👔 Boss', infoTitle_team: '⚡ Team', infoTitle_tokens: '🪙 Tokens',
+      infoBudget: 'All the money in the company till. If it hits zero, the game ends.',
+      infoReserveTitle: 'What is the reserve?',
+      infoReserve: 'Not a second till: it is the part of the budget you <b>cannot touch</b> when you move. For the next office: cost {cost} + wages owed {owed} + reserve {res} = <b>{sum}</b>. You have {have}.',
+      infoBoss: 'How much the boss trusts you. At zero you are fired. At this pace tomorrow: <b>{v}</b>. Replies in the Boss tab, finished client jobs and filling the urgent role raise it; skipping days with empty desks lowers it.',
+      infoTeam: 'The mood of your team. At zero everybody quits. At this pace tomorrow: <b>{v}</b>. Sending tired people on leave, promoting whoever is next and celebrating special days raise it.',
+      infoTeamGate: 'The next office needs {m}% or more for 5 days in a row: <b>{n}/5 days</b> so far.',
+      infoTokens: 'Spent on promotions, office upgrades and moving. Goals, client jobs, caught lies, training and star employees bring them in.',
+      infoTokensGate: 'The next office costs <b>{n} tokens</b>. Do not spend them all on promotions.',
+      hrTitle: 'Create your character', hrName: 'Your name', hrYou: 'You', hrEdit: 'Edit', hrRandom: '🎲 Random', hrSave: 'Save', hrGo: 'Continue →',
+      hrSkin: 'Skin', hrHair: 'Hair', hrHairColor: 'Hair colour', hrOutfit: 'Outfit', hrExtra: 'Extras',
+      hr_short: 'Short', hr_long: 'Long', hr_bun: 'Bun', hr_curly: 'Curly', hr_scarf: 'Headscarf', hr_bald: 'No hair',
+      hr_none: 'None', hr_glasses: 'Glasses', hr_beard: 'Beard', hr_both: 'Glasses + beard',
+      secDecor: '🎨 Decoration', decorNote: 'Looks only, it does not change the game. What you buy stays yours in new careers.',
+      decor_wall: 'Walls', decor_floor: 'Floor', decor_rug: 'Rug', decor_desk: 'Desks', decor_sign: 'Sign', decor_corner: 'Corner', decor_pet: 'Pet',
+      decorOn: '✓ In use', decorUse: 'Yours, use it', decorAsk: '{c} · Tap again to buy', decorBought: '🎨 Bought: {name}. See it in the 3D Office.',
       appTitle: 'HR Desk · Istanbul',
       brandHtml: 'HR <span>Desk</span>',
       brandMapHtml: 'HR <span>Desk</span> · Istanbul',
@@ -376,7 +442,7 @@
       btnCamFollow: '🎥 Follow Cam',
       secForecast: 'Live Forecast',
       fcNet: 'Net/mo',
-      fcMorale: 'Morale/d',
+      fcMorale: 'Morale/day',
       fcFight: 'Drama %',
       fcQuit: 'Quit %',
       secBossReply: 'Your Response',
@@ -414,7 +480,7 @@
       tsTitle: 'T{t} office: {n}/7 done',
       tsNext: 'Next:',
       tsReady: 'Ready to move!',
-      tsStaff: 'staff (12+ days)',
+      tsStaff: 'staff ({d}+ days)',
       tsRep: 'Rep',
       tsReserve: 'Cash reserve',
       tsMorale: '{n}/5 days at {m}%+ morale',
@@ -449,7 +515,7 @@
       tour3Title: 'Then decide',
       tour3Text: 'Every decision passes a day. Skipping days in a row with empty desks makes the boss angry.',
       tour4Title: 'Protect these',
-      tour4Text: 'If budget, boss or team hits 0, the game ends. Salaries are paid every 30 days.',
+      tour4Text: 'If budget, boss or team hits 0, the game ends. Salaries are paid every 30 days. Tap any of them to see what is behind it.',
       tour5Title: 'Goal: a better district',
       tour5Text: 'Tap a district on the map to see what moving takes. Green means that part is done.',
       btnHire: '✅ Hire',
@@ -466,7 +532,7 @@
       bsCash: 'Cash',
       gameOverTitle: 'Company Shut Down',
       btnRestart: 'Start New Career 🔁',
-      dayPill: 'Pay in {d}d',
+      dayPill: 'Pay in {d} days',
       capPill: '{cur} / {cap} Staff',
       tokensWord: 'Tokens',
       openLabel: '● Open',
@@ -489,9 +555,9 @@
       restBtn: '🏖️ Send the {n} most tired on leave ({d} days)',
       restDone: '🏖️ {n} people are off for {d} days.',
       empBurn: 'Burnout {n}%',
-      empOnLeave: 'On leave ({d}d)',
-      empPromoteIn: '🏅 Promote in {d}d',
-      empLeaveIn: '🏖️ Leave in {d}d',
+      empOnLeave: 'On leave ({d} days)',
+      empPromoteIn: '🏅 Promote in {d} days',
+      empLeaveIn: '🏖️ Leave in {d} days',
       empTop: '🏅 Top level',
       fcWhy: 'Pulling morale down:',
       fcBurn: 'Burnout {n}',
@@ -530,7 +596,7 @@
       btnWarnConfSub: 'Strict stance',
       btnIgnore: '🙈 Ignore',
       btnIgnoreSub: 'Stay out',
-      contractPrefix: '📜 <b>Goal:</b> {label} ({left}d left)',
+      contractPrefix: '📜 <b>Goal:</b> {label} ({left} days left)',
       walkHeader: '{short} · Lv.{lv} 3D Office',
       walkAllWorking: '✅ Everyone is working',
       walkSlackers: '🚨 {n} slacking off!',
@@ -638,15 +704,15 @@
       labels: { 0: '0 days', 1: '1 day', 2: '2 days', 3: '3 days', 4: '4 days', 5: 'Full Remote' },
       desc: (v) => v === 0 ? '<b class="pos">Boss +2, Revenue +6%</b> · <b class="neg">Morale -4%</b>'
         : v <= 2 ? '<b class="pos">Balanced output</b> · Standard office costs'
-        : v <= 4 ? '<b class="pos">Morale +2%, Costs -350 ₺/d</b> · <b class="neg">Boss -1</b>'
-        : '<b class="pos">Morale +4%, Costs -900 ₺/d</b> · <b class="neg">Revenue -12%, Boss -3</b>'
+        : v <= 4 ? '<b class="pos">Morale +2%, Costs -350 ₺/day</b> · <b class="neg">Boss -1</b>'
+        : '<b class="pos">Morale +4%, Costs -900 ₺/day</b> · <b class="neg">Revenue -12%, Boss -3</b>'
     },
     perks: {
       name: '☕ Food & Office Perks',
       labels: { 1: 'Basic', 2: 'Standard', 3: 'Premium' },
       desc: (v) => v === 1 ? '<b class="pos">Cost 0 ₺</b> · <b class="neg">Morale -3%, Rep -1</b>'
-        : v === 2 ? '<b class="pos">Morale +1%</b> · <b class="neg">-120 ₺ × staff × tier/d</b>'
-        : '<b class="pos">Morale +4%, Rep +1</b> · <b class="neg">-350 ₺ × staff × tier/d</b>'
+        : v === 2 ? '<b class="pos">Morale +1%</b> · <b class="neg">-120 ₺ × staff × tier/day</b>'
+        : '<b class="pos">Morale +4%, Rep +1</b> · <b class="neg">-350 ₺ × staff × tier/day</b>'
     },
     dressCode: {
       name: '👔 Culture & Dress Code',
@@ -682,23 +748,23 @@
       name: '📣 Employer Brand & Ads',
       labels: { 0: 'Off', 1: 'Local', 2: 'Digital', 3: 'Aggressive' },
       desc: (v) => v === 0 ? '<b class="pos">Cost 0 ₺</b> · <b class="neg">High pricing halved</b>'
-        : v === 1 ? '<b class="pos">Rep +0.5/d, Stars +1%</b> · <b class="neg">Scaled ad spend</b>'
-        : v === 2 ? '<b class="pos">Rep +1/d, Stars +2%</b> · <b class="neg">Medium ad spend</b>'
-        : '<b class="pos">Rep +1.5/d, Stars +3%</b> · <b class="neg">Heavy ad spend</b>'
+        : v === 1 ? '<b class="pos">Rep +0.5/day, Stars +1%</b> · <b class="neg">Scaled ad spend</b>'
+        : v === 2 ? '<b class="pos">Rep +1/day, Stars +2%</b> · <b class="neg">Medium ad spend</b>'
+        : '<b class="pos">Rep +1.5/day, Stars +3%</b> · <b class="neg">Heavy ad spend</b>'
     },
     training: {
       name: '📚 Learning & Training',
       labels: { 0: 'Off', 1: 'Basic', 2: 'High' },
       desc: (v) => v === 0 ? '<b class="pos">Cost 0 ₺</b> · No extra Tokens'
-        : v === 1 ? '<b class="pos">+1 🪙/2d (2+ staff)</b> · <b class="neg">-600 ₺ × tier/d</b>'
-        : '<b class="pos">+1 🪙/d (2+ staff), Rep +1</b> · <b class="neg">-1.6K ₺ × tier/d</b>'
+        : v === 1 ? '<b class="pos">+1 🪙/2 days (2+ staff)</b> · <b class="neg">-600 ₺ × tier/day</b>'
+        : '<b class="pos">+1 🪙/day (2+ staff), Rep +1</b> · <b class="neg">-1.6K ₺ × tier/day</b>'
     },
     screening: {
       name: '🔍 Hiring Screening',
       labels: { 1: 'Fast (1 Act)', 2: 'Balanced (2)', 3: 'Strict (3)' },
       desc: (v) => v === 1 ? '<b class="pos">Cost 0 ₺</b> · <b class="neg">Only 1 intel action per interview</b>'
-        : v === 2 ? '2 intel actions · <b class="neg">-400 ₺ × tier/d</b>'
-        : '<b class="pos">3 intel actions!</b> · <b class="neg">-1.2K ₺ × tier/d</b>'
+        : v === 2 ? '2 intel actions · <b class="neg">-400 ₺ × tier/day</b>'
+        : '<b class="pos">3 intel actions!</b> · <b class="neg">-1.2K ₺ × tier/day</b>'
     },
     micromanage: {
       name: '👁️ Management Style',
@@ -891,9 +957,12 @@
     'Takım moralini %78 yap': 'Reach 78% team morale',
     'Patron memnuniyetini %78 yap': 'Reach 78% boss approval',
     'Şirket itibarını %72 yap': 'Reach 72% company reputation',
-    'Takım moralini yüksek tut (3g · 2+ kişi)': 'Keep team morale high (3d · 2+ staff)',
-    'Patron memnuniyetini %76 tut (3g · 2+ kişi)': 'Keep boss approval at 76% (3d · 2+ staff)',
-    'Şirket itibarını yükselt (3g · 2+ kişi)': 'Raise company reputation (3d · 2+ staff)'
+    'Takım moralini yüksek tut (3g · 2+ kişi)': 'Keep team morale high (3 days · 2+ staff)',
+    'Takım moralini yüksek tut (3 gün · 2+ kişi)': 'Keep team morale high (3 days · 2+ staff)',
+    'Patron memnuniyetini %76 tut (3g · 2+ kişi)': 'Keep boss approval at 76% (3 days · 2+ staff)',
+    'Patron memnuniyetini %76 tut (3 gün · 2+ kişi)': 'Keep boss approval at 76% (3 days · 2+ staff)',
+    'Şirket itibarını yükselt (3g · 2+ kişi)': 'Raise company reputation (3 days · 2+ staff)',
+    'Şirket itibarını yükselt (3 gün · 2+ kişi)': 'Raise company reputation (3 days · 2+ staff)'
   };
 
   const BOSS_CHAT_EN = {
@@ -1240,6 +1309,7 @@
     setTxt('btn-boss-party', 'btnBossParty');
     setTxt('lbl-sec-cur-office', 'secCurOffice');
     setTxt('lbl-sec-upgrades', 'secUpgrades');
+    setTxt('lbl-sec-decor', 'secDecor');
     setTxt('lbl-sec-records', 'secRecords');
     setTxt('lbl-rec-days', 'recDays');
     setTxt('lbl-rec-hf', 'recHF');

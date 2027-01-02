@@ -165,7 +165,7 @@
     .stat-val.ok { color: #059669; }
     .stat-val.mid { color: #d97706; }
     .stat-meter {
-      height: 5px; border-radius: 999px; background: #e9eef5;
+      display: block; height: 5px; border-radius: 999px; background: #e9eef5;
       margin: 4px 4px 0; overflow: hidden;
     }
     .stat-meter > i {
@@ -605,6 +605,63 @@
       background: linear-gradient(90deg, #ffe4e6, #fff1f2);
       border-color: #fda4af; color: #9f1239;
     }
+    /* Player portrait, event pop-up, jobs, info pop-up, decoration */
+    button.stat { font: inherit; color: inherit; cursor: pointer; min-width: 0; width: 100%; }
+    button.stat .stat-label { white-space: nowrap; }
+    button.stat .stat-label::after { content: " ›"; color: #94a3b8; }
+    .hr-face { display: inline-block; border-radius: 999px; background: #fde9c8; border: 1.5px solid #f2cf8f; overflow: hidden; flex-shrink: 0; padding: 0; line-height: 0; cursor: pointer; }
+    .hr-face svg { width: 100%; height: 100%; display: block; }
+    #hr-chip { width: 30px; height: 30px; position: relative; }
+    .brand-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .modal.scroll { max-height: 100%; overflow-y: auto; }
+    .ev-tag { align-self: center; }
+    .choice-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 12px; font-size: 15px; line-height: 1.25; }
+    .choice-btn small { font-size: 12.5px; font-weight: 700; opacity: 0.9; line-height: 1.35; }
+    .text-btn { background: none; border: none; font: inherit; font-size: 13px; font-weight: 800; color: #64748b; min-height: 44px; cursor: pointer; text-decoration: underline; }
+    .job-strip {
+      width: 100%; min-height: 44px; text-align: left; cursor: pointer; font: inherit;
+      background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 14px; padding: 7px 12px;
+      font-size: 13px; font-weight: 700; color: #7c2d12; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .job-strip em { font-style: normal; font-weight: 900; color: #c2410c; white-space: nowrap; }
+    .job-strip.busy { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+    .job-facts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .info-body { text-align: left; display: flex; flex-direction: column; gap: 9px; font-size: 14px; font-weight: 600; color: #475569; line-height: 1.45; }
+    .info-body .big { font-size: 26px; font-weight: 900; color: #16243d; text-align: center; }
+    .info-body b { color: #16243d; }
+    .info-body .money-card { box-shadow: none; }
+    .info-note { background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 14px; padding: 10px 12px; }
+    .req-list { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .req-list > * { min-width: 0; text-align: left; font: inherit; border-radius: 10px; padding: 4px 8px; border: 1px solid #fda4af; background: #fff1f2; color: #9f1239; cursor: pointer; min-height: 38px; }
+    .req-list > .ok { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .req-list > .help { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 900; text-align: center; }
+    .req-list > .help span + span { display: none; }
+    .req-list small { display: block; font-size: 11px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req-list b { display: block; font-size: 12.5px; font-weight: 900; line-height: 1.25; white-space: nowrap; }
+    .hr-preview { width: 112px; height: 112px; align-self: center; cursor: default; }
+    .hr-name { width: 100%; min-height: 46px; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 8px 12px; font: inherit; font-size: 17px; font-weight: 800; text-align: center; color: #16243d; background: #f8fafc; -webkit-user-select: text; user-select: text; }
+    .hr-name:focus { outline: 2px solid #0ea5e9; }
+    .hr-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hr-row > span { font-size: 13px; font-weight: 800; color: #475569; }
+    .hr-opts { display: flex; gap: 4px; align-items: center; }
+    .hr-dot { width: 32px; height: 40px; border: none; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+    .hr-dot i { width: 26px; height: 26px; border-radius: 99px; border: 2px solid #ffffff; box-shadow: 0 0 0 1.5px #cbd5e1; }
+    .hr-dot.on i { box-shadow: 0 0 0 3px #0ea5e9; }
+    .hr-step { min-width: 44px; min-height: 40px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #ffffff; font-size: 15px; font-weight: 900; color: #16243d; cursor: pointer; }
+    .hr-val { min-width: 92px; text-align: center; font-size: 13.5px; font-weight: 800; color: #16243d; }
+    .me-row { display: flex; align-items: center; gap: 12px; }
+    .me-row .hr-face { width: 58px; height: 58px; }
+    .decor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .decor-btn { min-height: 52px; border-radius: 14px; border: 1.5px solid #e2e8f0; background: #f8fafc; font: inherit; font-size: 13.5px; font-weight: 800; color: #16243d; cursor: pointer; padding: 6px 8px; }
+    .decor-btn small { display: block; font-size: 12px; font-weight: 700; color: #64748b; margin-top: 1px; }
+    .decor-btn.on { border-color: #10b981; background: #ecfdf5; }
+    .decor-btn.on small { color: #047857; }
+    .decor-btn.ask { border-color: #f59e0b; background: #fffbeb; }
+    .decor-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .slot-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+    .slot-bar::-webkit-scrollbar { display: none; }
+    .slot-bar button { flex-shrink: 0; min-height: 44px; }
+    .news-bar small { display: block; font-size: 12px; font-weight: 800; color: #b45309; }
     .contract-strip {
       background: linear-gradient(90deg, #d1fae5, #ecfdf5);
       border: 1.5px solid #6ee7b7;
@@ -1286,10 +1343,12 @@
       #cand-card .radar-box { padding: 4px 5px; }
       .radar-top { font-size: 11px; letter-spacing: -0.03em; white-space: nowrap; }
     }
+    @media (max-width: 345px) { #hr-chip { display: none; } button.stat .stat-label::after { content: none; } .hr-dot { width: 29px; } }
     @media (max-width: 350px) { .map-tier-btn { padding: 4px 6px; min-width: 36px; } }
     /* Most phones: the candidate comes first, goal and news move below the card */
     @media (max-height: 900px) {
-      #contract-strip, .news-bar, #tier-strip { order: 2; }
+      #contract-strip, .news-bar, #tier-strip, #job-slot { order: 2; }
+      #job-slot.first { order: 0; }
       #cand-card ~ * { order: 1; }
     }
     /* Small phones: a tighter candidate card that fits above the questions */
@@ -1320,6 +1379,13 @@
       .screen { padding-top: 8px; gap: 8px; }
     }
     @media (max-height: 600px) {
+      /* No room for eight boxes: one button opens the full list */
+      .req-list { grid-template-columns: 1fr; }
+      .req-list > :not(.help), .req-list > .help span:first-child { display: none; }
+      .req-list > .help span + span { display: inline; }
+      #job-slot.first { order: 2; }
+      .modal { padding: 16px 16px; gap: 9px; }
+      .overlay { padding: 12px; }
       .stat-meter { display: none; }
       #view-hire { padding-top: 4px; }
       #cand-card { padding: 8px 10px 6px; gap: 5px; }
@@ -1345,7 +1411,10 @@
     <!-- Top HUD -->
     <div class="topbar">
       <div class="brand-row">
-        <div class="logo" id="brand-main">İK <span>Masası</span></div>
+        <div class="brand-left">
+          <button class="hr-face" id="hr-chip" onclick="openHr()"></button>
+          <div class="logo" id="brand-main">İK <span>Masası</span></div>
+        </div>
         <div class="head-actions">
           <button class="lang-toggle-btn" title="TR / EN" onclick="toggleLang()">EN</button>
           <button class="icon-toggle" id="btn-sfx" title="Ses Aç/Kapat" onclick="toggleMute()">🔊</button>
@@ -1359,10 +1428,10 @@
         <div class="day-pill" id="day-pill">Maaşa 30 gün</div>
       </div>
       <div class="stats">
-        <div class="stat"><span class="stat-label" id="lbl-stat-budget">💰 Bütçe</span><span class="stat-val" id="st-budget">140K ₺</span></div>
-        <div class="stat"><span class="stat-label" id="lbl-stat-boss">👔 Patron</span><span class="stat-val" id="st-boss">65%</span><div class="stat-meter"><i id="st-boss-bar" style="width:65%;"></i></div></div>
-        <div class="stat"><span class="stat-label" id="lbl-stat-team">⚡ Takım</span><span class="stat-val" id="st-team">70%</span><div class="stat-meter"><i id="st-team-bar" style="width:70%;"></i></div></div>
-        <div class="stat"><span class="stat-label" id="lbl-stat-tokens">🪙 Token</span><span class="stat-val" id="st-tokens" style="color:var(--gold);">5</span></div>
+        <button class="stat" onclick="openStat('budget')"><span class="stat-label" id="lbl-stat-budget">💰 Bütçe</span><span class="stat-val" id="st-budget">140K ₺</span></button>
+        <button class="stat" onclick="openStat('boss')"><span class="stat-label" id="lbl-stat-boss">👔 Patron</span><span class="stat-val" id="st-boss">65%</span><span class="stat-meter"><i id="st-boss-bar" style="width:65%;"></i></span></button>
+        <button class="stat" onclick="openStat('team')"><span class="stat-label" id="lbl-stat-team">⚡ Takım</span><span class="stat-val" id="st-team">70%</span><span class="stat-meter"><i id="st-team-bar" style="width:70%;"></i></span></button>
+        <button class="stat" onclick="openStat('tokens')"><span class="stat-label" id="lbl-stat-tokens">🪙 Token</span><span class="stat-val" id="st-tokens" style="color:var(--gold);">5</span></button>
       </div>
     </div>
 
@@ -1382,7 +1451,8 @@
       <div id="calendar-slot"></div>
       <div class="contract-strip" id="contract-strip"></div>
       <button class="tier-strip hidden" id="tier-strip" onclick="openNextTier()"></button>
-      <div class="news-bar"><span>📢</span><span id="news-text">Ekip kur, patronu idare et, İstanbul'daki 10 ofisi aç!</span></div>
+      <div id="job-slot"></div>
+      <div class="news-bar"><span>📢</span><span><span id="news-text">Ekip kur, patronu idare et, İstanbul'daki 10 ofisi aç!</span><small id="news-date"></small></span></div>
 
       <div class="card" id="cand-card">
         <div class="cand-stamp" id="cand-stamp"></div>
@@ -1424,6 +1494,7 @@
     <!-- TAB 2: TEAM -->
     <div class="screen hidden" id="view-team">
       <div id="team-conflict-slot"></div>
+      <div id="team-job-slot"></div>
       <div id="synergy-slot"></div>
       <div class="money-card" id="money-card"></div>
       <button class="btn btn-purple hidden" id="btn-rest" onclick="restTired()"></button>
@@ -1506,10 +1577,23 @@
     <!-- TAB 6: OFFICE -->
     <div class="screen hidden" id="view-office">
       <div class="card">
+        <div class="me-row">
+          <button class="hr-face" id="me-face" onclick="openHr()"></button>
+          <div style="flex:1;min-width:0;"><div class="cand-name" id="me-name"></div><div class="cand-meta" id="me-title"></div></div>
+          <button class="btn btn-blue btn-sm" id="btn-me-edit" onclick="openHr()"></button>
+        </div>
+      </div>
+      <div class="card">
         <div class="sec-title"><span id="lbl-sec-cur-office">Mevcut Ofis</span><span id="cap-pill">0 / 4 Kişi</span></div>
         <h3 id="off-title" style="font-size:17px;">Kadıköy Apartman Ofisi</h3>
         <p style="font-size:14px;color:var(--muted);" id="off-desc"></p>
         <button class="btn btn-green" id="btn-upgrade" onclick="upgradeOffice()">Ofisi Büyüt</button>
+      </div>
+      <div class="card">
+        <div class="sec-title"><span id="lbl-sec-decor">🎨 Dekorasyon</span></div>
+        <p style="font-size:13px;color:var(--muted);" id="decor-note"></p>
+        <div class="slot-bar" id="decor-slots"></div>
+        <div class="decor-grid" id="decor-grid"></div>
       </div>
       <div class="card">
         <div class="sec-title"><span id="lbl-sec-upgrades">🪑 Ofis Yükseltmeleri (3D)</span></div>
@@ -1732,6 +1816,51 @@
       </div>
     </div>
 
+    <!-- Something happened in the office: the day's decision, in front of everything else -->
+    <div class="overlay" id="event-overlay">
+      <div class="modal scroll" role="dialog" aria-modal="true">
+        <div class="modal-emoji" id="ev-icon"></div>
+        <span class="tag ev-tag" id="ev-tag"></span>
+        <h2 id="ev-title"></h2>
+        <p id="ev-desc"></p>
+        <button class="btn btn-green choice-btn" id="ev-a" onclick="resolveCalendarEvent('A')"></button>
+        <button class="btn btn-amber choice-btn" id="ev-b" onclick="resolveCalendarEvent('B')"></button>
+        <button class="text-btn" id="ev-later" onclick="closeEvent()"></button>
+      </div>
+    </div>
+
+    <div class="overlay" id="job-overlay">
+      <div class="modal scroll" role="dialog" aria-modal="true">
+        <h2 id="job-title"></h2>
+        <p id="job-text"></p>
+        <div class="job-facts" id="job-facts"></div>
+        <div id="job-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+        <button class="btn btn-sm" id="job-close" onclick="closeJobs()"></button>
+        <button class="text-btn" id="job-pass" onclick="passJob()"></button>
+      </div>
+    </div>
+
+    <div class="overlay" id="info-overlay">
+      <div class="modal scroll" role="dialog" aria-modal="true">
+        <h2 id="info-title"></h2>
+        <div class="info-body" id="info-body"></div>
+        <button class="btn btn-green" id="info-close" onclick="closeInfo()"></button>
+      </div>
+    </div>
+
+    <div class="overlay" id="hr-overlay">
+      <div class="modal scroll" role="dialog" aria-modal="true">
+        <h2 id="hr-title"></h2>
+        <div class="hr-face hr-preview" id="hr-preview"></div>
+        <input class="hr-name" id="hr-name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" />
+        <div id="hr-rows" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="actions-2">
+          <button class="btn btn-purple" id="hr-random" onclick="randomHr()"></button>
+          <button class="btn btn-green" id="hr-ok" onclick="saveHr()"></button>
+        </div>
+      </div>
+    </div>
+
     <div class="overlay" id="promo-overlay">
       <div class="modal" style="text-align:left;gap:10px;">
         <div style="text-align:center;">
@@ -1849,6 +1978,8 @@
   <script src="./native-bridge.js"></script>
   <script src="./i18n.js"></script>
   <script src="./districts.js"></script>
+  <script src="./events.js"></script>
+  <script src="./profile.js"></script>
   <script src="./office3d.js"></script>
   <script src="./daily.js"></script>
   <script src="./studio-intro.js"></script>
@@ -2520,6 +2651,7 @@
         moraleStreak: 0, profitLog: [], monthProfit: 0, skipStreak: 0,
         loanUsed: false, policyChangedDay: {}, lossLog: [],
         calendarEvent: null, achievements: {}, ended: false,
+        eventDay: 0, eventSeen: [], eventEmp: null, jobOffer: null, jobDay: 0, jobsDone: 0,
         bench: [], gated: false, freshTab: null, judged: 0, hits: 0, rivalId: null, rivalDay: 0,
         policies: { ...DEFAULT_POLICIES }
       };
@@ -2583,9 +2715,9 @@
         key: 'marketing', cat: 'fin', name: '📣 İşveren Markası & Reklam', min: 0, max: 3,
         labels: { 0: 'Kapalı', 1: 'Yerel', 2: 'Dijital', 3: 'Agresif' },
         desc: (v) => v === 0 ? '<b class="pos">Gider 0 ₺</b> · <b class="neg">Yüksek fiyat geliri yarılanır</b>'
-          : v === 1 ? '<b class="pos">İtibar +0.5/g, Yıldız +%1</b> · <b class="neg">Düşük reklam gideri</b>'
-          : v === 2 ? '<b class="pos">İtibar +1/g, Yıldız +%2</b> · <b class="neg">Orta reklam gideri</b>'
-          : '<b class="pos">İtibar +1.5/g, Yıldız +%3</b> · <b class="neg">Yüksek reklam gideri</b>'
+          : v === 1 ? '<b class="pos">İtibar +0.5/gün, Yıldız +%1</b> · <b class="neg">Düşük reklam gideri</b>'
+          : v === 2 ? '<b class="pos">İtibar +1/gün, Yıldız +%2</b> · <b class="neg">Orta reklam gideri</b>'
+          : '<b class="pos">İtibar +1.5/gün, Yıldız +%3</b> · <b class="neg">Yüksek reklam gideri</b>'
       },
       {
         key: 'training', cat: 'hr', name: '📚 Eğitim & Gelişim', min: 0, max: 2,
@@ -2649,9 +2781,9 @@
       const baseCash = clamp(Math.round(((nextT.minProfit || 1500) * 3) / 1000) * 1000, 4500, 45000);
       const pool = [
         { type: 'hire', target: curHired + 1, label: '1 yeni çalışan işe al', rewardCash: baseCash, rewardTok: 2, deadline: day + 4, holdDays: 0 },
-        { type: 'team', target: Math.min(82, (nextT.minMorale || 60) + 12), label: 'Takım moralini yüksek tut (3g · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 6, holdDays: 0 },
-        { type: 'boss', target: 76, label: 'Patron memnuniyetini %76 tut (3g · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 6, holdDays: 0 },
-        { type: 'rep', target: Math.min(85, (nextT.minRep || 52) + 4), label: 'Şirket itibarını yükselt (3g · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 7, holdDays: 0 }
+        { type: 'team', target: Math.min(82, (nextT.minMorale || 60) + 12), label: 'Takım moralini yüksek tut (3 gün · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 6, holdDays: 0 },
+        { type: 'boss', target: 76, label: 'Patron memnuniyetini %76 tut (3 gün · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 6, holdDays: 0 },
+        { type: 'rep', target: Math.min(85, (nextT.minRep || 52) + 4), label: 'Şirket itibarını yükselt (3 gün · 2+ kişi)', rewardCash: baseCash, rewardTok: 2, deadline: day + 7, holdDays: 0 }
       ];
       return pick(pool);
     }
@@ -2683,7 +2815,8 @@
       if (typeof state.nepoRejected !== 'number') state.nepoRejected = 0;
       if (!Array.isArray(state.bench)) state.bench = [];
       if (typeof state.gated !== 'boolean') state.gated = false;
-      ['judged', 'hits', 'rivalDay'].forEach(k => { if (typeof state[k] !== 'number') state[k] = 0; });
+      ['judged', 'hits', 'rivalDay', 'eventDay', 'jobDay', 'jobsDone'].forEach(k => { if (typeof state[k] !== 'number') state[k] = 0; });
+      if (!Array.isArray(state.eventSeen)) state.eventSeen = [];
     }
 
     // Reasons shown on the game over screen: [TR, EN, TR tip, EN tip]
@@ -2833,12 +2966,178 @@
       }
     ];
 
+    // Events from events.js, turned into the same shape as the ones above
+    const evMoney = (k) => Math.round(k * OfficeEvents.SCALE[state.officeLv || 1]) * 1000;
+    const eventPerson = () => state.employees.find(e => e.id === state.eventEmp);
+    function fxText(d, en) {
+      const sign = (v) => (v > 0 ? '+' : '') + v, out = [], cash = evMoney(d.money || 0), boss = adjustBossDelta(d.boss || 0);
+      if (cash) out.push(`${cash > 0 ? '+' : ''}${fmtMoney(cash)}`);
+      if (d.team) out.push(`${sign(d.team)} ${en ? 'Team' : 'Takım'}`);
+      if (boss) out.push(`${sign(boss)} ${en ? 'Boss' : 'Patron'}`);
+      if (d.rep) out.push(`${sign(d.rep)} ${en ? 'Rep' : 'İtibar'}`);
+      if (d.token) out.push(`+${d.token}🪙`);
+      return out.join(' · ') || (en ? 'nothing changes' : 'bir şey değişmez');
+    }
+    function getCalEvent(id) {
+      const own = CALENDAR_EVENTS.find(x => x.id === id);
+      if (own) return own;
+      const src = OfficeEvents.find(id);
+      if (!src) return null;
+      const who = eventPerson(), needsWho = JSON.stringify(src).includes('{e');
+      const fill = (txt, en) => txt.replace(/\{e(?::(i|in|de))?\}/g, (_, hal) => who ? esc(hal && !en ? trEk(who.name, hal) : who.name) : '');
+      const sub = (o, en) => o.chance
+        ? (en ? `${o.chance}% chance: ${fxText(o.win, en)}<br>If not: ${fxText(o.lose, en)}` : `%${o.chance} şansla: ${fxText(o.win, en)}<br>Tutmazsa: ${fxText(o.lose, en)}`)
+        : fxText(o.d, en);
+      const apply = (o) => () => {
+        const won = o.chance ? Math.random() * 100 < o.chance : null;
+        const d = won === null ? o.d : won ? o.win : o.lose;
+        return {
+          budget: evMoney(d.money || 0), team: d.team || 0, boss: d.boss || 0, rep: d.rep || 0, tokens: d.token || 0,
+          outcome: won === null ? null : bi(en => `${won ? (en ? '🍀 It worked!' : '🍀 Tuttu!') : (en ? '😬 It went wrong.' : '😬 Ters gitti.')} ${src.icon} ${fxText(d, en)}`)
+        };
+      };
+      const day = src.m ? src.name : ['Ofiste bugün', 'In the office today'];
+      return {
+        id, icon: src.icon, alarm: src.alarm, valid: () => !needsWho || !!eventPerson(),
+        tagTr: `📅 ${day[0]}`, tagEn: `📅 ${day[1]}`,
+        titleTr: fill(src.tr[0], false), titleEn: fill(src.en[0], true), descTr: fill(src.tr[1], false), descEn: fill(src.en[1], true),
+        optATr: fill(src.a.tr, false), optAEn: fill(src.a.en, true), optBTr: fill(src.b.tr, false), optBEn: fill(src.b.en, true),
+        subATr: sub(src.a, false), subAEn: sub(src.a, true), subBTr: sub(src.b, false), subBEn: sub(src.b, true),
+        applyA: apply(src.a), applyB: apply(src.b)
+      };
+    }
+
+    // A choice as [name, effects]; the older events keep their effects in brackets
+    function choiceParts(ev, k, en) {
+      const txt = ev[`opt${k}${en ? 'En' : 'Tr'}`], sub = ev[`sub${k}${en ? 'En' : 'Tr'}`];
+      if (sub) return [txt, sub];
+      const m = txt.match(/^(.*?) \((.*)\)$/);
+      return m ? [m[1], m[2]] : [txt, ''];
+    }
+    function openEvent() {
+      const ev = state.calendarEvent && !state.ended ? getCalEvent(state.calendarEvent) : null;
+      const box = document.getElementById('event-overlay');
+      if (!ev || (ev.valid && !ev.valid())) { box.classList.remove('show'); return; }
+      const en = I18N.getLang() === 'en', tag = en ? ev.tagEn : ev.tagTr;
+      document.getElementById('ev-icon').textContent = ev.icon || tag.split(' ')[0];
+      document.getElementById('ev-tag').textContent = ev.icon ? tag : tag.split(' ').slice(1).join(' ');
+      document.getElementById('ev-title').innerHTML = en ? ev.titleEn : ev.titleTr;
+      document.getElementById('ev-desc').innerHTML = en ? ev.descEn : ev.descTr;
+      ['A', 'B'].forEach(k => {
+        const [name, fx] = choiceParts(ev, k, en);
+        document.getElementById(`ev-${k.toLowerCase()}`).innerHTML = `<span>${name}</span>${fx ? `<small>${fx}</small>` : ''}`;
+      });
+      const later = document.getElementById('ev-later');
+      later.textContent = I18N.t('evLater');
+      later.classList.toggle('hidden', !!ev.alarm);
+      box.classList.add('show');
+    }
+    function closeEvent() { document.getElementById('event-overlay').classList.remove('show'); }
+
+    // Called each morning: a special day comes on its date, other events every few days
+    function rollEvent() {
+      if (!state.employees.length) return;
+      const special = OfficeEvents.specialOn(state.day);
+      // A special day beats whatever was put off, except a bill that has to be paid
+      if (special && !['min_wage', 'bayram_bonus'].includes(state.calendarEvent)) { state.calendarEvent = special.id; state.eventDay = state.day; return; }
+      if (state.calendarEvent) { state.eventDay = state.day; return; }
+      // With every desk taken there is less to do, so the office itself gets livelier
+      const gap = isOfficeFull() ? 2 : 3;
+      if (state.day < 4 || state.day - state.eventDay < gap || Math.random() > 0.6) return;
+      const month = OfficeEvents.dateOf(state.day).m;
+      const here = state.employees.filter(e => !onLeave(e));
+      const pool = OfficeEvents.RANDOM.filter(e => !state.eventSeen.includes(e.id) && (!e.months || e.months.includes(month)));
+      if (!pool.length || !here.length) return;
+      const ev = pick(pool);
+      state.calendarEvent = ev.id; state.eventDay = state.day; state.eventEmp = pick(here).id;
+      state.eventSeen = [...state.eventSeen, ev.id].slice(-12);
+    }
+
+    // ---- Client jobs: something to do with the team between two hires
+    const maxJobs = () => state.officeLv >= 5 ? 3 : state.officeLv >= 3 ? 2 : 1;
+    const activeJobs = () => state.employees.filter(e => e.job);
+    const jobName = (j, en) => { const src = OfficeEvents.job(j.id); return `${src.icon} ${en ? src.en : src.tr}`; };
+    function jobChance(e, j) {
+      const src = OfficeEvents.job(j.id);
+      return clamp(Math.round(44 + ((e.stats ? e.stats.perf : 50) - j.need) * 1.3 + (e.role.includes(src.role) ? 20 : 0) + (e.lvl || 0) * 5 - ((e.burn || 0) >= 60 ? 20 : 0)), 5, 95);
+    }
+    function rollJob() {
+      if (state.jobOffer && state.day > state.jobOffer.until) { state.jobOffer = null; state.jobDay = state.day; }
+      if (state.jobOffer || state.day < 5 || state.day - state.jobDay < 3 || activeJobs().length >= maxJobs()) return;
+      if (state.employees.filter(e => e.revealed).length < 2) return;
+      const src = pick(OfficeEvents.JOBS.filter(j => j.id !== state.lastJob && (state.officeLv > 1 || j.need <= 62)));
+      state.lastJob = src.id;
+      state.jobOffer = { id: src.id, need: Math.min(88, src.need + (state.officeLv - 1) * 2), days: src.days, cash: evMoney(src.cash), token: src.need >= 66 ? 1 : 0, until: state.day + 3 };
+    }
+    function jobStripHtml() {
+      const en = I18N.getLang() === 'en', j = state.jobOffer, busy = activeJobs();
+      if (!j && !busy.length) return '';
+      if (j) return `<button class="job-strip" onclick="openJobs()"><span>📋 <b>${I18N.t('jobNew')}</b> ${jobName(j, en)}</span><em>+${fmtMoney(j.cash)} ›</em></button>`;
+      const e = busy[0];
+      return `<button class="job-strip busy" onclick="openJobs()"><span>⏳ ${esc(e.name.split(' ')[0])}: ${jobName(e.job, en)}${busy.length > 1 ? ` +${busy.length - 1}` : ''}</span><em>${I18N.t('jobLeft', { d: e.job.left })} ›</em></button>`;
+    }
+    function renderJobStrip() {
+      const html = jobStripHtml(), slot = document.getElementById('job-slot');
+      slot.innerHTML = html;
+      slot.classList.toggle('first', isOfficeFull() && !!state.jobOffer);
+      document.getElementById('team-job-slot').innerHTML = html;
+    }
+    function openJobs() {
+      const en = I18N.getLang() === 'en', j = state.jobOffer, busy = activeJobs();
+      if (!j && !busy.length) { closeJobs(); return; }
+      document.getElementById('job-title').textContent = j ? jobName(j, en) : I18N.t('jobActive');
+      document.getElementById('job-text').textContent = j ? I18N.t('jobText') : '';
+      document.getElementById('job-facts').innerHTML = j
+        ? `<span class="tag good">+${fmtMoney(j.cash)}${j.token ? ` · +${j.token}🪙` : ''}</span><span class="tag">⏱️ ${I18N.t('jobDays', { d: j.days })}</span>` +
+          `<span class="tag blue">⚡ ${j.need}+</span><span class="tag blue">${esc(I18N.trRole((ROLES.find(r => r.role.includes(OfficeEvents.job(j.id).role)) || {}).role || ''))}</span>`
+        : '';
+      const free = j ? state.employees.filter(e => e.revealed && !e.job && !onLeave(e)).map(e => ({ e, c: jobChance(e, j) })).sort((a, b) => b.c - a.c) : [];
+      document.getElementById('job-list').innerHTML =
+        busy.map(e => `<div class="pick-row"><div><b>⏳ ${esc(e.name)}</b><br>${jobName(e.job, en)} · ${I18N.t('jobLeft', { d: e.job.left })} · ${I18N.t('jobOdds', { c: e.job.chance })}</div></div>`).join('') +
+        (j && busy.length >= maxJobs() ? `<div class="info-note">${I18N.t('jobFull')}</div>`
+          : free.map(({ e, c }) => `<div class="pick-row"><div><b>${esc(e.avatar)} ${esc(e.name)}</b><br>${esc(I18N.trRole(e.role))} · ⚡ ${e.stats ? e.stats.perf : '?'}${(e.burn || 0) >= 60 ? ' · 😮‍💨' : ''}</div><button class="btn ${c >= 60 ? 'btn-green' : 'btn-amber'} btn-sm" onclick="giveJob('${String(e.id).replace(/[^\w.-]/g, '')}')">${I18N.t('jobOdds', { c })}</button></div>`).join('')) +
+        (j && !free.length && busy.length < maxJobs() ? `<div class="info-note">${I18N.t('jobNobody')}</div>` : '');
+      document.getElementById('job-close').textContent = I18N.t('close');
+      const pass = document.getElementById('job-pass');
+      pass.textContent = I18N.t('jobPass');
+      pass.classList.toggle('hidden', !j);
+      document.getElementById('job-overlay').classList.add('show');
+    }
+    function closeJobs() { document.getElementById('job-overlay').classList.remove('show'); }
+    function giveJob(id) {
+      const j = state.jobOffer, e = state.employees.find(x => String(x.id) === String(id));
+      if (!j || !e || e.job || onLeave(e) || activeJobs().length >= maxJobs()) return;
+      e.job = { id: j.id, left: j.days, cash: j.cash, token: j.token, chance: jobChance(e, j) };
+      state.jobOffer = null; state.jobDay = state.day;
+      feedback('sm', 'hire');
+      showToast(I18N.t('jobGiven', { name: e.name, d: j.days }));
+      closeJobs(); renderJobStrip();
+      if (!document.getElementById('view-team').classList.contains('hidden')) renderTeam();
+      save();
+    }
+    function passJob() {
+      state.jobOffer = null; state.jobDay = state.day;
+      playSfx('click'); closeJobs(); renderJobStrip(); save();
+    }
+    // One day of work on a job; returns what it brings on the last day
+    function workOnJob(e) {
+      const j = e.job;
+      e.burn = clamp((e.burn || 0) + 3);
+      j.left -= 1;
+      if (j.left > 0) return null;
+      delete e.job;
+      const won = Math.random() * 100 < j.chance;
+      e.mood = clamp(e.mood + (won ? 8 : -6));
+      addEmpHistory(e, `Gün ${state.day}: ${jobName(j, false)} ${won ? 'başarılı' : 'olmadı'}`, `Day ${state.day}: ${jobName(j, true)} ${won ? 'done' : 'failed'}`);
+      return { e, j, won };
+    }
+
     function renderCalendarEvent() {
       const slot = document.getElementById('calendar-slot');
       if (!slot) return;
       const evId = state.calendarEvent;
       if (!evId) { slot.innerHTML = ''; return; }
-      const ev = CALENDAR_EVENTS.find(x => x.id === evId);
+      const ev = getCalEvent(evId);
       if (!ev) { slot.innerHTML = ''; return; }
       if (ev.valid && !ev.valid()) { state.calendarEvent = null; slot.innerHTML = ''; return; }
       const en = I18N.getLang() === 'en';
@@ -2847,14 +3146,14 @@
           <div class="cal-title"><span>${en ? ev.titleEn : ev.titleTr}</span><span class="tag">${en ? ev.tagEn : ev.tagTr}</span></div>
           <div class="cal-desc">${en ? ev.descEn : ev.descTr}</div>
           <div class="actions-2">
-            <button class="btn btn-green btn-sm" onclick="resolveCalendarEvent('A')">${en ? ev.optAEn : ev.optATr}</button>
-            <button class="btn btn-amber btn-sm" onclick="resolveCalendarEvent('B')">${en ? ev.optBEn : ev.optBTr}</button>
+            ${['A', 'B'].map(k => { const [name, fx] = choiceParts(ev, k, en); return `<button class="btn ${k === 'A' ? 'btn-green' : 'btn-amber'} btn-sm" onclick="resolveCalendarEvent('${k}')">${name}${fx ? `<br><small>${fx}</small>` : ''}</button>`; }).join('')}
           </div>
         </div>`;
     }
 
     function resolveCalendarEvent(choice) {
-      const ev = CALENDAR_EVENTS.find(x => x.id === state.calendarEvent);
+      const ev = getCalEvent(state.calendarEvent);
+      closeEvent();
       if (!ev) return;
       if (ev.valid && !ev.valid()) { renderCalendarEvent(); return; }
       const d = choice === 'A' ? ev.applyA() : ev.applyB();
@@ -2867,8 +3166,7 @@
       noted();
       if (d.tokens) state.tokens += d.tokens;
       state.calendarEvent = null;
-      const en = I18N.getLang() === 'en';
-      const msg = bi(en => en ? `📅 Resolved: ${ev.titleEn}` : `📅 Karar verildi: ${ev.titleTr}`);
+      const msg = d.outcome || bi(en => en ? `📅 Resolved: ${ev.titleEn}` : `📅 Karar verildi: ${ev.titleTr}`);
       state.lastNews = msg;
       flashStatDeltas(d);
       feedback('sm', choice === 'A' ? 'praise' : 'click');
@@ -2932,7 +3230,7 @@
 
       const en = window.I18N && I18N.getLang() === 'en';
       if (stars >= 1 && solids >= 1) { revMult += 0.15; notes.push(en ? '🤝 Mentor Synergy (Star + Solid): +15% Rev' : '🤝 Mentor Sinerjisi (Yıldız + Dengeli): +%15 Gelir'); }
-      if (stars >= 2) { revMult += 0.10; bonusTok += 1; notes.push(en ? '🌟 Dream Team (2+ Stars): +10% Rev, +1🪙/d' : '🌟 Rüya Takım (2+ Yıldız): +%10 Gelir, +1🪙/gün'); }
+      if (stars >= 2) { revMult += 0.10; bonusTok += 1; notes.push(en ? '🌟 Dream Team (2+ Stars): +10% Rev, +1🪙/day' : '🌟 Rüya Takım (2+ Yıldız): +%10 Gelir, +1🪙/gün'); }
       if (hasSales && hasMkt) { revMult += 0.16; notes.push(en ? '🚀 Growth Engine (Sales + Marketing): +16% Rev' : '🚀 Büyüme Motoru (Satış + Pazarlama): +%16 Gelir'); }
       if (hasDev && hasDes) { revMult += 0.14; notes.push(en ? '💻 Product Squad (Dev + Design): +14% Rev' : '💻 Ürün Ekibi (Yazılım + Tasarım): +%14 Gelir'); }
       if (uniqueRoles >= 3) { revMult += 0.10; notes.push(en ? '🎯 Multi-Disciplinary (3+ roles): +10% Rev' : '🎯 Çok Disiplinli Kadro (3+ farklı rol): +%10 Gelir'); }
@@ -2954,7 +3252,7 @@
       const ct = state.contract;
       const left = Math.max(0, ct.deadline - state.day);
       const lbl = esc(I18N.trPhrase(ct.label));
-      const prefix = window.I18N ? I18N.t('contractPrefix', { label: lbl, left }) : `📜 <b>Hedef:</b> ${lbl} (${left}g kaldı)`;
+      const prefix = window.I18N ? I18N.t('contractPrefix', { label: lbl, left }) : `📜 <b>Hedef:</b> ${lbl} (${left} gün kaldı)`;
       document.getElementById('contract-strip').innerHTML =
         `<span>${prefix}</span><span style="color:#047857;font-weight:900;white-space:nowrap;">+${fmtMoney(ct.rewardCash)} · +${ct.rewardTok}🪙</span>`;
     }
@@ -3441,6 +3739,8 @@
       ensureExtras();
       const off = I18N.trOffice(getOffice());
       document.getElementById('o3d-label').textContent = I18N.t('walkHeader', { short: off.short, lv: off.lv });
+      // The neon sign hangs behind this label, and the header already names the office
+      document.getElementById('o3d-label').style.visibility = Profile.item('sign').id === 'neon' ? 'hidden' : '';
       const camBtn = document.getElementById('btn-cam-mode');
       if (camBtn && window.Office3D) {
         camBtn.textContent = window.Office3D.getCamMode() === 'follow' ? I18N.t('btnCamFollow') : I18N.t('btnCamIso');
@@ -3459,6 +3759,7 @@
 
     // ---- Burnout, leave and promotions ----
     const LEAVE_DAYS = 3, LEAVE_COOLDOWN = 10, PROMO_MIN_DAYS = 12, PROMO_GAP = 20, PROMO_PATIENCE = 8, MAX_LEVEL = 2;
+    const SENIOR_DAYS = 8; // days at the company before someone counts for the next office
     const onLeave = (e) => (e.leaveDays || 0) > 0;
     const burnMult = (e) => (e.burn || 0) >= 75 ? 0.70 : (e.burn || 0) >= 50 ? 0.88 : 1;
     const empOutput = (e) => onLeave(e) ? 0 : e.dailyRev * burnMult(e);
@@ -3776,7 +4077,7 @@
         if (card) card.style.display = (activePolicyCat === 'all' || rawDef.cat === activePolicyCat) ? '' : 'none';
         if (nEl) nEl.textContent = def.name;
         if (cdEl) {
-          cdEl.textContent = en ? `🔒 ${cd}d` : `🔒 ${cd}g`;
+          cdEl.textContent = en ? `🔒 ${cd} days` : `🔒 ${cd} gün`;
           cdEl.classList.toggle('hidden', cd <= 0);
         }
         if (vEl) vEl.textContent = def.labels[v];
@@ -3818,6 +4119,8 @@
         p.lvl = Math.round(p.lvl); p.leaveDays = Math.round(p.leaveDays);
         if (p.promoAt !== undefined) num(p, 'promoAt', 0, 0, 1e5);
         if (p.lastLeaveDay !== undefined) num(p, 'lastLeaveDay', 0, 0, 1e5);
+        if (isObj(p.job) && OfficeEvents.job(p.job.id)) { num(p.job, 'left', 1, 1, 9); num(p.job, 'cash', 0, 0, 2e5); num(p.job, 'chance', 50, 0, 100); num(p.job, 'token', 0, 0, 2); }
+        else delete p.job;
         return true;
       };
       if (!person(s.current) || !isObj(s.current.clues)) return null;
@@ -3835,6 +4138,9 @@
       if (!isObj(s.bossChat) || !Array.isArray(s.bossChat.replies)) s.bossChat = BOSS_MESSAGES[0];
       if (s.contract !== undefined && !isObj(s.contract)) delete s.contract;
       if (!isObj(s.conflict)) s.conflict = null;
+      ['eventDay', 'jobDay', 'jobsDone'].forEach(k => num(s, k, 0, 0, 1e6));
+      if (!isObj(s.jobOffer) || !OfficeEvents.job(s.jobOffer.id)) s.jobOffer = null;
+      else { num(s.jobOffer, 'need', 50, 0, 100); num(s.jobOffer, 'days', 2, 1, 9); num(s.jobOffer, 'cash', 0, 0, 2e5); num(s.jobOffer, 'token', 0, 0, 2); num(s.jobOffer, 'until', 0, 0, 1e6); }
       s.lossLog = (Array.isArray(s.lossLog) ? s.lossLog : [])
         .filter(l => isObj(l) && LOSS_STATS.includes(l.s) && LOSS_CAUSES[l.c] && typeof l.a === 'number' && typeof l.d === 'number').slice(-120);
       if (!isObj(s.policies)) s.policies = {};
@@ -3911,7 +4217,7 @@
       const reserveAfter = state.budget - tc.cost - accruedUnpaidPay;
       const reserveOk = reserveAfter >= minReserve;
       const tokOk = state.tokens >= tc.tokens;
-      const seniorStaff = state.employees.filter(e => (e.daysWorked || 0) >= 12).length;
+      const seniorStaff = state.employees.filter(e => (e.daysWorked || 0) >= SENIOR_DAYS).length;
       const staffOk = seniorStaff >= tc.minStaff;
       const repOk = state.rep >= tc.minRep;
       const moraleStreak = state.moraleStreak || 0;
@@ -4273,7 +4579,11 @@
           document.getElementById('clues-log').appendChild(div);
         }
       });
+      const soon = OfficeEvents.nextSpecial(state.day, 7), nl = I18N.getLang();
+      document.getElementById('news-date').textContent = `📅 ${OfficeEvents.dateText(state.day, nl)}` +
+        (soon ? ` · ${I18N.t('soonDay', { d: soon.left, name: `${soon.s.icon} ${soon.s.name[nl === 'en' ? 1 : 0]}` })}` : '');
       setOffer(state.offer);
+      renderJobStrip();
       renderBench();
       renderTierStrip();
       updateHUD();
@@ -4352,7 +4662,7 @@
       if (!d) return;
       const ev = evalDistrictMove(d.id), tc = ev.tc;
       const gates = [
-        [ev.staffOk, `👥 ${ev.seniorStaff}/${tc.minStaff} ${I18N.t('tsStaff')}`],
+        [ev.staffOk, `👥 ${ev.seniorStaff}/${tc.minStaff} ${I18N.t('tsStaff', { d: SENIOR_DAYS })}`],
         [ev.repOk, `⭐ ${I18N.t('tsRep')} ${state.rep}/${tc.minRep}`],
         [ev.tokOk, `🪙 ${state.tokens}/${tc.tokens}`],
         [ev.cashOk, `💰 ${fmtMoney(state.budget)}/${fmtMoney(tc.cost)}`],
@@ -4398,7 +4708,8 @@
     }
 
     // One table for the whole month; its last line is the same number as "net" in the Settings tab
-    function renderMoney() {
+    function renderMoney() { document.getElementById('money-card').innerHTML = moneyHtml(); }
+    function moneyHtml() {
       const m = calcDayMetrics(), pay = getPayroll();
       const wages = Math.round((pay * (1 + getDiffCfg().taxRate)) / 30);
       const net = m.realDailyProfit * 30;
@@ -4410,8 +4721,7 @@
         m.revCapped ? I18N.t('monCapped') : '',
         state.day <= 14 ? I18N.t('monRent') : ''
       ].filter(Boolean);
-      document.getElementById('money-card').innerHTML =
-        `<div class="sec-title"><span>${I18N.t('monTitle')}</span></div>` +
+      return `<div class="sec-title"><span>${I18N.t('monTitle')}</span></div>` +
         row('monIncome', m.grossRev * 30) +
         row('monOffice', -(m.dailyCost - m.policyCost) * 30) +
         (m.policyCost ? row('monPolicy', -m.policyCost * 30) : '') +
@@ -4423,6 +4733,7 @@
 
     function renderTeam() {
       renderConflictCard();
+      renderJobStrip();
       const syn = calcSynergy();
       document.getElementById('synergy-slot').innerHTML =
         `<div class="syn-box ${syn.isBad ? 'bad' : ''}">${syn.notes.map(n => `<div>${n}</div>`).join('')}</div>`;
@@ -4455,6 +4766,7 @@
         const burn = Math.round(e.burn || 0), wait = promoWait(e), isNext = nextUp === e;
         const condPills = `<div class="tags" style="margin-top:3px;">` +
           `<span class="tag ${burn >= 60 ? 'warn' : burn < 30 ? 'good' : ''}">😮‍💨 ${I18N.t('empBurn', { n: burn })}</span>` +
+          (e.job ? `<span class="tag blue">📋 ${I18N.t('jobLeft', { d: e.job.left })}</span>` : '') +
           (onLeave(e) ? `<span class="tag blue">🏖️ ${I18N.t('empOnLeave', { d: e.leaveDays })}</span>` : '') +
           (isNext ? `<span class="tag ${wait > PROMO_PATIENCE ? 'warn' : 'good'}">🏅 ${I18N.t('empNext')}</span>`
             : wait > PROMO_PATIENCE ? `<span class="tag warn">⏳ ${I18N.t('empWaiting')}</span>` : '') + `</div>`;
@@ -4649,6 +4961,8 @@
           <button class="btn btn-sm ${owned ? 'btn-blue' : canBuy ? 'btn-green' : 'btn-amber'}" ${!canBuy ? 'disabled' : ''} onclick="buyUpgrade('${u.id}')">${btnTxt}</button>
         </div>`;
       }).join('');
+      renderDecor();
+      renderHrFaces();
       renderAchievements();
     }
 
@@ -4788,17 +5102,11 @@
       } else {
         // Next Tier: Show ALL Gates + Cash Reserve clearly!
         const tc = ev.tc;
-        const dUnit = en ? 'd' : 'g';
         stEl.textContent = ev.canMove ? (en ? 'Ready!' : 'Hazır!') : I18N.t('lockedLabel');
         stEl.className = `tag ${ev.canMove ? 'good' : 'warn'}`;
-        reqEl.innerHTML =
-          `<span class="tag ${ev.cashOk ? 'good' : 'warn'}">💰 ${fmtMoney(state.budget)}/${fmtMoney(tc.cost)}</span>` +
-          `<span class="tag ${ev.reserveOk ? 'good' : 'warn'}">🏦 ${en ? 'Res' : 'Rez'} ${fmtMoney(ev.reserveAfter)}/${fmtMoney(ev.minReserve)}</span>` +
-          `<span class="tag ${ev.tokOk ? 'good' : 'warn'}">🪙 ${state.tokens}/${tc.tokens}</span>` +
-          `<span class="tag ${ev.staffOk ? 'good' : 'warn'}">👥 ${ev.seniorStaff}/${tc.minStaff} (12${dUnit}+)</span>` +
-          `<span class="tag ${ev.repOk ? 'good' : 'warn'}">⭐ ${state.rep}%/${tc.minRep}%</span>` +
-          `<span class="tag ${ev.moraleOk ? 'good' : 'warn'}">⚡ ${ev.moraleStreak}/5${dUnit} (${tc.minMorale}%+)</span>` +
-          `<span class="tag ${ev.profitOk ? 'good' : 'warn'}">📈 ${ev.avgProfit >= 0 ? '+' : ''}${fmtMoney(ev.avgProfit)}/+${fmtMoney(tc.minProfit)}/${dUnit}</span>`;
+        reqEl.innerHTML = `<div class="req-list">` + moveGates(ev).map(g =>
+          `<button class="${g.ok ? 'ok' : ''}" onclick="openGates()"><small>${g.ok ? '✅' : g.icon} ${g.name}</small><b>${g.val}</b></button>`).join('') +
+          `<button class="help" onclick="openGates()"><span>❓ ${I18N.t('gateHelp')}</span><span>📋 ${I18N.t('gateCount', { n: moveGates(ev).filter(g => g.ok).length })}</span></button></div>`;
         actBtn.disabled = !ev.canMove;
         const onlyReserveMissing = ev.cashOk && ev.tokOk && ev.staffOk && ev.repOk && ev.moraleOk && ev.profitOk && !ev.reserveOk;
         actBtn.textContent = ev.canMove
@@ -4806,6 +5114,146 @@
           : (onlyReserveMissing ? I18N.t('reserveFail') : I18N.t('reqInsufficient'));
       }
       steadyMapPanel();
+    }
+
+    // The seven conditions of the next office: name, where you are, and what it means
+    function moveGates(ev) {
+      const tc = ev.tc, p = { s: SENIOR_DAYS, m: tc.minMorale, n: tc.minStaff };
+      const g = (key, icon, ok, val) => ({ key, icon, ok, val, name: I18N.t(`gate_${key}`, p), why: I18N.t(`gateWhy_${key}`, p) });
+      return [
+        g('cash', '💰', ev.cashOk, `${fmtMoney(state.budget)} / ${fmtMoney(tc.cost)}`),
+        g('reserve', '🏦', ev.reserveOk, `${fmtMoney(ev.reserveAfter)} / ${fmtMoney(ev.minReserve)}`),
+        g('tokens', '🪙', ev.tokOk, `${state.tokens} / ${tc.tokens}`),
+        g('staff', '👥', ev.staffOk, `${ev.seniorStaff} / ${tc.minStaff}`),
+        g('rep', '⭐', ev.repOk, `${state.rep}% / ${tc.minRep}%`),
+        g('morale', '⚡', ev.moraleOk, I18N.t('gateDays', { n: ev.moraleStreak })),
+        g('profit', '📈', ev.profitOk, `${fmtMoney(ev.avgProfit)} / ${fmtMoney(tc.minProfit)}`)
+      ];
+    }
+    function openGates() {
+      const ev = evalDistrictMove(selectedMapDistrictId);
+      if (ev.mode !== 'next_tier') return;
+      openInfo(I18N.t('gateTitle', { t: ev.tc.tier }), moveGates(ev).map(g =>
+        `<div><b>${g.ok ? '✅' : '❌'} ${g.icon} ${g.name}: ${g.val}</b><br>${g.why}</div>`).join(''));
+    }
+
+    // ---- Tap a number in the header to see what is behind it
+    function openInfo(title, html) {
+      document.getElementById('info-title').textContent = title;
+      document.getElementById('info-body').innerHTML = html;
+      document.getElementById('info-close').textContent = I18N.t('ok');
+      const box = document.getElementById('info-overlay');
+      box.classList.add('show');
+      box.firstElementChild.scrollTop = 0;
+      playSfx('click');
+    }
+    let infoStat = null;
+    function closeInfo() { infoStat = null; document.getElementById('info-overlay').classList.remove('show'); }
+    function openStat(key) {
+      ensureExtras();
+      const m = calcDayMetrics(), d = nextTierDistrict(), ev = d ? evalDistrictMove(d.id) : null, tc = ev && ev.tc;
+      const per = (v) => `${v > 0 ? '+' : ''}${v}%`;
+      let html = '';
+      if (key === 'budget') {
+        html = `<div class="big">${fmtMoney(state.budget)}</div><div>${I18N.t('infoBudget')}</div><div class="money-card">${moneyHtml()}</div>` +
+          (tc ? `<div class="info-note"><b>🏦 ${I18N.t('infoReserveTitle')}</b><br>${I18N.t('infoReserve', { cost: fmtMoney(tc.cost), res: fmtMoney(ev.minReserve), owed: fmtMoney(state.budget - tc.cost - ev.reserveAfter), sum: fmtMoney(state.budget - ev.reserveAfter + ev.minReserve), have: fmtMoney(state.budget) })}</div>` : '');
+      } else if (key === 'boss') {
+        html = `<div class="big">${state.boss}%</div><div>${I18N.t('infoBoss', { v: per(m.bossDelta) })}</div>`;
+      } else if (key === 'team') {
+        html = `<div class="big">${state.team}%</div><div>${I18N.t('infoTeam', { v: per(m.moraleDelta) })}</div>` + (tc ? `<div class="info-note">${I18N.t('infoTeamGate', { m: tc.minMorale, n: ev.moraleStreak })}</div>` : '');
+      } else {
+        html = `<div class="big">${state.tokens} 🪙</div><div>${I18N.t('infoTokens')}</div>` + (tc ? `<div class="info-note">${I18N.t('infoTokensGate', { n: tc.tokens })}</div>` : '');
+      }
+      openInfo(I18N.t(`infoTitle_${key}`), html);
+      infoStat = key;
+    }
+
+    // ---- The player's character
+    let hrDraft = null, hrThen = null;
+    const HR_LABELS = { skin: 'hrSkin', hair: 'hrHair', hairColor: 'hrHairColor', outfit: 'hrOutfit', extra: 'hrExtra' };
+    function renderHrFaces() {
+      const svg = Profile.avatarSvg(), name = Profile.get().name || I18N.t('hrYou');
+      ['hr-chip', 'me-face'].forEach(id => { const el = document.getElementById(id); el.innerHTML = svg; el.setAttribute('aria-label', I18N.t('hrEdit')); });
+      document.getElementById('me-name').textContent = name;
+      document.getElementById('me-title').textContent = I18N.trTitle(state.hrTitle || 'İK Uzmanı');
+      document.getElementById('btn-me-edit').textContent = I18N.t('hrEdit');
+    }
+    function openHr(then) {
+      const p = Profile.get();
+      hrThen = typeof then === 'function' ? then : null;
+      hrDraft = p.made ? { ...p.look } : Profile.randomLook();
+      document.getElementById('hr-name').value = p.name;
+      renderHr();
+      const box = document.getElementById('hr-overlay');
+      box.classList.add('show');
+      box.firstElementChild.scrollTop = 0;
+    }
+    function renderHr() {
+      if (!hrDraft) return;
+      document.getElementById('hr-title').textContent = I18N.t('hrTitle');
+      document.getElementById('hr-name').placeholder = I18N.t('hrName');
+      document.getElementById('hr-random').textContent = I18N.t('hrRandom');
+      document.getElementById('hr-ok').textContent = I18N.t(hrThen ? 'hrGo' : 'hrSave');
+      document.getElementById('hr-preview').innerHTML = Profile.avatarSvg(hrDraft);
+      document.getElementById('hr-rows').innerHTML = Profile.LOOK_KEYS.map(k => {
+        const opts = Profile.LOOKS[k], colors = String(opts[0])[0] === '#';
+        const body = colors
+          ? opts.map((c, i) => `<button class="hr-dot ${hrDraft[k] === i ? 'on' : ''}" aria-label="${I18N.t(HR_LABELS[k])} ${i + 1}" onclick="setHr('${k}', ${i})"><i style="background:${c}"></i></button>`).join('')
+          : `<button class="hr-step" aria-label="‹" onclick="setHr('${k}', ${(hrDraft[k] + opts.length - 1) % opts.length})">‹</button><span class="hr-val">${I18N.t(`hr_${opts[hrDraft[k]]}`)}</span><button class="hr-step" aria-label="›" onclick="setHr('${k}', ${(hrDraft[k] + 1) % opts.length})">›</button>`;
+        return `<div class="hr-row"><span>${I18N.t(HR_LABELS[k])}</span><div class="hr-opts">${body}</div></div>`;
+      }).join('');
+    }
+    function setHr(k, i) { hrDraft[k] = i; playSfx('click'); renderHr(); }
+    function randomHr() { hrDraft = Profile.randomLook(); playSfx('click'); renderHr(); }
+    function closeHr() {
+      hrDraft = null; hrThen = null;
+      document.getElementById('hr-overlay').classList.remove('show');
+    }
+    function saveHr() {
+      const p = Profile.get(), then = hrThen;
+      p.name = Profile.cleanName(document.getElementById('hr-name').value);
+      p.look = { ...hrDraft }; p.made = true;
+      Profile.store();
+      document.getElementById('hr-name').blur();
+      closeHr(); renderHrFaces(); playSfx('praise');
+      if (then) then();
+    }
+    // A new career starts with the character, once; later it is edited from the header or the Office tab
+    function startCareerFlow() {
+      if (Profile.get().made) openBossSelect();
+      else openHr(openBossSelect);
+    }
+
+    // ---- Decoration: looks only, kept across careers
+    let decorSlot = 'wall', decorAsk = null;
+    function renderDecor() {
+      const en = I18N.getLang() === 'en';
+      document.getElementById('decor-note').textContent = I18N.t('decorNote');
+      document.getElementById('decor-slots').innerHTML = Profile.SLOTS.map(s =>
+        `<button class="pol-cat-btn ${s === decorSlot ? 'active' : ''}" onclick="setDecorSlot('${s}')">${I18N.t(`decor_${s}`)}</button>`).join('');
+      document.getElementById('decor-grid').innerHTML = Profile.DECOR[decorSlot].map(i => {
+        const has = Profile.owns(decorSlot, i.id), on = Profile.get().use[decorSlot] === i.id, ask = decorAsk === i.id;
+        const sub = on ? I18N.t('decorOn') : has ? I18N.t('decorUse') : ask ? I18N.t('decorAsk', { c: fmtMoney(i.cost) }) : fmtMoney(i.cost);
+        return `<button class="decor-btn ${on ? 'on' : ''} ${ask ? 'ask' : ''}" ${!has && state.budget <= i.cost ? 'disabled' : ''} onclick="pickDecor('${i.id}')">${en ? i.en : i.tr}<small>${sub}</small></button>`;
+      }).join('');
+    }
+    function setDecorSlot(s) { decorSlot = s; decorAsk = null; playSfx('click'); renderDecor(); }
+    function pickDecor(id) {
+      const p = Profile.get(), item = Profile.DECOR[decorSlot].find(i => i.id === id);
+      if (!item) return;
+      if (!Profile.owns(decorSlot, id)) {
+        if (state.budget <= item.cost) return;
+        if (decorAsk !== id) { decorAsk = id; playSfx('click'); renderDecor(); return; } // second tap buys
+        state.budget -= item.cost; recordLoss('budget', -item.cost, 'spend');
+        p.owned[`${decorSlot}.${id}`] = true;
+        flashStatDeltas({ budget: -item.cost });
+        feedback('sm', 'upgrade');
+        showToast(I18N.t('decorBought', { name: I18N.getLang() === 'en' ? item.en : item.tr }));
+        updateHUD(); save();
+      } else playSfx('click');
+      decorAsk = null;
+      p.use[decorSlot] = id;
+      Profile.store(); renderDecor();
     }
 
     // First-career tour: five short stops, shown once
@@ -4949,7 +5397,7 @@
         state.rep = clamp(state.rep - 1);
       }
 
-      const tired = [], verdicts = [];
+      const tired = [], verdicts = [], jobEnds = [];
       let rawTok = m.extraTokens;
       state.employees.forEach(e => {
         e.daysWorked += 1;
@@ -4962,11 +5410,17 @@
           if (burnBefore < 60 && e.burn >= 60) tired.push(e);
         }
         if (promoWait(e) > PROMO_PATIENCE) e.mood = clamp(e.mood - 2);
+        if (e.job) { const end = workOnJob(e); if (end) jobEnds.push(end); }
         // End of the trial: the player finds out whether the hire was right
         if (e.daysWorked >= 3 && !e.revealed) { e.revealed = true; verdicts.push(e); }
         if (e.kind === 'star' && state.day % 2 === 0) rawTok += 1;
         if (e.kind === 'toxic' || e.kind === 'nepotism') { deltas.team -= 2; toxicPen -= 2; }
         e.mood = clamp(e.mood + Math.round(m.moraleDelta / 2));
+      });
+      jobEnds.forEach(({ j, won }) => {
+        state.jobDay = state.day;
+        if (won) { deltas.budget += j.cash; deltas.boss += 2; state.jobsDone += 1; if (j.token) deltas.tokens += addTokensCapped(j.token, false); }
+        else state.rep = clamp(state.rep - 2);
       });
       const gainedTok = addTokensCapped(Math.min(3, rawTok), true);
       deltas.tokens += gainedTok;
@@ -5052,7 +5506,7 @@
       }
 
       // A rival goes after your best person once the team is complete
-      if (!state.calendarEvent && isOfficeFull() && state.day >= 10 && state.day - (state.rivalDay || 0) >= 9 && Math.random() < 0.16) {
+      if (!state.calendarEvent && !OfficeEvents.specialOn(state.day + 1) && isOfficeFull() && state.day >= 10 && state.day - (state.rivalDay || 0) >= 9 && Math.random() < 0.16) {
         const best = state.employees.filter(e => e.revealed && e.stats && !onLeave(e) && e.kind !== 'nepotism').sort((a, b) => b.stats.perf - a.stats.perf)[0];
         if (best && best.stats.perf >= 60) { state.calendarEvent = 'rival_offer'; state.rivalId = best.id; state.rivalDay = state.day; }
       }
@@ -5076,7 +5530,10 @@
         pruneNpcStates();
         deltas.team -= 6;
         feedback('md', 'warn');
-        msg = bi(en => en ? `🚪 ${quitter.name} quit citing tough conditions!` : `🚪 ${quitter.name} "şartlar ağırlaştı" diyerek istifa etti!`);
+        const left = quitter.job;
+        msg = bi(en => en
+          ? `🚪 ${quitter.name} quit citing tough conditions!${left ? ` ${jobName(left, true)} was left unfinished.` : ''}`
+          : `🚪 ${quitter.name} "şartlar ağırlaştı" diyerek istifa etti!${left ? ` ${jobName(left, false)} yarım kaldı.` : ''}`);
       } else if (!state.conflict && state.employees.filter(e => !onLeave(e)).length >= 2 && Math.random() * 100 < m.fightRisk) {
         const here = state.employees.filter(e => !onLeave(e));
         const a = pick(here);
@@ -5191,6 +5648,8 @@
       const gone = state.bench.filter(c => benchLeft(c) <= 0);
       state.bench = state.bench.filter(c => benchLeft(c) > 0);
       state.current = generateCandidate(getOffice().tier);
+      rollEvent();
+      rollJob();
       let opened = null;
       if (state.gated) {
         opened = Object.keys(TAB_DAYS).find(t => TAB_DAYS[t] === state.day) || null;
@@ -5211,6 +5670,9 @@
         state.judged += 1; if (hit) state.hits += 1;
         showToast(I18N.t(`verdict_${e.kind}`, { name: e.name }) + ' ' + I18N.t('verdictScore', { h: state.hits, n: state.judged }));
       });
+      jobEnds.forEach(({ e, j, won }) => showToast(biText(bi(en => won
+        ? `✅ ${e.name}: ${jobName(j, en)} ${en ? 'done' : 'tamam'}! +${fmtMoney(j.cash)}${j.token ? ` · +${j.token}🪙` : ''} · +2 ${en ? 'Boss' : 'Patron'}`
+        : `❌ ${e.name}: ${jobName(j, en)} ${en ? 'did not work out (-2 Rep).' : 'olmadı (-2 İtibar).'}`))));
       if (opened) showToast(I18N.t('tabOpened', { what: I18N.t(`open_${opened}`) }));
       if (state.gated && state.day === 3) showToast(I18N.t('liesBegin'));
       if (gone.length) showToast(I18N.t('benchGone', { name: gone[0].name }));
@@ -5219,6 +5681,7 @@
       checkGameOver();
       save();
       renderCandidate();
+      if (state.calendarEvent && !state.ended) { openEvent(); if ((getCalEvent(state.calendarEvent) || {}).alarm) feedback('md', 'alarm'); }
     }
 
     let isDeciding = false;
@@ -5364,7 +5827,7 @@
     function restBatch() {
       if (state.policies.leave === 0) return [];
       const room = Math.ceil(state.employees.length / 5) - state.employees.filter(onLeave).length;
-      return state.employees.filter(e => !onLeave(e) && (e.burn || 0) >= 50 && leaveWait(e) === 0)
+      return state.employees.filter(e => !onLeave(e) && !e.job && (e.burn || 0) >= 50 && leaveWait(e) === 0)
         .sort((a, b) => b.burn - a.burn).slice(0, Math.max(0, room));
     }
     function restTired() {
@@ -5381,7 +5844,8 @@
       const no = (tr, eng) => { playSfx('warn'); showToast(en ? eng : tr); return false; };
       if (onLeave(e)) return no(`${e.name} zaten izinde.`, `${e.name} is already on leave.`);
       if (state.policies.leave === 0) return no('İzin politikan kapalı. Ayar sekmesinden aç.', 'Leave is switched off. Turn it on in the Policy tab.');
-      if (wait > 0) return no(`${e.name} izinden yeni döndü (${wait}g bekle).`, `${e.name} just came back (wait ${wait}d).`);
+      if (e.job) { const t = I18N.t('jobOnJob', { name: e.name }); return no(t, t); }
+      if (wait > 0) return no(`${e.name} izinden yeni döndü (${wait} gün bekle).`, `${e.name} just came back (wait ${wait} days).`);
       startLeave(e);
       feedback('sm', 'praise');
       showToast(en ? `🏖️ ${e.name} is off for ${LEAVE_DAYS} days.` : `🏖️ ${e.name} ${LEAVE_DAYS} gün izinde.`);
@@ -5457,7 +5921,7 @@
         if (e.lastRaiseDay && (state.day - e.lastRaiseDay) < 5) {
           const waitDays = 5 - (state.day - e.lastRaiseDay);
           playSfx('warn');
-          showToast(en ? `${e.name} had a raise recently (wait ${waitDays}d).` : `${e.name} yakın zamanda zam aldı (${waitDays}g bekle).`);
+          showToast(en ? `${e.name} had a raise recently (wait ${waitDays} days).` : `${e.name} yakın zamanda zam aldı (${waitDays} gün bekle).`);
           return;
         }
         e.lastRaiseDay = state.day;
@@ -5697,6 +6161,7 @@
       if (window.NativeBridge) window.NativeBridge.removePref(SAVE_KEY);
       else localStorage.removeItem(SAVE_KEY);
       npcStates = {}; selectedNpcIdx = null; floatFx = [];
+      closeEvent(); closeJobs();
       state = freshState(selectedBossId, selectedStarterId);
       state.difficulty = selectedDifficulty;
       state.gated = !localStorage.getItem(OPEN_KEY);
@@ -5787,6 +6252,10 @@
       if (document.getElementById('career-overlay').classList.contains('show')) openCareerReport(lastEndingChoice);
       if (document.getElementById('promo-overlay').classList.contains('show')) openPromotionDilemma();
       if (document.getElementById('overlay').classList.contains('show')) renderGameOverModal();
+      renderHrFaces(); renderHr();
+      if (document.getElementById('event-overlay').classList.contains('show')) openEvent();
+      if (document.getElementById('job-overlay').classList.contains('show')) openJobs();
+      if (document.getElementById('info-overlay').classList.contains('show')) infoStat ? openStat(infoStat) : openGates();
     }
 
     let resetArmed = false;
@@ -5818,7 +6287,7 @@
       document.getElementById('overlay').classList.remove('show');
       document.getElementById('career-overlay').classList.remove('show');
       document.getElementById('map-overlay').classList.add('hidden');
-      openBossSelect();
+      startCareerFlow();
     }
 
     // Tactile Swipe Gesture on Candidate Card (Right = Hire, Left = Reject)
@@ -5878,8 +6347,12 @@
         if (daily && daily.classList.contains('show')) { DailyChallenge.close(); return true; }
         const career = document.getElementById('career-overlay');
         if (career && career.classList.contains('show')) { closeCareerReport(); return true; }
-        const swap = document.getElementById('swap-overlay');
-        if (swap.classList.contains('show')) { closeSwap(); return true; }
+        const shown = (id) => document.getElementById(id).classList.contains('show');
+        if (shown('info-overlay')) { closeInfo(); return true; }
+        if (shown('hr-overlay')) { if (!hrThen) closeHr(); return true; }
+        if (shown('job-overlay')) { closeJobs(); return true; }
+        if (shown('event-overlay')) { if (!document.getElementById('ev-later').classList.contains('hidden')) closeEvent(); return true; }
+        if (shown('swap-overlay')) { closeSwap(); return true; }
         const starterSel = document.getElementById('starter-select-overlay');
         if (starterSel && !starterSel.classList.contains('hidden')) {
           backToBossFromStarter(); return true;
@@ -5937,7 +6410,7 @@
       document.getElementById('splash-overlay').classList.add('hidden');
       const hasSave = !!localStorage.getItem(SAVE_KEY);
       if (!hasSave) {
-        openBossSelect();
+        startCareerFlow();
       } else if (!hasActiveSave()) {
         document.getElementById('boss-select-overlay').classList.add('hidden');
         document.getElementById('map-overlay').classList.add('hidden');
@@ -5971,12 +6444,13 @@
     function splashNewCareer() {
       playSfx('click');
       document.getElementById('splash-overlay').classList.add('hidden');
-      openBossSelect();
+      startCareerFlow();
     }
 
     function bootAppUI() {
       I18N.applyStaticDOM();
       bindCardSwipe();
+      renderHrFaces();
       renderCandidate();
       renderSplashScreen();
       document.getElementById('splash-overlay').classList.remove('hidden');
@@ -5991,6 +6465,7 @@
       Promise.all([
         window.NativeBridge.hydrateFromPreferences(SAVE_KEY),
         window.NativeBridge.hydrateFromPreferences('ik_masasi_daily_v1'),
+        window.NativeBridge.hydrateFromPreferences(Profile.KEY).then(v => { if (v) { Profile.load(); renderHrFaces(); } }),
         window.NativeBridge.hydrateFromPreferences(TOUR_KEY),
         window.NativeBridge.hydrateFromPreferences(OPEN_KEY)
       ]).then(([restoredSave]) => {

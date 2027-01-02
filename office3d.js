@@ -34,7 +34,10 @@
   let empMeshes = new Map();
   let lastBuiltCap = -1;
   let lastUpgKey = '';
-  let lastBuiltLv = -1;
+  let lastLook = '';
+  let wallMat = null;
+  let decorGroup = null;
+  let pet = null;
   let lastCssW = 0;
   let lastCssH = 0;
   let lastDpr = 0;
@@ -84,12 +87,25 @@
     };
   }
 
+  // The player's own character and decoration (profile.js); looks only
+  const profile = () => (window.Profile ? window.Profile.get() : null);
+  const decor = (slot) => (window.Profile ? window.Profile.item(slot) : { id: '' });
+  const hex = (css) => parseInt(css.slice(1), 16);
+  const std = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...(o || {}) });
+  function part(group, geo, mat, x, y, z) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z); m.castShadow = true;
+    group.add(m);
+    return m;
+  }
+
   function makeOakFloorTexture(lv) {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
     const g = c.getContext('2d');
-    const a = lv >= 5 ? '#f5efe6' : lv >= 3 ? '#f6ebd9' : '#f7e9d3';
-    const b = lv >= 5 ? '#eae1d3' : lv >= 3 ? '#eddec7' : '#eedbc0';
+    const own = decor('floor').colors;
+    const a = own ? own[0] : lv >= 5 ? '#f5efe6' : lv >= 3 ? '#f6ebd9' : '#f7e9d3';
+    const b = own ? own[1] : lv >= 5 ? '#eae1d3' : lv >= 3 ? '#eddec7' : '#eedbc0';
     for (let y = 0; y < 256; y += 32) {
       for (let x = 0; x < 256; x += 64) {
         g.fillStyle = ((x / 64 + y / 32) % 2 === 0) ? a : b;
@@ -106,8 +122,10 @@
     return tex;
   }
 
-  function buildCharacterMesh(shirtColor, isPlayer, seed) {
+  function buildCharacterMesh(shirtColor, isPlayer, seed, look) {
     const group = new THREE.Group();
+    const L = look && window.Profile.LOOKS;
+    const hairKind = L ? L.hair[look.hair] : 'short', extra = L ? L.extra[look.extra] : 'none';
     const s = Math.abs(Math.floor(seed || 1));
 
     const shMat = new THREE.MeshBasicMaterial({ color: 0x16243d, transparent: true, opacity: 0.18, depthWrite: false });
@@ -163,16 +181,33 @@
     phone.visible = false;
     body.add(phone);
 
-    const skinMat = new THREE.MeshStandardMaterial({ color: SKIN_TONES[s % SKIN_TONES.length], roughness: 0.65 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: L ? hex(L.skin[look.skin]) : SKIN_TONES[s % SKIN_TONES.length], roughness: 0.65 });
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 14), skinMat);
     head.position.y = 1.12;
     head.castShadow = true;
     body.add(head);
 
-    const hairMat = new THREE.MeshStandardMaterial({ color: HAIR_COLORS[s % HAIR_COLORS.length], roughness: 0.75 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: L ? hex(L.hairColor[look.hairColor]) : HAIR_COLORS[s % HAIR_COLORS.length], roughness: 0.75 });
     const hair = new THREE.Mesh(new THREE.SphereGeometry(0.265, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
     hair.position.set(0, 1.14, -0.02);
     body.add(hair);
+    if (L) {
+      hair.visible = hairKind !== 'bald';
+      if (hairKind === 'long') part(body, new THREE.CapsuleGeometry(0.19, 0.22, 4, 12), hairMat, 0, 0.98, -0.13).scale.set(1.2, 1, 0.6);
+      if (hairKind === 'bun') part(body, new THREE.SphereGeometry(0.12, 12, 10), hairMat, 0, 1.44, -0.06);
+      if (hairKind === 'curly') [[-0.2, 1.24, 0], [0.2, 1.24, 0], [0, 1.36, 0.04], [-0.12, 1.32, -0.14], [0.12, 1.32, -0.14], [-0.22, 1.08, -0.1], [0.22, 1.08, -0.1]]
+        .forEach(([x, y, z]) => part(body, new THREE.SphereGeometry(0.12, 10, 8), hairMat, x, y, z));
+      if (hairKind === 'scarf') {
+        part(body, new THREE.SphereGeometry(0.285, 16, 14), hairMat, 0, 1.13, -0.06);
+        part(body, new THREE.CylinderGeometry(0.17, 0.27, 0.2, 14), hairMat, 0, 0.9, 0);
+      }
+      if (extra === 'beard' || extra === 'both') {
+        const beardMat = hairKind === 'bald' || hairKind === 'scarf' ? std(0x4b3424) : hairMat;
+        part(body, new THREE.SphereGeometry(0.2, 14, 10), beardMat, 0, 1.0, 0.09).scale.set(1, 0.62, 0.85);
+      }
+      if (extra === 'glasses' || extra === 'both') [-0.09, 0.09].forEach(x =>
+        part(body, new THREE.TorusGeometry(0.07, 0.014, 6, 16), std(0x16243d), x, 1.13, 0.25));
+    }
 
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0x16243d });
     const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), eyeMat);
@@ -205,7 +240,7 @@
       const dw = compact ? 1.25 : 1.75;
       const dd = compact ? 0.68 : 0.85;
 
-      const woodMat = new THREE.MeshStandardMaterial({ color: 0xfffbf4, roughness: 0.55 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: decor('desk').color || 0xfffbf4, roughness: 0.55 });
       const legMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4, metalness: 0.25 });
       const chairMat = new THREE.MeshStandardMaterial({ color: upg.chairs ? 0x0ea5e9 : 0x64748b, roughness: 0.6 });
       const monitorFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 });
@@ -365,6 +400,114 @@
     }
   }
 
+  // Wall sign, corner piece and pet
+  function buildDecor() {
+    clearGroup(decorGroup);
+    pet = null;
+    const sign = decor('sign').id, corner = decor('corner').id, petId = decor('pet').id;
+    if (sign === 'neon') {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 96;
+      const g = c.getContext('2d'), name = profile().name || (window.I18N && I18N.getLang() === 'en' ? 'HR DESK' : 'İK MASASI');
+      g.fillStyle = '#1e1b4b'; g.fillRect(0, 0, 512, 96);
+      g.font = '900 64px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = '#f472b6'; g.shadowBlur = 22; g.fillStyle = '#fbcfe8';
+      g.fillText(name.toLocaleUpperCase(window.I18N ? I18N.getLang() : 'tr'), 256, 52, 480);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      part(decorGroup, new THREE.BoxGeometry(3.5, 0.66, 0.08), std(0x1e1b4b), 0, 2.94, -5.12);
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.6), new THREE.MeshBasicMaterial({ map: tex }));
+      face.position.set(0, 2.94, -5.07);
+      decorGroup.add(face);
+    }
+    if (sign === 'flag') {
+      const colors = [0xf43f5e, 0xfbbf24, 0x10b981, 0x0ea5e9, 0x8b5cf6];
+      for (let i = 0; i < 17; i++) {
+        const f = part(decorGroup, new THREE.ConeGeometry(0.17, 0.34, 3), std(colors[i % 5]), -5.6 + i * 0.7, 2.86 - Math.abs(Math.sin(i * 0.78)) * 0.14, -5.12);
+        f.rotation.x = Math.PI; f.scale.z = 0.2;
+      }
+    }
+    if (corner !== 'none') {
+      const g = new THREE.Group();
+      g.position.set(5.25, 0, 2.3);
+      if (corner === 'palm') {
+        part(g, new THREE.CylinderGeometry(0.3, 0.22, 0.42, 12), std(0xe2e8f0), 0, 0.21, 0);
+        part(g, new THREE.CylinderGeometry(0.06, 0.1, 1.5, 8), std(0x92642f), 0, 1.1, 0);
+        for (let i = 0; i < 7; i++) {
+          const a = (i / 7) * Math.PI * 2, leaf = part(g, new THREE.SphereGeometry(0.5, 8, 6), std(i % 2 ? 0x16a34a : 0x22c55e), Math.cos(a) * 0.42, 1.84, Math.sin(a) * 0.42);
+          leaf.scale.set(1, 0.14, 0.3); leaf.rotation.set(0, -a, -0.35);
+        }
+      } else if (corner === 'aquarium') {
+        part(g, new THREE.BoxGeometry(0.75, 0.7, 1.7), std(0x334155), 0, 0.35, 0);
+        part(g, new THREE.BoxGeometry(0.68, 0.72, 1.6), std(0x38bdf8, { transparent: true, opacity: 0.45, roughness: 0.1 }), 0, 1.06, 0);
+        [[0xf97316, 1.1, -0.45], [0xfacc15, 0.95, 0.1], [0xf43f5e, 1.2, 0.5]].forEach(([col, y, z]) => part(g, new THREE.SphereGeometry(0.1, 10, 8), std(col, { emissive: col, emissiveIntensity: 0.35 }), 0.05, y, z).scale.set(0.5, 0.8, 1.4));
+      } else {
+        part(g, new THREE.BoxGeometry(0.95, 0.22, 1.7), std(0x7c4a21), 0, 0.78, 0);
+        part(g, new THREE.BoxGeometry(0.8, 0.03, 1.5), std(0x16a34a), 0, 0.9, 0);
+        [[-0.36, -0.7], [0.36, -0.7], [-0.36, 0.7], [0.36, 0.7]].forEach(([x, z]) => part(g, new THREE.BoxGeometry(0.1, 0.68, 0.1), std(0x3f2a14), x, 0.34, z));
+        [-0.5, -0.17, 0.17, 0.5].forEach((z, i) => {
+          part(g, new THREE.CylinderGeometry(0.025, 0.025, 1.4, 6), std(0xcbd5e1), 0, 1.02, z).rotation.z = Math.PI / 2;
+          [-0.2, 0.2].forEach(x => part(g, new THREE.BoxGeometry(0.08, 0.2, 0.06), std(i % 2 ? 0xe11d48 : 0x2563eb), x, 1.0, z));
+        });
+      }
+      decorGroup.add(g);
+    }
+    if (petId !== 'none') {
+      const cat = petId === 'cat', fur = std(cat ? 0xf59e0b : 0xa16207), light = std(0xfff7ed), dark = std(0x1e293b), k = cat ? 0.85 : 1.1;
+      pet = new THREE.Group();
+      part(pet, new THREE.CapsuleGeometry(0.15, 0.34, 4, 10), fur, 0, 0.3, 0).rotation.x = Math.PI / 2;
+      part(pet, new THREE.SphereGeometry(0.17, 12, 10), fur, 0, 0.47, 0.32);
+      part(pet, new THREE.SphereGeometry(0.08, 10, 8), light, 0, 0.42, 0.46);
+      [-0.07, 0.07].forEach(x => part(pet, new THREE.SphereGeometry(0.022, 6, 6), dark, x, 0.51, 0.47));
+      [-0.1, 0.1].forEach(x => {
+        if (cat) part(pet, new THREE.ConeGeometry(0.06, 0.13, 4), fur, x, 0.65, 0.3);
+        else part(pet, new THREE.SphereGeometry(0.08, 8, 6), dark, x * 1.6, 0.48, 0.3).scale.set(0.5, 1.3, 0.8);
+      });
+      [[-0.09, -0.16], [0.09, -0.16], [-0.09, 0.16], [0.09, 0.16]].forEach(([x, z]) => part(pet, new THREE.CylinderGeometry(0.035, 0.035, 0.22, 6), light, x, 0.11, z));
+      const tail = part(pet, new THREE.CylinderGeometry(0.03, 0.03, cat ? 0.42 : 0.24, 6), fur, 0, 0.5, -0.36);
+      tail.rotation.x = -0.5;
+      pet.scale.setScalar(k);
+      pet.position.set(2.2, 0, 3.6);
+      pet.userData = { tail, tx: 2.2, tz: 3.6, wait: 2 };
+      decorGroup.add(pet);
+    }
+  }
+
+  // The pet strolls along the front of the office and stops now and then
+  function movePet(dt, tick) {
+    if (!pet) return;
+    const u = pet.userData, dx = u.tx - pet.position.x, dz = u.tz - pet.position.z, d = Math.hypot(dx, dz);
+    u.tail.rotation.z = Math.sin(tick * 0.12) * 0.45;
+    if (d > 0.06) {
+      const step = Math.min(d, dt * 0.9);
+      pet.position.x += (dx / d) * step; pet.position.z += (dz / d) * step;
+      pet.position.y = Math.abs(Math.sin(tick * 0.3)) * 0.04;
+      pet.rotation.y = Math.atan2(dx, dz);
+    } else {
+      pet.position.y = 0;
+      u.wait -= dt;
+      if (u.wait <= 0) { u.wait = 2 + Math.random() * 5; u.tx = -4.2 + Math.random() * 8.2; u.tz = 3.5 + Math.random() * 0.9; }
+    }
+  }
+
+  function applyProfile(lv) {
+    const wall = decor('wall').color || 0xffffff, rug = decor('rug');
+    wallMat.color.setHex(wall);
+    if (floorPlane.material.map) floorPlane.material.map.dispose();
+    floorPlane.material.map = makeOakFloorTexture(lv);
+    floorPlane.material.needsUpdate = true;
+    rugMesh.visible = rug.id !== 'none';
+    rugMesh.material.color.setHex(rug.color || (lv >= 4 ? 0xe0f2fe : 0xfef3c7));
+    wallTrimMesh.material.color.setHex(lv >= 4 ? 0xf59e0b : 0xcbd5e1);
+    const old = playerMesh.position.clone();
+    scene.remove(playerMesh); disposeObject3D(playerMesh);
+    const p = profile();
+    playerMesh = p && p.made ? buildCharacterMesh(hex(window.Profile.LOOKS.outfit[p.look.outfit]), true, 7, p.look) : buildCharacterMesh(0xf59e0b, true, 7);
+    playerMesh.position.copy(old);
+    scene.add(playerMesh);
+    buildDecor();
+  }
+
   function addPlant(x, z) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
@@ -395,7 +538,7 @@
       webglOk = false;
       lastBuiltCap = -1;
       lastUpgKey = '';
-      lastBuiltLv = -1;
+      lastLook = '';
       lastCssW = 0;
       empMeshes.clear();
       initThree(canvas);
@@ -466,7 +609,7 @@
       rugMesh.receiveShadow = true;
       scene.add(rugMesh);
 
-      const wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
+      wallMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7 });
       const backWall = new THREE.Mesh(new THREE.BoxGeometry(12.4, 3.1, 0.24), wallMat);
       backWall.position.set(0, 1.55, -5.35);
       backWall.receiveShadow = true;
@@ -509,7 +652,8 @@
       deskGroup = new THREE.Group();
       upgradeGroup = new THREE.Group();
       npcGroup = new THREE.Group();
-      scene.add(deskGroup, upgradeGroup, npcGroup);
+      decorGroup = new THREE.Group();
+      scene.add(deskGroup, upgradeGroup, npcGroup, decorGroup);
 
       selectRing = new THREE.Mesh(
         new THREE.RingGeometry(0.55, 0.72, 28),
@@ -579,7 +723,7 @@
     }
     const pTag = projectToOverlay(playerMesh.position.x, 1.72, playerMesh.position.z, w, h);
     if (pTag.visible) {
-      const lbl = window.I18N ? window.I18N.t('playerTag') : 'SEN (İK)';
+      const p = profile(), lbl = (p && p.name) || (window.I18N ? window.I18N.t('playerTag') : 'SEN (İK)');
       if (playerTagEl.textContent !== lbl) playerTagEl.textContent = lbl;
       playerTagEl.style.display = 'inline-flex';
       playerTagEl.style.left = `${pTag.x.toFixed(1)}px`;
@@ -693,21 +837,18 @@
 
     const upg = state.upgrades || {};
     const upgKey = Object.keys(upg).filter(k => upg[k]).sort().join(',');
-    if (lastBuiltCap !== off.cap || lastUpgKey !== upgKey) {
+    const prof = profile(), lv = state.officeLv || 1;
+    const desk = decor('desk').id;
+    if (lastBuiltCap !== off.cap || lastUpgKey !== upgKey + desk) {
       buildDesks(off.cap, upg);
       buildUpgrades(upg);
       lastBuiltCap = off.cap;
-      lastUpgKey = upgKey;
+      lastUpgKey = upgKey + desk;
       isoZoom = 0;
     }
-    if (lastBuiltLv !== (state.officeLv || 1)) {
-      lastBuiltLv = state.officeLv || 1;
-      if (floorPlane.material.map) floorPlane.material.map.dispose();
-      floorPlane.material.map = makeOakFloorTexture(lastBuiltLv);
-      floorPlane.material.needsUpdate = true;
-      rugMesh.material.color.setHex(lastBuiltLv >= 4 ? 0xe0f2fe : 0xfef3c7);
-      wallTrimMesh.material.color.setHex(lastBuiltLv >= 4 ? 0xf59e0b : 0xcbd5e1);
-    }
+    const look = JSON.stringify([lv, prof && prof.look, prof && prof.name, prof && prof.made, prof && prof.use, window.I18N && I18N.getLang()]);
+    if (lastLook !== look) { lastLook = look; applyProfile(lv); }
+    movePet(dt, walkTick);
 
     serverLedMeshes.forEach((m, i) => {
       const on = (Math.floor(walkTick / 18) + i) % 2 === 0;
